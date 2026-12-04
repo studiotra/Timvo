@@ -42,7 +42,7 @@ import {
 import { subscribeTimerSync } from "./sync";
 import { updateTrayTooltip } from "./tray";
 import { checkForAppUpdates } from "./updater";
-import { openLogs, openWorkspace, syncWorkspaceSession } from "./workspace";
+import { openBetaFeedback, openLogs, openWorkspace, syncWorkspaceSession } from "./workspace";
 
 type WorkspaceFilter = "all" | "team" | "solo";
 
@@ -715,6 +715,14 @@ export default function App() {
       </div>
 
       <div className="footer">
+        <button
+          type="button"
+          className="btn btn-secondary"
+          style={{ flex: "0 0 auto" }}
+          onClick={() => void openBetaFeedback()}
+        >
+          Beta feedback
+        </button>
         <span>Close hides to tray</span>
         <button className="btn btn-secondary" style={{ flex: "0 0 auto" }} onClick={onSignOut}>
           Sign out

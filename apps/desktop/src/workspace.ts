@@ -48,3 +48,14 @@ export async function openWorkspace(path = "/"): Promise<void> {
 export async function openLogs(isOrg: boolean): Promise<void> {
   await openWorkspace(isOrg ? "/org/logs" : "/logs");
 }
+
+/** Open the public beta feedback form in the system browser. */
+export async function openBetaFeedback(): Promise<void> {
+  const url = `${appBaseUrl()}/download#feedback`;
+  try {
+    const { openUrl } = await import("@tauri-apps/plugin-opener");
+    await openUrl(url);
+  } catch {
+    window.open(url, "_blank");
+  }
+}

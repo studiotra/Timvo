@@ -158,7 +158,7 @@ const faqs = [
   },
   {
     q: "Is there a desktop app?",
-    a: "Yes on Solo and Team (beta) — a menubar / tray timer for macOS and Windows. Free uses the web timer (and Slack is Solo+).",
+    a: "Yes on Solo and Team. The macOS and Windows menubar timer is in public beta — download it from the Desktop app page and send feedback there. Free uses the web timer (and Slack is Solo+).",
   },
   {
     q: "Is there a limit on clients or projects?",

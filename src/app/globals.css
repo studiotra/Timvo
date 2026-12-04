@@ -127,8 +127,34 @@
   .print-only {
     display: inline-block !important;
   }
+  /* The app shell locks the page to the screen and scrolls inside it.
+     Print that box and the PDF is only the visible slice, scrollbar included. */
+  html,
   body {
+    height: auto !important;
+    overflow: visible !important;
     background: white !important;
+  }
+  .h-screen,
+  main,
+  .overflow-hidden,
+  .overflow-y-auto,
+  .overflow-x-auto,
+  .overflow-auto {
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    flex: none !important;
+    position: static !important;
+  }
+  * {
+    scrollbar-width: none !important;
+  }
+  *::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
   }
   #invoice-print {
     box-shadow: none !important;
