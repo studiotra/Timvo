@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import posthog from "posthog-js";
+import { withPostHog } from "@/lib/posthog-client";
 
 export function PostHogIdentify({
   userId,
@@ -13,10 +13,11 @@ export function PostHogIdentify({
   accountType: "contractor" | "organization" | "client";
 }) {
   useEffect(() => {
-    if (!process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN) return;
-    posthog.identify(userId, {
-      email: email ?? undefined,
-      account_type: accountType,
+    withPostHog((posthog) => {
+      posthog.identify(userId, {
+        email: email ?? undefined,
+        account_type: accountType,
+      });
     });
   }, [userId, email, accountType]);
 
@@ -24,6 +25,5 @@ export function PostHogIdentify({
 }
 
 export function resetPostHog() {
-  if (!process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN) return;
-  posthog.reset();
+  withPostHog((posthog) => posthog.reset());
 }

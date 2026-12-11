@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/client";
+import { loadBrowserClient } from "@/lib/supabase/load-client";
 import { useRouter } from "next/navigation";
 import { acceptInvite, createInvitedUser } from "@/app/actions/client-invites";
 
@@ -20,7 +20,7 @@ export function AcceptInviteForm({ token, email, clientName }: Props) {
     setError(null);
 
     try {
-      const supabase = createClient();
+      const supabase = await loadBrowserClient();
 
       // Create user server-side with email_confirm: true (no confirmation email needed —
       // the invite link was already sent to this email). If user already exists, we'll sign in.

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { createClient } from "@/lib/supabase/client";
+import { loadBrowserClient } from "@/lib/supabase/load-client";
 import { TimvoLogo } from "@/components/timvo-logo";
 
 const ERROR_MESSAGES: Record<string, string> = {
@@ -30,7 +30,6 @@ export function LoginForm({
   const [showForgotPw, setShowForgotPw] = useState(false);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
-  const supabase = createClient();
 
   const errorMsg = error ? (ERROR_MESSAGES[error] ?? error) : null;
 
@@ -39,6 +38,7 @@ export function LoginForm({
     setLoading(true);
     setMessage(null);
     try {
+      const supabase = await loadBrowserClient();
       if (isSignUp) {
         const { error: err } = await supabase.auth.signUp({ email, password });
         if (err) throw err;
@@ -64,6 +64,7 @@ export function LoginForm({
     setLoading(true);
     setMessage(null);
     try {
+      const supabase = await loadBrowserClient();
       const { error: err } = await supabase.auth.signInWithOtp({
         email: email.trim(),
         options: {
@@ -87,6 +88,7 @@ export function LoginForm({
     setLoading(true);
     setMessage(null);
     try {
+      const supabase = await loadBrowserClient();
       const { error: err } = await supabase.auth.resetPasswordForEmail(email.trim(), {
         redirectTo: `${window.location.origin}/auth/callback?next=/reset-password`,
       });
@@ -103,13 +105,13 @@ export function LoginForm({
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-charcoal px-4">
+    <div className="min-h-screen flex items-center justify-center bg-[var(--bg-app)] px-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
           <a href="/welcome" className="inline-flex justify-center hover:opacity-90">
-            <TimvoLogo variant="logo" surface="dark" height={40} priority />
+            <TimvoLogo variant="logo" surface="auto" height={40} priority />
           </a>
-          <p className="text-gray-400 text-sm mt-3">See what your time is really worth — not just how long you worked.</p>
+          <p className="text-[var(--text-secondary)] text-sm mt-3">See what your time is really worth — not just how long you worked.</p>
         </div>
 
         <div className="mb-6 grid grid-cols-2 gap-3">
@@ -121,8 +123,8 @@ export function LoginForm({
                 : "border-[var(--border)] bg-[var(--bg-card)]/50 hover:border-indigo-500/40"
             }`}
           >
-            <p className="text-[15px] font-semibold text-white">Contractor</p>
-            <p className="mt-1 text-[11px] leading-snug text-gray-400">
+            <p className="text-[15px] font-semibold text-[var(--text-primary)] dark:text-white">Contractor</p>
+            <p className="mt-1 text-[11px] leading-snug text-[var(--text-secondary)]">
               Freelancer or solo business — track time &amp; invoice clients
             </p>
           </Link>
@@ -130,8 +132,8 @@ export function LoginForm({
             href="/signup/organization"
             className="rounded-xl border border-[var(--border)] bg-[var(--bg-card)]/50 px-4 py-4 text-center transition hover:border-violet-500/40 hover:bg-violet-500/10"
           >
-            <p className="text-[15px] font-semibold text-white">Agency</p>
-            <p className="mt-1 text-[11px] leading-snug text-gray-400">
+            <p className="text-[15px] font-semibold text-[var(--text-primary)] dark:text-white">Agency</p>
+            <p className="mt-1 text-[11px] leading-snug text-[var(--text-secondary)]">
               Team workspace — staff, contractors &amp; timesheets
             </p>
           </Link>
@@ -150,13 +152,13 @@ export function LoginForm({
 
           {showForgotPw ? (
             <>
-              <h2 className="text-lg font-semibold text-white mb-4">Reset password</h2>
-              <p className="text-sm text-gray-400 mb-4">
+              <h2 className="text-lg font-semibold text-[var(--text-primary)] dark:text-white mb-4">Reset password</h2>
+              <p className="text-sm text-[var(--text-secondary)] mb-4">
                 Enter your email and we&apos;ll send you a link to reset your password.
               </p>
               <form onSubmit={handleForgotPassword} className="space-y-4">
                 <div>
-                  <label htmlFor="forgot-email" className="block text-sm font-medium text-gray-400 mb-1.5">
+                  <label htmlFor="forgot-email" className="block text-sm font-medium text-[var(--text-secondary)] mb-1.5">
                     Email
                   </label>
                   <input
@@ -179,7 +181,7 @@ export function LoginForm({
                 <button
                   type="button"
                   onClick={() => setShowForgotPw(false)}
-                  className="w-full py-2 text-sm text-gray-400 hover:text-white"
+                  className="w-full py-2 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] dark:hover:text-white"
                 >
                   ← Back to sign in
                 </button>
@@ -187,10 +189,10 @@ export function LoginForm({
             </>
           ) : loginMode === "magic" ? (
             <>
-              <h2 className="text-lg font-semibold text-white mb-4">Sign in with magic link</h2>
+              <h2 className="text-lg font-semibold text-[var(--text-primary)] dark:text-white mb-4">Sign in with magic link</h2>
               <form onSubmit={handleMagicLinkSubmit} className="space-y-4">
                 <div>
-                  <label htmlFor="magic-email" className="block text-sm font-medium text-gray-400 mb-1.5">
+                  <label htmlFor="magic-email" className="block text-sm font-medium text-[var(--text-secondary)] mb-1.5">
                     Email
                   </label>
                   <input
@@ -213,7 +215,7 @@ export function LoginForm({
                 <button
                   type="button"
                   onClick={() => setLoginMode("password")}
-                  className="w-full py-2 text-sm text-gray-400 hover:text-white"
+                  className="w-full py-2 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] dark:hover:text-white"
                 >
                   Sign in with password instead
                 </button>
@@ -221,12 +223,12 @@ export function LoginForm({
             </>
           ) : (
             <>
-              <h2 className="text-lg font-semibold text-white mb-4">
+              <h2 className="text-lg font-semibold text-[var(--text-primary)] dark:text-white mb-4">
                 {isSignUp ? "Sign up as Contractor" : "Sign in"}
               </h2>
               <form onSubmit={handlePasswordSubmit} className="space-y-4">
                 <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-gray-400 mb-1.5">
+                  <label htmlFor="email" className="block text-sm font-medium text-[var(--text-secondary)] mb-1.5">
                     Email
                   </label>
                   <input
@@ -240,7 +242,7 @@ export function LoginForm({
                   />
                 </div>
                 <div>
-                  <label htmlFor="password" className="block text-sm font-medium text-gray-400 mb-1.5">
+                  <label htmlFor="password" className="block text-sm font-medium text-[var(--text-secondary)] mb-1.5">
                     Password
                   </label>
                   <input
@@ -273,12 +275,12 @@ export function LoginForm({
                 <button
                   type="button"
                   onClick={() => setLoginMode("magic")}
-                  className="w-full py-2 text-sm text-gray-400 hover:text-white"
+                  className="w-full py-2 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] dark:hover:text-white"
                 >
                   Sign in with magic link instead
                 </button>
               </form>
-              <p className="mt-4 text-center text-sm text-gray-400">
+              <p className="mt-4 text-center text-sm text-[var(--text-secondary)]">
                 {isSignUp ? "Already have an account? " : "Don't have an account? "}
                 <button
                   type="button"
@@ -291,8 +293,8 @@ export function LoginForm({
             </>
           )}
         </div>
-        <p className="mt-4 text-center text-sm text-gray-500">
-          <Link href="/guide" className="text-indigo-400 hover:underline">
+        <p className="mt-4 text-center text-sm text-[var(--text-muted)]">
+          <Link href="/guide" className="text-[var(--accent)] hover:underline dark:text-indigo-400">
             Help center &amp; setup guide
           </Link>
         </p>

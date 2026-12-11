@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { createClient } from "@/lib/supabase/client";
+import { loadBrowserClient } from "@/lib/supabase/load-client";
 import { signUpOrganization } from "@/app/actions/organizations";
 import { TimvoLogo } from "@/components/timvo-logo";
 
@@ -38,7 +38,7 @@ export function OrganizationSignupForm({
       return;
     }
 
-    const supabase = createClient();
+    const supabase = await loadBrowserClient();
     const { error: signInError } = await supabase.auth.signInWithPassword({
       email: email.trim(),
       password,
@@ -55,14 +55,14 @@ export function OrganizationSignupForm({
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-charcoal px-4">
+    <div className="min-h-screen flex items-center justify-center bg-[var(--bg-app)] px-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
           <Link href="/welcome" className="inline-flex justify-center hover:opacity-90">
-            <TimvoLogo variant="logo" surface="dark" height={40} priority />
+            <TimvoLogo variant="logo" surface="auto" height={40} priority />
           </Link>
-          <h1 className="mt-4 text-xl font-bold text-white">Sign up as Agency</h1>
-          <p className="text-gray-400 text-sm mt-2">
+          <h1 className="mt-4 text-xl font-bold text-[var(--text-primary)] dark:text-white">Sign up as Agency</h1>
+          <p className="text-[var(--text-secondary)] text-sm mt-2">
             {contractorName
               ? `${contractorName} invited you to manage clients, contractors, and timesheets.`
               : "Team workspace for clients, contractors, and timesheet approvals."}
@@ -74,17 +74,17 @@ export function OrganizationSignupForm({
             href="/login?signup=contractor"
             className="rounded-xl border border-[var(--border)] bg-[var(--bg-card)]/50 px-3 py-3 text-center transition hover:border-indigo-500/40"
           >
-            <p className="text-[14px] font-semibold text-white">Contractor</p>
-            <p className="mt-0.5 text-[10px] text-gray-500">Solo / freelancer</p>
+            <p className="text-[14px] font-semibold text-[var(--text-primary)] dark:text-white">Contractor</p>
+            <p className="mt-0.5 text-[10px] text-[var(--text-muted)]">Solo / freelancer</p>
           </Link>
           <div className="rounded-xl border border-violet-500/50 bg-violet-500/15 px-3 py-3 text-center">
-            <p className="text-[14px] font-semibold text-white">Agency</p>
-            <p className="mt-0.5 text-[10px] text-violet-300">You&apos;re here</p>
+            <p className="text-[14px] font-semibold text-[var(--text-primary)] dark:text-white">Agency</p>
+            <p className="mt-0.5 text-[10px] text-[var(--accent-text)] dark:text-violet-300">You&apos;re here</p>
           </div>
         </div>
         <div className="bg-[var(--bg-card)] border border-[var(--border)] rounded-xl p-6 shadow-xl">
           {inviteInvalid && (
-            <div className="mb-4 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-300">
+            <div className="mb-4 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-[var(--red)] dark:text-red-300">
               This invite link is invalid or expired. You can still create an organization
               account; the contractor can link you later.
             </div>
@@ -96,7 +96,7 @@ export function OrganizationSignupForm({
           )}
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-gray-400 mb-1.5">
+              <label className="block text-sm font-medium text-[var(--text-secondary)] mb-1.5">
                 Organization name
               </label>
               <input
@@ -108,7 +108,7 @@ export function OrganizationSignupForm({
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-400 mb-1.5">Work email</label>
+              <label className="block text-sm font-medium text-[var(--text-secondary)] mb-1.5">Work email</label>
               <input
                 type="email"
                 value={email}
@@ -119,7 +119,7 @@ export function OrganizationSignupForm({
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-400 mb-1.5">Password</label>
+              <label className="block text-sm font-medium text-[var(--text-secondary)] mb-1.5">Password</label>
               <input
                 type="password"
                 value={password}
@@ -138,15 +138,15 @@ export function OrganizationSignupForm({
               {loading ? "Creating…" : "Create agency account"}
             </button>
           </form>
-          <p className="mt-4 text-center text-sm text-gray-400">
+          <p className="mt-4 text-center text-sm text-[var(--text-secondary)]">
             Freelancer or solo contractor?{" "}
             <Link href="/login?signup=contractor" className="text-accent hover:underline font-medium">
               Sign up as Contractor
             </Link>
           </p>
         </div>
-        <p className="mt-4 text-center text-sm text-gray-500">
-          <Link href="/guide?tab=agency" className="text-indigo-400 hover:underline">
+        <p className="mt-4 text-center text-sm text-[var(--text-muted)]">
+          <Link href="/guide?tab=agency" className="text-[var(--accent)] hover:underline dark:text-indigo-400">
             Agency setup guide
           </Link>
         </p>

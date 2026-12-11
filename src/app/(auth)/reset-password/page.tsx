@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/client";
+import { loadBrowserClient } from "@/lib/supabase/load-client";
 import { useRouter } from "next/navigation";
 import { TimvoLogo } from "@/components/timvo-logo";
 
@@ -11,7 +11,6 @@ export default function ResetPasswordPage() {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
-  const supabase = createClient();
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -19,6 +18,7 @@ export default function ResetPasswordPage() {
     setMessage(null);
 
     try {
+      const supabase = await loadBrowserClient();
       const { error } = await supabase.auth.updateUser({ password });
       if (error) throw error;
       setMessage({ type: "success", text: "Password updated. Redirecting..." });
@@ -36,19 +36,19 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-charcoal px-4">
+    <div className="min-h-screen flex items-center justify-center bg-[var(--bg-app)] px-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
           <Link href="/welcome" className="inline-flex justify-center hover:opacity-90">
-            <TimvoLogo variant="logo" surface="dark" height={40} priority />
+            <TimvoLogo variant="logo" surface="auto" height={40} priority />
           </Link>
-          <h1 className="mt-4 text-2xl font-bold text-white">Reset password</h1>
-          <p className="text-gray-400 text-sm mt-1">Enter your new password</p>
+          <h1 className="mt-4 text-2xl font-bold text-[var(--text-primary)] dark:text-white">Reset password</h1>
+          <p className="text-[var(--text-secondary)] text-sm mt-1">Enter your new password</p>
         </div>
         <div className="bg-[var(--bg-card)] backdrop-blur-xl border border-[var(--border)] rounded-xl p-6 shadow-xl">
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label htmlFor="password" className="block text-sm font-medium text-gray-400 mb-1.5">
+              <label htmlFor="password" className="block text-sm font-medium text-[var(--text-secondary)] mb-1.5">
                 New password
               </label>
               <input

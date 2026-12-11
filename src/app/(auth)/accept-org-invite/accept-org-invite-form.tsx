@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { createClient } from "@/lib/supabase/client";
+import { loadBrowserClient } from "@/lib/supabase/load-client";
 import {
   acceptOrgMemberInvite,
   createOrgMemberFromInvite,
@@ -39,7 +39,7 @@ export function AcceptOrgInviteForm({
         return;
       }
 
-      const supabase = createClient();
+      const supabase = await loadBrowserClient();
       let signInResult = await supabase.auth.signInWithPassword({
         email: email.trim(),
         password,

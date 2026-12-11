@@ -1,6 +1,7 @@
 "use server";
 
 import OpenAI from "openai";
+import { createClient } from "@/lib/supabase/server";
 
 export type PolishDescriptionResult = {
   text: string;
@@ -16,8 +17,10 @@ export async function polishDescription(raw: string): Promise<PolishDescriptionR
   const input = raw.trim();
   if (!input) return { text: "", changed: false };
 
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
   const key = process.env.OPENAI_API_KEY;
-  if (!key?.trim()) {
+  if (!user || !key?.trim()) {
     return { text: input, changed: false, error: "AI Polish is unavailable" };
   }
 
