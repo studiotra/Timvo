@@ -113,11 +113,11 @@ export function OrgClientDetailContent({
               name="name"
               required
               placeholder="Project name"
-              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm"
             />
             <select
               name="billing_type"
-              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm"
             >
               <option value="hourly">Hourly</option>
               <option value="fixed">Fixed fee</option>
@@ -127,28 +127,28 @@ export function OrgClientDetailContent({
               type="number"
               step="0.01"
               placeholder="Bill rate ($/hr)"
-              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm"
             />
             <input
               name="agreed_fee"
               type="number"
               step="0.01"
               placeholder="Agreed fee (fixed)"
-              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm"
             />
             <input
               name="retainer_hours"
               type="number"
               step="0.1"
               placeholder="Retainer hours"
-              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm"
             />
             <input
               name="retainer_amount"
               type="number"
               step="0.01"
               placeholder="Retainer amount ($)"
-              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm"
             />
             <input
               name="alert_threshold_pct"
@@ -157,7 +157,7 @@ export function OrgClientDetailContent({
               max={100}
               defaultValue={80}
               placeholder="Alert at % of retainer"
-              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm"
             />
           </div>
           <div className="border-t border-[var(--border)] p-5">
@@ -236,12 +236,12 @@ export function OrgClientDetailContent({
                       required
                       defaultValue={p.name}
                       placeholder="Project name"
-                      className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base"
+                      className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm"
                     />
                     <select
                       name="billing_type"
                       defaultValue={p.billing_type}
-                      className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base"
+                      className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm"
                     >
                       <option value="hourly">Hourly</option>
                       <option value="fixed">Fixed fee</option>
@@ -249,7 +249,7 @@ export function OrgClientDetailContent({
                     <select
                       name="status"
                       defaultValue={p.status}
-                      className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base"
+                      className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm"
                     >
                       <option value="active">Active</option>
                       <option value="archived">Archived</option>
@@ -260,7 +260,7 @@ export function OrgClientDetailContent({
                       step="0.01"
                       defaultValue={p.bill_rate ?? ""}
                       placeholder="Bill rate ($/hr)"
-                      className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base"
+                      className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm"
                     />
                     <input
                       name="agreed_fee"
@@ -268,7 +268,7 @@ export function OrgClientDetailContent({
                       step="0.01"
                       defaultValue={p.agreed_fee ?? ""}
                       placeholder="Agreed fee (fixed)"
-                      className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base"
+                      className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm"
                     />
                     <input
                       name="retainer_hours"
@@ -276,7 +276,7 @@ export function OrgClientDetailContent({
                       step="0.1"
                       defaultValue={p.retainer_hours ?? ""}
                       placeholder="Retainer hours"
-                      className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base"
+                      className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm"
                     />
                     <input
                       name="retainer_amount"
@@ -284,7 +284,7 @@ export function OrgClientDetailContent({
                       step="0.01"
                       defaultValue={p.retainer_amount ?? ""}
                       placeholder="Retainer amount ($)"
-                      className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base"
+                      className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm"
                     />
                     <input
                       name="alert_threshold_pct"
@@ -293,7 +293,7 @@ export function OrgClientDetailContent({
                       max={100}
                       defaultValue={p.alert_threshold_pct ?? 80}
                       placeholder="Alert at % of retainer"
-                      className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base"
+                      className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm"
                     />
                     <div className="sm:col-span-2">
                       <button

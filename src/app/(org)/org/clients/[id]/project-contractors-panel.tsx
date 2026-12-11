@@ -116,7 +116,7 @@ export function ProjectContractorsPanel({
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="contractor@email.com"
                 required
-                className="min-w-[180px] flex-1 rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base"
+                className="min-w-[180px] flex-1 rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base pointer-fine:text-xs"
               />
               <input
                 type="number"
@@ -125,7 +125,7 @@ export function ProjectContractorsPanel({
                 value={costRate}
                 onChange={(e) => setCostRate(e.target.value)}
                 placeholder="Cost $/hr"
-                className="w-24 rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base"
+                className="w-24 rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base pointer-fine:text-xs"
               />
               <input
                 type="number"
@@ -134,7 +134,7 @@ export function ProjectContractorsPanel({
                 value={billRate}
                 onChange={(e) => setBillRate(e.target.value)}
                 placeholder="Bill $/hr"
-                className="w-24 rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base"
+                className="w-24 rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base pointer-fine:text-xs"
               />
               <button
                 type="submit"

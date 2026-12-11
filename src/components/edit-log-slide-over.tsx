@@ -350,7 +350,7 @@ export function EditLogSlideOver({
                       onChange={(e) => setNewTaskName(e.target.value)}
                       placeholder="Task name"
                       aria-label="New task name"
-                      className="flex-1 rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base text-[var(--text-primary)]"
+                      className="flex-1 rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base pointer-fine:text-sm text-[var(--text-primary)]"
                     />
                     <button
                       type="button"

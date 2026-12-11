@@ -371,7 +371,7 @@ export function CreateInvoiceSlideOver({
             <select
               value={clientId}
               onChange={(e) => setClientId(e.target.value)}
-              className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-[var(--text-primary)] text-base focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+              className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-[var(--text-primary)] text-base pointer-fine:text-sm focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             >
               <option value="">Select client</option>
               {clients.map((c) => (
@@ -389,7 +389,7 @@ export function CreateInvoiceSlideOver({
               value={projectId}
               onChange={(e) => setProjectId(e.target.value)}
               disabled={!clientId}
-              className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-[var(--text-primary)] text-base focus-visible:ring-2 focus-visible:ring-[var(--accent)] disabled:opacity-50"
+              className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-[var(--text-primary)] text-base pointer-fine:text-sm focus-visible:ring-2 focus-visible:ring-[var(--accent)] disabled:opacity-50"
             >
               <option value="">Select project</option>
               {projects.map((p) => (
@@ -408,7 +408,7 @@ export function CreateInvoiceSlideOver({
                 type="date"
                 value={dateFrom}
                 onChange={(e) => setDateFrom(e.target.value)}
-                className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base text-[var(--text-primary)]"
+                className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base pointer-fine:text-[13px] text-[var(--text-primary)]"
               />
             </div>
             <div>
@@ -419,7 +419,7 @@ export function CreateInvoiceSlideOver({
                 type="date"
                 value={dateTo}
                 onChange={(e) => setDateTo(e.target.value)}
-                className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base text-[var(--text-primary)]"
+                className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base pointer-fine:text-[13px] text-[var(--text-primary)]"
               />
             </div>
           </div>
@@ -463,7 +463,7 @@ export function CreateInvoiceSlideOver({
               onChange={(e) => setFooter(e.target.value)}
               rows={2}
               placeholder="e.g. Thank you for your business"
-              className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-[var(--text-primary)] text-base"
+              className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-[var(--text-primary)] text-base pointer-fine:text-sm"
             />
           </div>
           <div>
@@ -475,7 +475,7 @@ export function CreateInvoiceSlideOver({
               onChange={(e) => setTerms(e.target.value)}
               rows={3}
               placeholder="Payment is due within 30 days..."
-              className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-[var(--text-primary)] text-base"
+              className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-[var(--text-primary)] text-base pointer-fine:text-sm"
             />
           </div>
           {isFixedProject && (
@@ -621,7 +621,7 @@ export function CreateInvoiceSlideOver({
                         aria-label="Description"
                         value={m.description}
                         onChange={(e) => updateManualItem(m.id, "description", e.target.value)}
-                        className="px-2 py-1.5 text-base bg-[var(--bg-field)] border border-[var(--border-control)] rounded"
+                        className="px-2 py-1.5 text-base pointer-fine:text-sm bg-[var(--bg-field)] border border-[var(--border-control)] rounded"
                       />
                       <input
                         type="number"
@@ -630,7 +630,7 @@ export function CreateInvoiceSlideOver({
                         step="0.01"
                         value={m.quantity}
                         onChange={(e) => updateManualItem(m.id, "quantity", e.target.value)}
-                        className="px-2 py-1.5 text-base font-mono bg-[var(--bg-field)] border border-[var(--border-control)] rounded"
+                        className="px-2 py-1.5 text-base pointer-fine:text-sm font-mono bg-[var(--bg-field)] border border-[var(--border-control)] rounded"
                       />
                       <input
                         type="number"
@@ -639,7 +639,7 @@ export function CreateInvoiceSlideOver({
                         step="0.01"
                         value={m.unit_rate}
                         onChange={(e) => updateManualItem(m.id, "unit_rate", e.target.value)}
-                        className="px-2 py-1.5 text-base font-mono bg-[var(--bg-field)] border border-[var(--border-control)] rounded"
+                        className="px-2 py-1.5 text-base pointer-fine:text-sm font-mono bg-[var(--bg-field)] border border-[var(--border-control)] rounded"
                       />
                       <span className="px-2 py-1.5 text-sm font-mono text-right text-[var(--text-secondary)]">
                         {amt != null ? `$${amt.toFixed(2)}` : "—"}

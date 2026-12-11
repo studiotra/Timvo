@@ -45,7 +45,7 @@ export function SubmitToOrgBar({
       <select
         value={orgId}
         onChange={(e) => setOrgId(e.target.value)}
-        className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-1.5 text-base"
+        className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-1.5 text-base pointer-fine:text-sm"
       >
         {organizations.map((o) => (
           <option key={o.id} value={o.id}>

@@ -69,7 +69,7 @@ export function PublishToViewerPanel({
         <select
           value={clientId}
           onChange={(e) => setClientId(e.target.value)}
-          className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-1.5 text-base"
+          className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-1.5 text-base pointer-fine:text-sm"
         >
           {viewerClients.map((c) => (
             <option key={c.id} value={c.id}>

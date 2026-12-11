@@ -97,12 +97,12 @@ export function OrgTeamSettings({
               onChange={(e) => setEmail(e.target.value)}
               required
               placeholder="teammate@email.com"
-              className="flex-1 rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base"
+              className="flex-1 rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm"
             />
             <select
               value={role}
               onChange={(e) => setRole(e.target.value)}
-              className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base"
+              className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm"
             >
               {ROLE_OPTIONS.map((r) => (
                 <option key={r.value} value={r.value}>
@@ -165,7 +165,7 @@ export function OrgTeamSettings({
                       value={m.role}
                       disabled={actingId === m.id || (isYou && m.role === "owner")}
                       onChange={(e) => handleRoleChange(m.id, e.target.value)}
-                      className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base capitalize"
+                      className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base pointer-fine:text-xs capitalize"
                     >
                       {!roleChoices.some((r) => r.value === m.role) && (
                         <option value={m.role}>{m.role}</option>

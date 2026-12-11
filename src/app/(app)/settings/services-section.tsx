@@ -113,7 +113,7 @@ export function ServicesSection({
                 setStatusFilter(e.target.value as "active" | "archived" | "all")
               }
               aria-label="Filter services by status"
-              className="rounded-md border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1 text-base text-[var(--text-primary)]"
+              className="rounded-md border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1 text-base pointer-fine:text-sm text-[var(--text-primary)]"
             >
               <option value="active">Active</option>
               <option value="archived">Archived</option>

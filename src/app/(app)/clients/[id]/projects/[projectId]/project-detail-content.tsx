@@ -464,14 +464,14 @@ export function ProjectDetailContent({
                         onKeyDown={(e) =>
                           e.key === "Enter" && handleUpdateTask()
                         }
-                        className="min-w-[120px] flex-1 rounded border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base"
+                        className="min-w-[120px] flex-1 rounded border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base pointer-fine:text-sm"
                         placeholder="Task name"
                         aria-label="Task name"
                       />
                       <select
                         value={editingTaskServiceId}
                         onChange={(e) => setEditingTaskServiceId(e.target.value)}
-                        className="rounded border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base"
+                        className="rounded border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base pointer-fine:text-sm"
                         aria-label="Service"
                       >
                         <option value="">Service</option>
@@ -484,7 +484,7 @@ export function ProjectDetailContent({
                           type="date"
                           value={editingTaskDueDate}
                           onChange={(e) => setEditingTaskDueDate(e.target.value)}
-                          className="rounded border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base"
+                          className="rounded border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base pointer-fine:text-sm"
                           aria-label="Due date"
                         />
                       )}

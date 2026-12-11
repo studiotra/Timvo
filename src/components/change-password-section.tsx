@@ -73,7 +73,7 @@ export function ChangePasswordSection({ email }: { email: string }) {
             onChange={(e) => setCurrentPassword(e.target.value)}
             required
             autoComplete="current-password"
-            className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base"
+            className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm"
           />
         </div>
         <div>
@@ -91,7 +91,7 @@ export function ChangePasswordSection({ email }: { email: string }) {
             required
             minLength={6}
             autoComplete="new-password"
-            className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base"
+            className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm"
           />
         </div>
         <div>
@@ -109,7 +109,7 @@ export function ChangePasswordSection({ email }: { email: string }) {
             required
             minLength={6}
             autoComplete="new-password"
-            className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base"
+            className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm"
           />
         </div>
         <button

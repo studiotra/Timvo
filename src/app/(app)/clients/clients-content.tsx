@@ -92,7 +92,7 @@ export function ClientsContent({
             onChange={(e) => setClientSearch(e.target.value)}
             placeholder="Search clients…"
             aria-label="Search clients"
-            className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-1.5 text-base text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+            className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-1.5 text-base pointer-fine:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
           />
         </div>
         <button
@@ -190,7 +190,7 @@ export function ClientsContent({
           onChange={(e) => setProjectSearch(e.target.value)}
           placeholder="Search projects…"
           aria-label="Search projects"
-          className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-1.5 text-base text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+          className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-1.5 text-base pointer-fine:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
         />
       </div>
       <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-card)]">

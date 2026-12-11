@@ -50,7 +50,7 @@ export function OrgProfileSettings({
             onChange={(e) => setOrgName(e.target.value)}
             disabled={!canEdit}
             required
-            className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base text-[var(--text-primary)] disabled:opacity-60"
+            className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm text-[var(--text-primary)] disabled:opacity-60"
           />
         </div>
         <div>
@@ -62,7 +62,7 @@ export function OrgProfileSettings({
             onChange={(e) => setOrgSlug(e.target.value)}
             disabled={!canEdit}
             placeholder="agency-name"
-            className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 font-mono text-base text-[var(--text-primary)] disabled:opacity-60"
+            className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 font-mono text-base pointer-fine:text-sm text-[var(--text-primary)] disabled:opacity-60"
           />
           <p className="mt-1 text-sm text-[var(--text-muted)]">
             Used for internal identification. Letters, numbers, and hyphens only.

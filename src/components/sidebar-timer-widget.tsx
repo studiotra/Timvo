@@ -303,7 +303,7 @@ export function SidebarTimerWidget({ scope = "contractor" }: { scope?: TimerScop
           setTaskId("");
           setProjectTasks([]);
         }}
-        className="mb-1.5 w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base text-[var(--text-primary)]"
+        className="mb-1.5 w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base pointer-fine:text-sm text-[var(--text-primary)]"
       >
         <option value="">{clients.length === 0 ? "No clients" : "Select client"}</option>
         {clients.map((c) => (
@@ -319,7 +319,7 @@ export function SidebarTimerWidget({ scope = "contractor" }: { scope?: TimerScop
           setTaskId("");
         }}
         disabled={!clientId}
-        className="mb-1.5 w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base text-[var(--text-primary)] disabled:opacity-50"
+        className="mb-1.5 w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base pointer-fine:text-sm text-[var(--text-primary)] disabled:opacity-50"
       >
         <option value="">{projects.length === 0 ? "No projects" : "Select project"}</option>
         {projects.map((p) => (
@@ -332,7 +332,7 @@ export function SidebarTimerWidget({ scope = "contractor" }: { scope?: TimerScop
         value={serviceId}
         onChange={(e) => setServiceId(e.target.value)}
         disabled={!selectedProjectId}
-        className="mb-1.5 w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base text-[var(--text-primary)] disabled:opacity-50"
+        className="mb-1.5 w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base pointer-fine:text-sm text-[var(--text-primary)] disabled:opacity-50"
       >
         <option value="">
           {services.length === 0 ? "Add services first (Settings)" : "Service type *"}
@@ -353,7 +353,7 @@ export function SidebarTimerWidget({ scope = "contractor" }: { scope?: TimerScop
           value={taskId}
           onChange={(e) => setTaskId(e.target.value)}
           disabled={!selectedProjectId}
-          className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base text-[var(--text-primary)] disabled:opacity-50"
+          className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base pointer-fine:text-sm text-[var(--text-primary)] disabled:opacity-50"
         >
           <option value="">Task (optional)</option>
           {tasks.map((t) => (
@@ -370,7 +370,7 @@ export function SidebarTimerWidget({ scope = "contractor" }: { scope?: TimerScop
                 onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), handleAddTask())}
                 placeholder="Task name"
                 aria-label="New task name"
-                className="flex-1 rounded border border-[var(--border-control)] bg-[var(--bg-field)] px-1.5 py-1 text-base text-[var(--text-primary)]"
+                className="flex-1 rounded border border-[var(--border-control)] bg-[var(--bg-field)] px-1.5 py-1 text-base pointer-fine:text-sm text-[var(--text-primary)]"
               />
               <button
                 type="button"

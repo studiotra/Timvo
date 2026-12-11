@@ -297,7 +297,7 @@ export function EditInvoiceSlideOver({
                       value={m.description}
                       onChange={(e) => updateItem(m.id, "description", e.target.value)}
                       disabled={locked}
-                      className="px-2 py-1.5 text-base bg-[var(--bg-field)] border border-[var(--border-control)] rounded disabled:opacity-60"
+                      className="px-2 py-1.5 text-base pointer-fine:text-sm bg-[var(--bg-field)] border border-[var(--border-control)] rounded disabled:opacity-60"
                     />
                     <input
                       type="number"
@@ -309,7 +309,7 @@ export function EditInvoiceSlideOver({
                         updateItem(m.id, "quantity", Number.isFinite(qty) ? qty : 0);
                       }}
                       disabled={locked}
-                      className="px-2 py-1.5 text-base font-mono bg-[var(--bg-field)] border border-[var(--border-control)] rounded disabled:opacity-60"
+                      className="px-2 py-1.5 text-base pointer-fine:text-sm font-mono bg-[var(--bg-field)] border border-[var(--border-control)] rounded disabled:opacity-60"
                     />
                     <input
                       type="number"
@@ -321,7 +321,7 @@ export function EditInvoiceSlideOver({
                         updateItem(m.id, "unit_rate", Number.isFinite(rate) ? rate : 0);
                       }}
                       disabled={locked}
-                      className="px-2 py-1.5 text-base font-mono bg-[var(--bg-field)] border border-[var(--border-control)] rounded disabled:opacity-60"
+                      className="px-2 py-1.5 text-base pointer-fine:text-sm font-mono bg-[var(--bg-field)] border border-[var(--border-control)] rounded disabled:opacity-60"
                     />
                     <span className="px-2 py-1.5 text-sm font-mono text-right text-[var(--text-secondary)]">
                       ${lineAmount(m.quantity, m.unit_rate).toFixed(2)}
@@ -353,7 +353,7 @@ export function EditInvoiceSlideOver({
               onChange={(e) => setFooter(e.target.value)}
               rows={2}
               placeholder="e.g. Thank you for your business"
-              className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-[var(--text-primary)] text-base"
+              className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-[var(--text-primary)] text-base pointer-fine:text-sm"
             />
           </div>
           <div>
@@ -365,7 +365,7 @@ export function EditInvoiceSlideOver({
               onChange={(e) => setTerms(e.target.value)}
               rows={4}
               placeholder="Payment is due within 30 days..."
-              className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-[var(--text-primary)] text-base"
+              className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-[var(--text-primary)] text-base pointer-fine:text-sm"
             />
           </div>
           <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-4 py-3 space-y-1">

@@ -281,7 +281,7 @@ export function LogsContent({
               value={clientFilter}
               onChange={(e) => setClientFilter(e.target.value)}
               aria-label="Filter by client"
-              className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base text-[var(--text-primary)]"
+              className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm text-[var(--text-primary)]"
             >
               <option value="">All clients</option>
               {clients.map((c) => (
@@ -293,7 +293,7 @@ export function LogsContent({
               value={fromDate}
               onChange={(e) => setFromDate(e.target.value)}
               aria-label="From date"
-              className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base text-[var(--text-primary)]"
+              className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm text-[var(--text-primary)]"
               placeholder="From"
             />
             <input
@@ -301,7 +301,7 @@ export function LogsContent({
               value={toDate}
               onChange={(e) => setToDate(e.target.value)}
               aria-label="To date"
-              className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base text-[var(--text-primary)]"
+              className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm text-[var(--text-primary)]"
               placeholder="To"
             />
             <button

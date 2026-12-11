@@ -182,7 +182,7 @@ export function TimerBar() {
           value={activeTimer ? "" : clientId}
           onChange={(e) => setClientId(e.target.value)}
           disabled={!!activeTimer}
-          className="px-3 py-1.5 bg-transparent border border-[var(--border-control)] rounded-md text-base text-[var(--text-primary)] min-w-[120px] disabled:opacity-70"
+          className="px-3 py-1.5 bg-transparent border border-[var(--border-control)] rounded-md text-base pointer-fine:text-sm text-[var(--text-primary)] min-w-[120px] disabled:opacity-70"
         >
           <option value="">Client</option>
           {clients.map((c) => (
@@ -193,7 +193,7 @@ export function TimerBar() {
           value={activeTimer ? "" : projectId}
           onChange={(e) => setProjectId(e.target.value)}
           disabled={!!activeTimer || !clientId}
-          className="px-3 py-1.5 bg-transparent border border-[var(--border-control)] rounded-md text-base text-[var(--text-primary)] min-w-[140px] disabled:opacity-70"
+          className="px-3 py-1.5 bg-transparent border border-[var(--border-control)] rounded-md text-base pointer-fine:text-sm text-[var(--text-primary)] min-w-[140px] disabled:opacity-70"
         >
           <option value="">Project</option>
           {projects.map((p) => (
@@ -205,7 +205,7 @@ export function TimerBar() {
             value={activeTimer ? "" : taskId}
             onChange={(e) => setTaskId(e.target.value)}
             disabled={!!activeTimer || !projectId}
-            className="px-3 py-1.5 bg-transparent border border-[var(--border-control)] rounded-md text-base text-[var(--text-primary)] min-w-[140px] disabled:opacity-70"
+            className="px-3 py-1.5 bg-transparent border border-[var(--border-control)] rounded-md text-base pointer-fine:text-sm text-[var(--text-primary)] min-w-[140px] disabled:opacity-70"
           >
             <option value="">Task (optional)</option>
             {tasks.map((t) => (
@@ -222,7 +222,7 @@ export function TimerBar() {
                     onChange={(e) => setNewTaskName(e.target.value)}
                     onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), handleAddTask())}
                     placeholder="Task name"
-                    className="w-28 px-2 py-1 rounded border border-[var(--border-control)] bg-[var(--bg-field)] text-base text-[var(--text-primary)]"
+                    className="w-28 px-2 py-1 rounded border border-[var(--border-control)] bg-[var(--bg-field)] text-base pointer-fine:text-sm text-[var(--text-primary)]"
                     autoFocus
                   />
                   <button

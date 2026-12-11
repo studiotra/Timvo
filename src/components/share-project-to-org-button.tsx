@@ -154,7 +154,7 @@ export function ShareProjectToOrgButton({
               <select
                 value={orgId}
                 onChange={(e) => setOrgId(e.target.value)}
-                className="flex-1 rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base"
+                className="flex-1 rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base pointer-fine:text-xs"
               >
                 {organizations.map((o) => (
                   <option key={o.id} value={o.id}>

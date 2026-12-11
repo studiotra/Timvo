@@ -147,7 +147,7 @@ function ShareRow({
                   value={costRate}
                   onChange={(e) => setCostRate(e.target.value)}
                   placeholder="Contractor cost"
-                  className="mt-1 block w-32 rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base"
+                  className="mt-1 block w-32 rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base pointer-fine:text-sm"
                 />
               </label>
               <label className="text-xs text-[var(--text-secondary)]">
@@ -159,7 +159,7 @@ function ShareRow({
                   value={billRate}
                   onChange={(e) => setBillRate(e.target.value)}
                   placeholder="Client bill rate"
-                  className="mt-1 block w-32 rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base"
+                  className="mt-1 block w-32 rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base pointer-fine:text-sm"
                 />
               </label>
               <button

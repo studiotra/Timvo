@@ -63,7 +63,7 @@ export function OrgContractorsContent({
           type="email"
           placeholder="contractor@email.com"
           required
-          className="flex-1 rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base"
+          className="flex-1 rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm"
         />
         <button
           type="submit"

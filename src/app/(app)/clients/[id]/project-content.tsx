@@ -294,7 +294,7 @@ export function ProjectContent({
                     setStatusFilter(e.target.value as StatusFilter)
                   }
                   aria-label="Filter by status"
-                  className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-1.5 text-base text-[var(--text-primary)]"
+                  className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-1.5 text-base pointer-fine:text-sm text-[var(--text-primary)]"
                 >
                   <option value="active">Active</option>
                   <option value="archived">Archived</option>
@@ -304,7 +304,7 @@ export function ProjectContent({
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as SortOption)}
                   aria-label="Sort projects"
-                  className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-1.5 text-base text-[var(--text-primary)]"
+                  className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-1.5 text-base pointer-fine:text-sm text-[var(--text-primary)]"
                 >
                   <option value="name-asc">Name A–Z</option>
                   <option value="name-desc">Name Z–A</option>

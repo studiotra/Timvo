@@ -63,7 +63,7 @@ export function OrgPersonalSettings({
             <input
               name="full_name"
               defaultValue={fullName ?? ""}
-              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm"
             />
           </div>
           <div>
@@ -73,7 +73,7 @@ export function OrgPersonalSettings({
             <select
               name="timezone"
               defaultValue={timezone ?? "America/New_York"}
-              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm"
             >
               {timezones.map((tz) => (
                 <option key={tz} value={tz}>
@@ -89,7 +89,7 @@ export function OrgPersonalSettings({
             <select
               name="locale"
               defaultValue={locale ?? "en"}
-              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm"
             >
               {LOCALE_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>

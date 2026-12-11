@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import plugin from "tailwindcss/plugin";
 
 const config: Config = {
   darkMode: "class",
@@ -48,7 +49,13 @@ const config: Config = {
       },
     },
   },
-  plugins: [require("@tailwindcss/typography")],
+  plugins: [
+    require("@tailwindcss/typography"),
+    // Form fields stay at 16px on touch screens (iOS zooms below that) and drop to 14px with a mouse.
+    plugin(({ addVariant }) => {
+      addVariant("pointer-fine", "@media (pointer: fine)");
+    }),
+  ],
 };
 
 export default config;
