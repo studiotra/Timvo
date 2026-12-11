@@ -118,7 +118,7 @@ export function AcceptInviteForm({ token, email, clientName }: Props) {
         <button
           type="submit"
           disabled={loading}
-          className="w-full py-2.5 px-4 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-foreground)] font-semibold rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          className="w-full py-2.5 px-4 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-foreground)] font-semibold rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
         >
           {loading ? "Setting up..." : "Set up account"}
         </button>

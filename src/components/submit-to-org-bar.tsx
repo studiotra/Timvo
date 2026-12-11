@@ -57,7 +57,7 @@ export function SubmitToOrgBar({
         type="button"
         disabled={busy || selectedLogIds.length === 0}
         onClick={handleSubmit}
-        className="rounded-lg bg-[var(--accent)] px-3 py-1.5 text-sm font-semibold text-[var(--accent-foreground)] disabled:opacity-50"
+        className="rounded-lg bg-[var(--accent)] px-3 py-1.5 text-sm font-semibold text-[var(--accent-foreground)] disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
       >
         {busy
           ? "Submitting…"

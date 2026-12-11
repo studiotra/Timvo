@@ -249,25 +249,25 @@ export function ProjectDetailContent({
         <div className="flex flex-wrap gap-2 shrink-0">
           <button
             onClick={() => setManualLogOpen(true)}
-            className="px-4 py-2 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-foreground)] rounded-lg text-sm font-semibold"
+            className="px-4 py-2 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-foreground)] rounded-lg text-sm font-semibold [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
           >
             Manual Log
           </button>
           <button
             onClick={() => setCreateInvoiceOpen(true)}
-            className="px-4 py-2 border border-[var(--border)] rounded-lg text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-card)]"
+            className="px-4 py-2 border border-[var(--border)] rounded-lg text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-card)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
           >
             Generate Invoice
           </button>
           <button
             onClick={openEdit}
-            className="px-4 py-2 border border-[var(--border)] rounded-lg text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-card)]"
+            className="px-4 py-2 border border-[var(--border)] rounded-lg text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-card)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
           >
             Edit Project
           </button>
           <button
             onClick={handleDeleteProject}
-            className="px-4 py-2 border border-[var(--danger-border)] rounded-lg text-sm font-semibold text-[var(--danger-text)] hover:bg-[var(--danger-bg)]"
+            className="px-4 py-2 border border-[var(--danger-border)] rounded-lg text-sm font-semibold text-[var(--danger-text)] hover:bg-[var(--danger-bg)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
           >
             Delete Project
           </button>
@@ -492,7 +492,7 @@ export function ProjectDetailContent({
                         type="button"
                         onClick={handleUpdateTask}
                         disabled={savingTask}
-                        className="text-sm text-[var(--accent-text)] hover:underline disabled:opacity-50"
+                        className="text-sm text-[var(--accent-text)] hover:underline disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                       >
                         {savingTask ? "Saving…" : "Save"}
                       </button>
@@ -500,7 +500,7 @@ export function ProjectDetailContent({
                         type="button"
                         onClick={clearEditState}
                         disabled={savingTask}
-                        className="text-sm text-[var(--text-muted)] hover:underline"
+                        className="text-sm text-[var(--text-muted)] hover:underline [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                       >
                         Cancel
                       </button>
@@ -513,7 +513,7 @@ export function ProjectDetailContent({
                             type="checkbox"
                             checked={!!task.isDone}
                             onChange={() => handleToggleDone(task)}
-                            className="h-4 w-4 shrink-0 rounded border-[var(--border-control)]"
+                            className="h-4 w-4 shrink-0 rounded border-[var(--border-control)] [@media(pointer:coarse)]:h-6 [@media(pointer:coarse)]:w-6"
                             aria-label={
                               task.isDone
                                 ? `Mark "${task.name}" not done`
@@ -545,14 +545,14 @@ export function ProjectDetailContent({
                         </span>
                       </div>
                       {task.id ? (
-                        <div className="flex shrink-0 items-center gap-2 opacity-0 group-hover/task:opacity-100 transition-opacity">
+                        <div className="flex shrink-0 items-center gap-2 opacity-0 group-hover/task:opacity-100 transition-opacity [@media(hover:none)]:!opacity-100">
                           {taskFeatures.extras && (
                             <>
                               <button
                                 type="button"
                                 onClick={() => handleMoveTask(task.id!, -1)}
                                 disabled={!canMoveUp || reordering}
-                                className="text-xs text-[var(--text-muted)] hover:underline disabled:opacity-30"
+                                className="text-xs text-[var(--text-muted)] hover:underline disabled:opacity-30 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                                 aria-label="Move up"
                               >
                                 ↑
@@ -561,7 +561,7 @@ export function ProjectDetailContent({
                                 type="button"
                                 onClick={() => handleMoveTask(task.id!, 1)}
                                 disabled={!canMoveDown || reordering}
-                                className="text-xs text-[var(--text-muted)] hover:underline disabled:opacity-30"
+                                className="text-xs text-[var(--text-muted)] hover:underline disabled:opacity-30 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                                 aria-label="Move down"
                               >
                                 ↓
@@ -571,7 +571,7 @@ export function ProjectDetailContent({
                           <button
                             type="button"
                             onClick={() => startEditTask(task)}
-                            className="text-xs text-[var(--accent-text)] hover:underline"
+                            className="text-xs text-[var(--accent-text)] hover:underline [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                           >
                             Edit
                           </button>
@@ -580,7 +580,7 @@ export function ProjectDetailContent({
                             onClick={() =>
                               handleDeleteTask(task.id, task.name)
                             }
-                            className="text-xs text-[var(--danger-text)] hover:underline"
+                            className="text-xs text-[var(--danger-text)] hover:underline [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                           >
                             Delete
                           </button>
@@ -618,7 +618,7 @@ export function ProjectDetailContent({
                               <button
                                 type="button"
                                 onClick={() => openEditLog(log)}
-                                className="text-xs text-[var(--accent-text)] hover:underline"
+                                className="text-xs text-[var(--accent-text)] hover:underline [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                               >
                                 Edit
                               </button>
@@ -628,7 +628,7 @@ export function ProjectDetailContent({
                                 disabled={
                                   !flags.canDelete || deletingLogId === log.id
                                 }
-                                className="text-xs text-[var(--danger-text)] hover:underline disabled:cursor-not-allowed disabled:opacity-50"
+                                className="text-xs text-[var(--danger-text)] hover:underline disabled:cursor-not-allowed disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                                 title={
                                   log.is_billed
                                     ? "Cannot delete billed log"
@@ -651,7 +651,7 @@ export function ProjectDetailContent({
           <button
             type="button"
             onClick={() => setAddTaskOpen(true)}
-            className="text-sm text-[var(--accent-text)] hover:underline"
+            className="text-sm text-[var(--accent-text)] hover:underline [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
           >
             + Add task
           </button>

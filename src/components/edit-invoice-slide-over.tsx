@@ -265,7 +265,7 @@ export function EditInvoiceSlideOver({
               <label className="text-sm font-medium text-[var(--text-secondary)]">
                 Line items
               </label>
-              <button type="button" onClick={addItem} className="text-xs text-[var(--accent-text)] hover:underline">
+              <button type="button" onClick={addItem} className="text-xs text-[var(--accent-text)] hover:underline [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]">
                 + Add line
               </button>
             </div>
@@ -330,7 +330,7 @@ export function EditInvoiceSlideOver({
                       type="button"
                       onClick={() => removeItem(m.id)}
                       disabled={locked}
-                      className="text-[var(--danger-text)] hover:underline text-sm disabled:opacity-40 disabled:cursor-not-allowed"
+                      className="text-[var(--danger-text)] hover:underline text-sm disabled:opacity-40 disabled:cursor-not-allowed [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                       aria-label={locked ? "Locked from time log" : "Remove"}
                       title={locked ? "Locked from time log" : "Remove"}
                     >
@@ -399,14 +399,14 @@ export function EditInvoiceSlideOver({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 border border-[var(--border)] rounded-lg text-[var(--text-primary)] hover:bg-[var(--bg-card)]"
+              className="px-4 py-2 border border-[var(--border)] rounded-lg text-[var(--text-primary)] hover:bg-[var(--bg-card)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="px-4 py-2 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-foreground)] font-semibold rounded-lg disabled:opacity-50"
+              className="px-4 py-2 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-foreground)] font-semibold rounded-lg disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
             >
               {submitting ? "Saving…" : "Save"}
             </button>

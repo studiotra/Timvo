@@ -41,7 +41,7 @@ export default async function OrgDashboardPage() {
       <div className="grid gap-4 md:grid-cols-3">
         <Link
           href="/org/clients"
-          className="rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-5 transition-colors hover:border-[var(--accent-border)]"
+          className="rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-5 transition-colors hover:border-[var(--accent-border)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px] [@media(pointer:coarse)]:inline-flex [@media(pointer:coarse)]:items-center"
         >
           <h2 className="font-semibold text-[var(--text-primary)]">Manage clients</h2>
           <p className="mt-1 text-sm text-[var(--text-secondary)]">
@@ -50,7 +50,7 @@ export default async function OrgDashboardPage() {
         </Link>
         <Link
           href="/org/timesheets"
-          className="rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-5 transition-colors hover:border-[var(--accent-border)]"
+          className="rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-5 transition-colors hover:border-[var(--accent-border)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px] [@media(pointer:coarse)]:inline-flex [@media(pointer:coarse)]:items-center"
         >
           <h2 className="font-semibold text-[var(--text-primary)]">Review timesheets</h2>
           <p className="mt-1 text-sm text-[var(--text-secondary)]">
@@ -61,7 +61,7 @@ export default async function OrgDashboardPage() {
         </Link>
         <Link
           href="/org/reports"
-          className="rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-5 transition-colors hover:border-[var(--accent-border)]"
+          className="rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-5 transition-colors hover:border-[var(--accent-border)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px] [@media(pointer:coarse)]:inline-flex [@media(pointer:coarse)]:items-center"
         >
           <h2 className="font-semibold text-[var(--text-primary)]">Reports & retainers</h2>
           <p className="mt-1 text-sm text-[var(--text-secondary)]">

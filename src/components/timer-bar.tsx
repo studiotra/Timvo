@@ -164,7 +164,7 @@ export function TimerBar() {
           type="button"
           onClick={handleToggle}
           disabled={actionLoading}
-          className="px-4 py-2 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-foreground)] font-semibold rounded-lg text-sm transition-colors disabled:opacity-50"
+          className="px-4 py-2 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-foreground)] font-semibold rounded-lg text-sm transition-colors disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
         >
           {actionLoading
             ? "..."
@@ -228,14 +228,14 @@ export function TimerBar() {
                   <button
                     type="button"
                     onClick={handleAddTask}
-                    className="text-xs px-2 py-1 rounded bg-[var(--accent)] text-[var(--accent-foreground)] hover:bg-[var(--accent-hover)]"
+                    className="text-xs px-2 py-1 rounded bg-[var(--accent)] text-[var(--accent-foreground)] hover:bg-[var(--accent-hover)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                   >
                     Add
                   </button>
                   <button
                     type="button"
                     onClick={() => { setAddingTask(false); setNewTaskName(""); }}
-                    className="text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                    className="text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                   >
                     ✕
                   </button>
@@ -244,7 +244,7 @@ export function TimerBar() {
                 <button
                   type="button"
                   onClick={() => setAddingTask(true)}
-                  className="text-xs text-[var(--accent-text)] hover:underline"
+                  className="text-xs text-[var(--accent-text)] hover:underline [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                 >
                   + New task
                 </button>

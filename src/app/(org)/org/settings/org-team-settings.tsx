@@ -113,7 +113,7 @@ export function OrgTeamSettings({
             <button
               type="submit"
               disabled={busy}
-              className="rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-foreground)] disabled:opacity-50"
+              className="rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-foreground)] disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
             >
               {busy ? "Adding…" : "Add member"}
             </button>
@@ -181,7 +181,7 @@ export function OrgTeamSettings({
                         type="button"
                         disabled={actingId === m.id}
                         onClick={() => handleRemove(m.id)}
-                        className="text-xs font-semibold text-[var(--danger-text)] hover:underline disabled:opacity-50"
+                        className="text-xs font-semibold text-[var(--danger-text)] hover:underline disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                       >
                         Remove
                       </button>

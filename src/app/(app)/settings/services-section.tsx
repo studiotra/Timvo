@@ -122,7 +122,7 @@ export function ServicesSection({
           )}
           <button
             onClick={openAdd}
-            className="rounded-md bg-[var(--accent-bg)] px-2.5 py-1 text-xs font-semibold text-[var(--accent-text)] hover:underline"
+            className="rounded-md bg-[var(--accent-bg)] px-2.5 py-1 text-xs font-semibold text-[var(--accent-text)] hover:underline [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
           >
             Add Service
           </button>
@@ -170,10 +170,10 @@ export function ServicesSection({
                     </span>
                   )}
                 </span>
-                <div className="flex gap-3 opacity-0 group-hover:opacity-100 transition-opacity">
+                <div className="flex gap-3 opacity-0 group-hover:opacity-100 transition-opacity [@media(hover:none)]:!opacity-100">
                   <button
                     onClick={() => openEdit(s)}
-                    className="text-sm text-[var(--accent-text)] hover:underline"
+                    className="text-sm text-[var(--accent-text)] hover:underline [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                   >
                     Edit
                   </button>
@@ -181,21 +181,21 @@ export function ServicesSection({
                     (archived ? (
                       <button
                         onClick={() => handleUnarchive(s)}
-                        className="text-sm text-[var(--accent-text)] hover:underline"
+                        className="text-sm text-[var(--accent-text)] hover:underline [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                       >
                         Restore
                       </button>
                     ) : (
                       <button
                         onClick={() => handleArchive(s)}
-                        className="text-sm text-[var(--text-muted)] hover:underline"
+                        className="text-sm text-[var(--text-muted)] hover:underline [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                       >
                         Archive
                       </button>
                     ))}
                   <button
                     onClick={() => handleDelete(s)}
-                    className="text-sm text-[var(--danger-text)] hover:underline"
+                    className="text-sm text-[var(--danger-text)] hover:underline [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                   >
                     Delete
                   </button>

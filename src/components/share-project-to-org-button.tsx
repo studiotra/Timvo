@@ -101,7 +101,7 @@ export function ShareProjectToOrgButton({
           if (!open) updatePosition();
           setOpen((v) => !v);
         }}
-        className="rounded-md border border-[var(--border)] px-2 py-1 text-xs font-semibold text-[var(--text-secondary)] hover:border-[var(--accent-border)] hover:text-[var(--accent-text)]"
+        className="rounded-md border border-[var(--border)] px-2 py-1 text-xs font-semibold text-[var(--text-secondary)] hover:border-[var(--accent-border)] hover:text-[var(--accent-text)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
       >
         {active.length ? `Shared (${active.length})` : "Share to agency"}
       </button>
@@ -132,7 +132,7 @@ export function ShareProjectToOrgButton({
                         type="button"
                         disabled={busy}
                         onClick={() => handleRevoke(s.organizationId)}
-                        className="text-[var(--danger-text)] hover:underline disabled:opacity-50"
+                        className="text-[var(--danger-text)] hover:underline disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                       >
                         Revoke
                       </button>
@@ -166,7 +166,7 @@ export function ShareProjectToOrgButton({
                 type="button"
                 disabled={busy || !orgId}
                 onClick={handleShare}
-                className="rounded-lg bg-[var(--accent)] px-2 py-1.5 text-xs font-semibold text-[var(--accent-foreground)] disabled:opacity-50"
+                className="rounded-lg bg-[var(--accent)] px-2 py-1.5 text-xs font-semibold text-[var(--accent-foreground)] disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
               >
                 Share
               </button>

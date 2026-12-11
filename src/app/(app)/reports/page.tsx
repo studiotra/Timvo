@@ -130,7 +130,7 @@ export default async function ReportsPage() {
                 <Link
                   key={p.projectId}
                   href={`/clients/${p.clientId}`}
-                  className="block rounded-lg border border-[var(--warning-border)] bg-[var(--bg-app)]/50 px-4 py-3 hover:bg-[var(--warning-bg)] transition-colors"
+                  className="block rounded-lg border border-[var(--warning-border)] bg-[var(--bg-app)]/50 px-4 py-3 hover:bg-[var(--warning-bg)] transition-colors [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                 >
                   <div className="flex justify-between items-start gap-2">
                     <div>
@@ -181,7 +181,7 @@ export default async function ReportsPage() {
                   <Link
                     key={clientId}
                     href={`/clients/${clientId}`}
-                    className="flex items-center justify-between gap-3 px-4 py-3 hover:bg-[var(--bg-app)] transition-colors"
+                    className="flex items-center justify-between gap-3 px-4 py-3 hover:bg-[var(--bg-app)] transition-colors [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                   >
                     <div className="min-w-0 flex-1">
                       <span className="text-sm font-medium text-[var(--text-primary)] truncate block">
@@ -220,7 +220,7 @@ export default async function ReportsPage() {
                   <Link
                     key={clientId}
                     href={`/clients/${clientId}`}
-                    className="flex items-center justify-between px-4 py-3 hover:bg-[var(--bg-app)] transition-colors"
+                    className="flex items-center justify-between px-4 py-3 hover:bg-[var(--bg-app)] transition-colors [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                   >
                     <span className="text-sm text-[var(--text-primary)] truncate">
                       {clientName}

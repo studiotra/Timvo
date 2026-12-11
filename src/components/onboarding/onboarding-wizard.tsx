@@ -71,7 +71,7 @@ export function OnboardingWizard({ variant, displayName, onDismiss }: Props) {
             type="button"
             onClick={() => void handleSkip()}
             disabled={busy}
-            className="text-[12px] font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] disabled:opacity-50"
+            className="text-[12px] font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
           >
             Skip tour
           </button>
@@ -108,7 +108,7 @@ export function OnboardingWizard({ variant, displayName, onDismiss }: Props) {
           {step.cta && (
             <Link
               href={step.cta.href}
-              className="mt-6 inline-flex text-[13px] font-semibold text-[var(--accent-text)] hover:text-[var(--accent-text)]"
+              className="mt-6 inline-flex text-[13px] font-semibold text-[var(--accent-text)] hover:underline [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px] [@media(pointer:coarse)]:items-center"
               onClick={() => void handleSkip()}
             >
               {step.cta.label} →
@@ -125,7 +125,7 @@ export function OnboardingWizard({ variant, displayName, onDismiss }: Props) {
                 aria-label={`Step ${i + 1}`}
                 onClick={() => setIndex(i)}
                 className={cn(
-                  "h-2 rounded-full transition-all",
+                  "h-2 rounded-full transition-all [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]",
                   i === index ? "w-6 bg-[var(--accent)]" : "w-2 bg-[var(--border)] hover:bg-[var(--accent-bg)]"
                 )}
               />
@@ -137,7 +137,7 @@ export function OnboardingWizard({ variant, displayName, onDismiss }: Props) {
                 type="button"
                 onClick={() => setIndex((i) => i - 1)}
                 disabled={busy}
-                className="rounded-lg border border-[var(--border)] px-4 py-2 text-[13px] font-medium text-[var(--text-secondary)] hover:bg-[var(--row-hover)] disabled:opacity-50"
+                className="rounded-lg border border-[var(--border)] px-4 py-2 text-[13px] font-medium text-[var(--text-secondary)] hover:bg-[var(--row-hover)] disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
               >
                 Back
               </button>
@@ -146,7 +146,7 @@ export function OnboardingWizard({ variant, displayName, onDismiss }: Props) {
               type="button"
               onClick={() => void handleNext()}
               disabled={busy}
-              className="rounded-lg bg-[var(--accent)] px-5 py-2 text-[13px] font-semibold text-[var(--accent-foreground)] hover:bg-[var(--accent-hover)] disabled:opacity-50"
+              className="rounded-lg bg-[var(--accent)] px-5 py-2 text-[13px] font-semibold text-[var(--accent-foreground)] hover:bg-[var(--accent-hover)] disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
             >
               {busy ? "Saving…" : isLast ? "Finish" : "Next"}
             </button>

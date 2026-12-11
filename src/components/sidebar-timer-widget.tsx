@@ -281,7 +281,7 @@ export function SidebarTimerWidget({ scope = "contractor" }: { scope?: TimerScop
           type="button"
           onClick={handleStop}
           disabled={actionLoading}
-          className="w-full rounded-md border border-[var(--danger-border)] bg-[var(--danger-bg)] px-2 py-1.5 text-xs font-semibold text-[var(--danger-text)] transition-colors hover:underline disabled:opacity-50"
+          className="w-full rounded-md border border-[var(--danger-border)] bg-[var(--danger-bg)] px-2 py-1.5 text-xs font-semibold text-[var(--danger-text)] transition-colors hover:underline disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
         >
           ■ Stop Timer
         </button>
@@ -375,14 +375,14 @@ export function SidebarTimerWidget({ scope = "contractor" }: { scope?: TimerScop
               <button
                 type="button"
                 onClick={handleAddTask}
-                className="rounded bg-[var(--accent)] px-2 py-1 text-xs text-[var(--accent-foreground)]"
+                className="rounded bg-[var(--accent)] px-2 py-1 text-xs text-[var(--accent-foreground)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
               >
                 Add
               </button>
               <button
                 type="button"
                 onClick={() => { setAddingTask(false); setNewTaskName(""); }}
-                className="text-xs text-[var(--text-muted)]"
+                className="text-xs text-[var(--text-muted)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
               >
                 ✕
               </button>
@@ -391,7 +391,7 @@ export function SidebarTimerWidget({ scope = "contractor" }: { scope?: TimerScop
             <button
               type="button"
               onClick={() => setAddingTask(true)}
-              className="text-xs text-[var(--accent-text)] hover:underline"
+              className="text-xs text-[var(--accent-text)] hover:underline [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
             >
               + New task
             </button>
@@ -402,7 +402,7 @@ export function SidebarTimerWidget({ scope = "contractor" }: { scope?: TimerScop
         type="button"
         onClick={handleStart}
         disabled={actionLoading || !clientId || projects.length === 0 || !serviceId}
-        className="w-full rounded-lg bg-[var(--accent)] px-2 py-1.5 text-xs font-semibold text-[var(--accent-foreground)] transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-50"
+        className="w-full rounded-lg bg-[var(--accent)] px-2 py-1.5 text-xs font-semibold text-[var(--accent-foreground)] transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
       >
         ▶ Start Timer
       </button>

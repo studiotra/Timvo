@@ -67,7 +67,7 @@ export function ProjectContractorsPanel({
           <button
             type="button"
             onClick={() => setOpen((value) => !value)}
-            className="text-xs font-semibold text-[var(--accent-text)] hover:underline"
+            className="text-xs font-semibold text-[var(--accent-text)] hover:underline [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
           >
             {open ? "Close" : "Edit"}
           </button>
@@ -93,7 +93,7 @@ export function ProjectContractorsPanel({
                   type="button"
                   disabled={busy}
                   onClick={() => handleRemove(c.contractorUserId)}
-                  className="text-[var(--danger-text)] hover:underline disabled:opacity-50"
+                  className="text-[var(--danger-text)] hover:underline disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                 >
                   Remove
                 </button>
@@ -139,7 +139,7 @@ export function ProjectContractorsPanel({
               <button
                 type="submit"
                 disabled={busy}
-                className="rounded-lg border border-[var(--border)] px-3 py-1.5 text-xs font-semibold disabled:opacity-50"
+                className="rounded-lg border border-[var(--border)] px-3 py-1.5 text-xs font-semibold disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
               >
                 Assign
               </button>

@@ -97,7 +97,7 @@ export function ClientsContent({
         </div>
         <button
           onClick={openAdd}
-          className="rounded-lg bg-[var(--accent)] px-4 py-2.5 text-[12px] font-bold text-[var(--accent-foreground)] transition-all hover:-translate-y-px"
+          className="rounded-lg bg-[var(--accent)] px-4 py-2.5 text-[12px] font-bold text-[var(--accent-foreground)] transition-all hover:-translate-y-px [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
         >
           + {t("clients.addClient")}
         </button>
@@ -119,7 +119,7 @@ export function ClientsContent({
           <Link
             key={client.id}
             href={`/clients/${client.id}`}
-            className="group rounded-[14px] border border-[var(--border)] bg-[var(--bg-card)] p-4 transition-all hover:-translate-y-px hover:border-[var(--accent-border)] hover:shadow-lg hover:shadow-black/20"
+            className="group rounded-[14px] border border-[var(--border)] bg-[var(--bg-card)] p-4 transition-all hover:-translate-y-px hover:border-[var(--accent-border)] hover:shadow-lg hover:shadow-black/20 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px] [@media(pointer:coarse)]:inline-flex [@media(pointer:coarse)]:items-center"
           >
             <div
               className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl text-[15px] font-extrabold text-white"
@@ -148,13 +148,13 @@ export function ClientsContent({
                 ACTIVE
               </span>
             </div>
-            <div className="mt-3 flex gap-2 opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100">
+            <div className="mt-3 flex gap-2 opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100 [@media(hover:none)]:!opacity-100">
               <button
                 onClick={(e) => {
                   e.preventDefault();
                   openEdit(client);
                 }}
-                className="text-xs font-semibold text-[var(--accent-text)] hover:underline"
+                className="text-xs font-semibold text-[var(--accent-text)] hover:underline [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
               >
                 {t("common.edit")}
               </button>
@@ -164,7 +164,7 @@ export function ClientsContent({
                   handleDelete(client.id);
                 }}
                 disabled={deletingId === client.id}
-                className="text-xs font-semibold text-[var(--danger-text)] hover:underline disabled:opacity-50"
+                className="text-xs font-semibold text-[var(--danger-text)] hover:underline disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
               >
                 {deletingId === client.id ? "Deleting…" : t("common.delete")}
               </button>
@@ -173,7 +173,7 @@ export function ClientsContent({
         ))}
         <button
           onClick={openAdd}
-          className="flex min-h-[140px] cursor-pointer flex-col items-center justify-center gap-2 rounded-[14px] border border-dashed border-[var(--border-control)] transition-all hover:border-[var(--accent-border)] hover:bg-[var(--accent-bg)] hover:text-[var(--accent-text)]"
+          className="flex min-h-[140px] cursor-pointer flex-col items-center justify-center gap-2 rounded-[14px] border border-dashed border-[var(--border-control)] transition-all hover:border-[var(--accent-border)] hover:bg-[var(--accent-bg)] hover:text-[var(--accent-text)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
         >
           <span className="text-2xl">+</span>
           <span className="text-[12px] font-semibold">{t("clients.newClient")}</span>
@@ -207,7 +207,7 @@ export function ClientsContent({
             {filteredClients.length === 0 ? (
               <button
                 onClick={openAdd}
-                className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-2.5 font-semibold text-[var(--accent-foreground)] hover:bg-[var(--accent-hover)] transition-colors"
+                className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-2.5 font-semibold text-[var(--accent-foreground)] hover:bg-[var(--accent-hover)] transition-colors [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
               >
                 + Add Client
               </button>
@@ -222,7 +222,7 @@ export function ClientsContent({
             <Link
               key={p.id}
               href={`/clients/${p.clientId}/projects/${p.id}`}
-              className={`flex items-center gap-3 px-5 py-3 transition-colors hover:bg-[var(--row-hover)] ${
+              className={`flex items-center gap-3 px-5 py-3 transition-colors hover:bg-[var(--row-hover)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px] ${
                 i < filteredProjects.length - 1 ? "border-b border-[var(--divider)]" : ""
               }`}
             >

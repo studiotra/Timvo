@@ -78,7 +78,7 @@ export function SlackSettings({
               type="button"
               onClick={handleDisconnect}
               disabled={busy}
-              className="rounded-lg border border-[var(--border)] px-4 py-2 text-[13px] font-semibold text-[var(--text-primary)] hover:bg-[var(--row-hover)] disabled:opacity-50"
+              className="rounded-lg border border-[var(--border)] px-4 py-2 text-[13px] font-semibold text-[var(--text-primary)] hover:bg-[var(--row-hover)] disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
             >
               {busy ? "Disconnecting…" : "Disconnect Slack"}
             </button>
@@ -86,7 +86,7 @@ export function SlackSettings({
         ) : configured ? (
           <a
             href={oauthHref}
-            className="inline-flex rounded-lg bg-[var(--accent)] px-4 py-2 text-[13px] font-semibold text-[var(--accent-foreground)] hover:bg-[var(--accent-hover)]"
+            className="inline-flex rounded-lg bg-[var(--accent)] px-4 py-2 text-[13px] font-semibold text-[var(--accent-foreground)] hover:bg-[var(--accent-hover)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px] [@media(pointer:coarse)]:items-center"
           >
             Connect Slack
           </a>

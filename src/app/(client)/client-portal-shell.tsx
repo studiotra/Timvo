@@ -24,7 +24,7 @@ export function ClientPortalShell({
 
   return (
     <header className="flex h-14 items-center justify-between border-b border-[var(--border)] bg-[var(--bg-sidebar)] px-6">
-      <Link href="/client" className="flex items-center gap-2">
+      <Link href="/client" className="flex items-center gap-2 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]">
         <TimvoLogo variant="mark" height={28} />
         <span className="font-bold text-[var(--text-primary)]">{invitorBusinessName}</span>
         <span className="text-sm text-[var(--text-muted)]">— Client Portal</span>
@@ -40,7 +40,7 @@ export function ClientPortalShell({
         )}
         <button
           onClick={handleSignOut}
-          className="text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+          className="text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
         >
           Sign out
         </button>

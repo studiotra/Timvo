@@ -58,7 +58,7 @@ export function OrganizationSignupForm({
     <div className="min-h-screen flex items-center justify-center bg-[var(--bg-app)] px-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <Link href="/welcome" className="inline-flex justify-center hover:opacity-90">
+          <Link href="/welcome" className="inline-flex justify-center hover:opacity-90 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px] [@media(pointer:coarse)]:items-center">
             <TimvoLogo variant="logo" surface="auto" height={40} priority />
           </Link>
           <h1 className="mt-4 text-xl font-bold text-[var(--text-primary)]">Sign up as Agency</h1>
@@ -72,7 +72,7 @@ export function OrganizationSignupForm({
         <div className="mb-6 grid grid-cols-2 gap-3">
           <Link
             href="/login?signup=contractor"
-            className="rounded-xl border border-[var(--border)] bg-[var(--bg-card)]/50 px-3 py-3 text-center transition hover:border-[var(--accent-border)]"
+            className="rounded-xl border border-[var(--border)] bg-[var(--bg-card)]/50 px-3 py-3 text-center transition hover:border-[var(--accent-border)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px] [@media(pointer:coarse)]:inline-flex [@media(pointer:coarse)]:items-center"
           >
             <p className="text-[14px] font-semibold text-[var(--text-primary)]">Contractor</p>
             <p className="mt-0.5 text-xs text-[var(--text-muted)]">Solo / freelancer</p>
@@ -133,7 +133,7 @@ export function OrganizationSignupForm({
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-2.5 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-foreground)] font-semibold rounded-lg disabled:opacity-50"
+              className="w-full py-2.5 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-foreground)] font-semibold rounded-lg disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
             >
               {loading ? "Creating…" : "Create agency account"}
             </button>

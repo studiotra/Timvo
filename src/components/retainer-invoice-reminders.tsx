@@ -77,7 +77,7 @@ export function RetainerInvoiceReminders() {
             <div className="flex flex-shrink-0 gap-2">
               <Link
                 href={href}
-                className="rounded-lg bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-foreground)]"
+                className="rounded-lg bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-foreground)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px] [@media(pointer:coarse)]:inline-flex [@media(pointer:coarse)]:items-center"
               >
                 {action}
               </Link>
@@ -85,7 +85,7 @@ export function RetainerInvoiceReminders() {
                 type="button"
                 disabled={busyId === item.id}
                 onClick={() => dismiss(item.id)}
-                className="rounded-lg border border-[var(--border)] px-3 py-1.5 text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--row-hover)] disabled:opacity-50"
+                className="rounded-lg border border-[var(--border)] px-3 py-1.5 text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--row-hover)] disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
               >
                 Dismiss
               </button>

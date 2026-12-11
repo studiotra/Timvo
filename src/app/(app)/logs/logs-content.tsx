@@ -256,21 +256,21 @@ export function LogsContent({
           <div className="flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-1">
             <button
               onClick={() => setDisplayMode("list")}
-              className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition ${displayMode === "list" ? "bg-[var(--accent)] text-[var(--accent-foreground)]" : "text-[var(--text-secondary)] hover:bg-[var(--row-hover)]"}`}
+              className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px] ${displayMode === "list" ? "bg-[var(--accent)] text-[var(--accent-foreground)]" : "text-[var(--text-secondary)] hover:bg-[var(--row-hover)]"}`}
             >
               <List className="h-4 w-4" />
               List
             </button>
             <button
               onClick={() => setDisplayMode("calendar")}
-              className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition ${displayMode === "calendar" ? "bg-[var(--accent)] text-[var(--accent-foreground)]" : "text-[var(--text-secondary)] hover:bg-[var(--row-hover)]"}`}
+              className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px] ${displayMode === "calendar" ? "bg-[var(--accent)] text-[var(--accent-foreground)]" : "text-[var(--text-secondary)] hover:bg-[var(--row-hover)]"}`}
             >
               <Calendar className="h-4 w-4" />
               Calendar
             </button>
             <button
               onClick={() => setDisplayMode("map")}
-              className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition ${displayMode === "map" ? "bg-[var(--accent)] text-[var(--accent-foreground)]" : "text-[var(--text-secondary)] hover:bg-[var(--row-hover)]"}`}
+              className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px] ${displayMode === "map" ? "bg-[var(--accent)] text-[var(--accent-foreground)]" : "text-[var(--text-secondary)] hover:bg-[var(--row-hover)]"}`}
             >
               <MapIcon className="h-4 w-4" />
               Map
@@ -307,7 +307,7 @@ export function LogsContent({
             <button
               type="button"
               onClick={applyFilters}
-              className="rounded-lg border border-[var(--border)] bg-[var(--accent)] px-3 py-2 text-sm font-medium text-[var(--accent-foreground)] hover:bg-[var(--accent-hover)]"
+              className="rounded-lg border border-[var(--border)] bg-[var(--accent)] px-3 py-2 text-sm font-medium text-[var(--accent-foreground)] hover:bg-[var(--accent-hover)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
             >
               Apply
             </button>
@@ -320,7 +320,7 @@ export function LogsContent({
                   setToDate("");
                   updateParams({ client: "", from: "", to: "" });
                 }}
-                className="text-sm text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                className="text-sm text-[var(--text-muted)] hover:text-[var(--text-primary)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
               >
                 Clear filters
               </button>
@@ -337,7 +337,7 @@ export function LogsContent({
                   key={value}
                   type="button"
                   onClick={() => updateParams({ group: value === "all" ? "" : value })}
-                  className={`rounded-md px-3 py-1.5 text-sm font-medium transition ${mapGroup === value ? "bg-[var(--accent)] text-[var(--accent-foreground)]" : "text-[var(--text-secondary)] hover:bg-[var(--row-hover)]"}`}
+                  className={`rounded-md px-3 py-1.5 text-sm font-medium transition [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px] ${mapGroup === value ? "bg-[var(--accent)] text-[var(--accent-foreground)]" : "text-[var(--text-secondary)] hover:bg-[var(--row-hover)]"}`}
                 >
                   {label}
                 </button>
@@ -349,14 +349,14 @@ export function LogsContent({
               <button
                 type="button"
                 onClick={() => setViewOffset("week", 0)}
-                className={`rounded-md px-3 py-1.5 text-sm font-medium transition ${view === "week" ? "bg-[var(--accent)] text-[var(--accent-foreground)]" : "text-[var(--text-secondary)] hover:bg-[var(--row-hover)]"}`}
+                className={`rounded-md px-3 py-1.5 text-sm font-medium transition [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px] ${view === "week" ? "bg-[var(--accent)] text-[var(--accent-foreground)]" : "text-[var(--text-secondary)] hover:bg-[var(--row-hover)]"}`}
               >
                 Week
               </button>
               <button
                 type="button"
                 onClick={() => setViewOffset("month", 0)}
-                className={`rounded-md px-3 py-1.5 text-sm font-medium transition ${view === "month" ? "bg-[var(--accent)] text-[var(--accent-foreground)]" : "text-[var(--text-secondary)] hover:bg-[var(--row-hover)]"}`}
+                className={`rounded-md px-3 py-1.5 text-sm font-medium transition [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px] ${view === "month" ? "bg-[var(--accent)] text-[var(--accent-foreground)]" : "text-[var(--text-secondary)] hover:bg-[var(--row-hover)]"}`}
               >
                 Month
               </button>
@@ -367,7 +367,7 @@ export function LogsContent({
               <button
                 type="button"
                 onClick={() => setViewOffset(view, offset - 1)}
-                className="rounded-lg border border-[var(--border)] p-2 text-[var(--text-secondary)] hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)]"
+                className="rounded-lg border border-[var(--border)] p-2 text-[var(--text-secondary)] hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                 aria-label="Previous"
               >
                 <ChevronLeft className="h-4 w-4" />
@@ -378,7 +378,7 @@ export function LogsContent({
               <button
                 type="button"
                 onClick={() => setViewOffset(view, offset + 1)}
-                className="rounded-lg border border-[var(--border)] p-2 text-[var(--text-secondary)] hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)]"
+                className="rounded-lg border border-[var(--border)] p-2 text-[var(--text-secondary)] hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                 aria-label="Next"
               >
                 <ChevronRight className="h-4 w-4" />
@@ -389,7 +389,7 @@ export function LogsContent({
         <button
           type="button"
           onClick={() => setAddLogOpen(true)}
-          className="flex items-center gap-2 rounded-lg border border-[var(--border)] px-4 py-2 text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--bg-card)]"
+          className="flex items-center gap-2 rounded-lg border border-[var(--border)] px-4 py-2 text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--bg-card)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
         >
           <Plus className="h-4 w-4" />
           Add log
@@ -469,7 +469,7 @@ export function LogsContent({
               <button
                 type="button"
                 onClick={() => setViewOffset(view, offset - 1)}
-                className="rounded-lg border border-[var(--border)] p-2 text-[var(--text-secondary)] hover:bg-[var(--bg-app)]"
+                className="rounded-lg border border-[var(--border)] p-2 text-[var(--text-secondary)] hover:bg-[var(--bg-app)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                 aria-label="Previous"
               >
                 <ChevronLeft className="h-4 w-4" />
@@ -477,14 +477,14 @@ export function LogsContent({
               <button
                 type="button"
                 onClick={() => setViewOffset(view, 0)}
-                className="rounded-lg border border-[var(--border)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-app)] hover:text-[var(--text-primary)] sm:text-sm"
+                className="rounded-lg border border-[var(--border)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-app)] hover:text-[var(--text-primary)] sm:text-sm [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
               >
                 Today
               </button>
               <button
                 type="button"
                 onClick={() => setViewOffset(view, offset + 1)}
-                className="rounded-lg border border-[var(--border)] p-2 text-[var(--text-secondary)] hover:bg-[var(--bg-app)]"
+                className="rounded-lg border border-[var(--border)] p-2 text-[var(--text-secondary)] hover:bg-[var(--bg-app)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                 aria-label="Next"
               >
                 <ChevronRight className="h-4 w-4" />
@@ -545,7 +545,7 @@ export function LogsContent({
                           aria-label={`Show all ${dayLogs.length} logs for ${formatDateOnly(key, { month: "long", year: "numeric" })}`}
                           aria-haspopup="dialog"
                           aria-expanded={dayOpen}
-                          className="block w-full rounded px-1 py-0.5 text-left text-xs text-[var(--text-muted)] hover:bg-[var(--row-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                          className="block w-full rounded px-1 py-0.5 text-left text-xs text-[var(--text-muted)] hover:bg-[var(--row-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                         >
                           +{overflowCount} more
                         </button>
@@ -596,7 +596,7 @@ export function LogsContent({
                           }
                           aria-haspopup={dayLogs.length > 0 ? "dialog" : undefined}
                           aria-expanded={dayLogs.length > 0 ? dayOpen : undefined}
-                          className={`flex w-full flex-col items-start rounded px-0.5 py-0.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] disabled:cursor-default sm:hidden ${
+                          className={`flex w-full flex-col items-start rounded px-0.5 py-0.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] disabled:cursor-default sm:hidden [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px] ${
                             dim ? "opacity-40" : ""
                           }`}
                         >
@@ -647,7 +647,7 @@ export function LogsContent({
                                     aria-label={`Show all ${dayLogs.length} logs for ${formatDateOnly(cell.dateKey, { month: "long", year: "numeric" })}`}
                                     aria-haspopup="dialog"
                                     aria-expanded={dayOpen}
-                                    className="block w-full rounded px-1 py-0.5 text-left text-xs text-[var(--text-muted)] hover:bg-[var(--row-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                                    className="block w-full rounded px-1 py-0.5 text-left text-xs text-[var(--text-muted)] hover:bg-[var(--row-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                                   >
                                     +{overflowCount} more
                                   </button>
@@ -713,7 +713,7 @@ export function LogsContent({
                                 : prev.filter((id) => id !== log.id)
                             );
                           }}
-                          className="rounded border-[var(--border-control)]"
+                          className="rounded border-[var(--border-control)] [@media(pointer:coarse)]:h-6 [@media(pointer:coarse)]:w-6"
                           aria-label={`Select log ${log.id}`}
                         />
                       </td>
@@ -761,7 +761,7 @@ export function LogsContent({
                       <div className="flex items-center justify-center gap-1">
                         <button
                           onClick={() => setEditingLog(log)}
-                          className="rounded p-1.5 text-[var(--text-secondary)] hover:bg-[var(--row-hover)] hover:text-[var(--text-primary)]"
+                          className="rounded p-1.5 text-[var(--text-secondary)] hover:bg-[var(--row-hover)] hover:text-[var(--text-primary)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                           title="Edit"
                         >
                           <Pencil className="h-3.5 w-3.5" />
@@ -769,7 +769,7 @@ export function LogsContent({
                         <button
                           onClick={() => handleDelete(log.id)}
                           disabled={deletingId === log.id || log.is_billed}
-                          className="rounded p-1.5 text-[var(--text-secondary)] hover:bg-[var(--danger-bg)] hover:text-[var(--danger-text)] disabled:opacity-50 disabled:cursor-not-allowed"
+                          className="rounded p-1.5 text-[var(--text-secondary)] hover:bg-[var(--danger-bg)] hover:text-[var(--danger-text)] disabled:opacity-50 disabled:cursor-not-allowed [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                           title={log.is_billed ? "Cannot delete billed log" : "Delete"}
                         >
                           <Trash2 className="h-3.5 w-3.5" />
@@ -984,7 +984,7 @@ function MapLogCard({
   const timezone = useTimezone();
   return (
     <div className="flex items-center justify-between gap-3 rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2">
-      <button type="button" onClick={() => onEdit(log)} className="min-w-0 flex-1 text-left">
+      <button type="button" onClick={() => onEdit(log)} className="min-w-0 flex-1 text-left [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]">
         <div className="truncate text-sm text-[var(--text-primary)]">
           {log.description || log.project_name}
         </div>
@@ -1003,7 +1003,7 @@ function MapLogCard({
         type="button"
         onClick={() => onDelete(log.id)}
         disabled={deletingId === log.id || log.is_billed}
-        className="rounded p-1.5 text-[var(--text-secondary)] hover:bg-[var(--danger-bg)] hover:text-[var(--danger-text)] disabled:cursor-not-allowed disabled:opacity-50"
+        className="rounded p-1.5 text-[var(--text-secondary)] hover:bg-[var(--danger-bg)] hover:text-[var(--danger-text)] disabled:cursor-not-allowed disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
         title={log.is_billed ? "Cannot delete billed log" : "Delete"}
       >
         <Trash2 className="h-3.5 w-3.5" />

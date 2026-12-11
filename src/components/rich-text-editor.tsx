@@ -28,7 +28,7 @@ const TB = ({
     type="button"
     onClick={onClick}
     title={title}
-    className={`rounded px-2 py-1 text-xs font-semibold transition ${
+    className={`rounded px-2 py-1 text-xs font-semibold transition [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px] ${
       active ? "bg-[var(--accent-bg)] text-[var(--accent-text)]" : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
     }`}
   >

@@ -372,7 +372,7 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
       <button
         type="submit"
         disabled={saving}
-        className="rounded-lg bg-[var(--accent)] px-5 py-2.5 text-[13px] font-semibold text-[var(--accent-foreground)] transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-50"
+        className="rounded-lg bg-[var(--accent)] px-5 py-2.5 text-[13px] font-semibold text-[var(--accent-foreground)] transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
       >
         {saving ? t("common.saving") : t("common.saveSettings")}
       </button>

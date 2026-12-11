@@ -34,7 +34,7 @@ export function RetainerInvoiceScheduleFields({
         Retainer invoicing
       </legend>
       <input type="hidden" name="invoice_schedule_present" value="1" />
-      <label className="flex items-start gap-2 text-sm text-[var(--text-secondary)]">
+      <label className="flex items-start gap-2 text-sm text-[var(--text-secondary)] [@media(pointer:coarse)]:min-h-[44px]">
         <input
           type="checkbox"
           name="invoice_schedule_enabled"
@@ -92,7 +92,7 @@ export function RetainerInvoiceScheduleFields({
           </div>
         </div>
         <div className="space-y-2 text-sm text-[var(--text-secondary)]">
-          <label className="flex items-start gap-2">
+          <label className="flex items-start gap-2 [@media(pointer:coarse)]:min-h-[44px]">
             <input
               type="radio"
               name="invoice_schedule_mode"
@@ -103,7 +103,7 @@ export function RetainerInvoiceScheduleFields({
             />
             <span>Timvo creates a draft invoice. You’ll see a reminder the next time you sign in.</span>
           </label>
-          <label className="flex items-start gap-2">
+          <label className="flex items-start gap-2 [@media(pointer:coarse)]:min-h-[44px]">
             <input
               type="radio"
               name="invoice_schedule_mode"

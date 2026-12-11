@@ -108,7 +108,7 @@ export function LoginForm({
     <div className="min-h-screen flex items-center justify-center bg-[var(--bg-app)] px-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <a href="/welcome" className="inline-flex justify-center hover:opacity-90">
+          <a href="/welcome" className="inline-flex justify-center hover:opacity-90 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px] [@media(pointer:coarse)]:items-center">
             <TimvoLogo variant="logo" surface="auto" height={40} priority />
           </a>
           <p className="text-[var(--text-secondary)] text-sm mt-3">See what your time is really worth — not just how long you worked.</p>
@@ -117,7 +117,7 @@ export function LoginForm({
         <div className="mb-6 grid grid-cols-2 gap-3">
           <Link
             href="/login?signup=contractor"
-            className={`rounded-xl border px-4 py-4 text-center transition ${
+            className={`rounded-xl border px-4 py-4 text-center transition [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px] [@media(pointer:coarse)]:inline-flex [@media(pointer:coarse)]:items-center ${
               isSignUp
                 ? "border-[var(--accent)] bg-[var(--accent-bg)] shadow-lg"
                 : "border-[var(--border)] bg-[var(--bg-card)]/50 hover:border-[var(--accent-border)]"
@@ -130,7 +130,7 @@ export function LoginForm({
           </Link>
           <Link
             href="/signup/organization"
-            className="rounded-xl border border-[var(--border)] bg-[var(--bg-card)]/50 px-4 py-4 text-center transition hover:border-[var(--accent-border)] hover:bg-[var(--accent-bg)]"
+            className="rounded-xl border border-[var(--border)] bg-[var(--bg-card)]/50 px-4 py-4 text-center transition hover:border-[var(--accent-border)] hover:bg-[var(--accent-bg)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px] [@media(pointer:coarse)]:inline-flex [@media(pointer:coarse)]:items-center"
           >
             <p className="text-[15px] font-semibold text-[var(--text-primary)]">Agency</p>
             <p className="mt-1 text-sm leading-snug text-[var(--text-secondary)]">
@@ -174,14 +174,14 @@ export function LoginForm({
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-2.5 px-4 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-foreground)] font-semibold rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full py-2.5 px-4 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-foreground)] font-semibold rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                 >
                   {loading ? "Sending..." : "Send reset link"}
                 </button>
                 <button
                   type="button"
                   onClick={() => setShowForgotPw(false)}
-                  className="w-full py-2 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                  className="w-full py-2 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                 >
                   ← Back to sign in
                 </button>
@@ -208,14 +208,14 @@ export function LoginForm({
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-2.5 px-4 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-foreground)] font-semibold rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full py-2.5 px-4 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-foreground)] font-semibold rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                 >
                   {loading ? "Sending..." : "Email me a magic link"}
                 </button>
                 <button
                   type="button"
                   onClick={() => setLoginMode("password")}
-                  className="w-full py-2 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                  className="w-full py-2 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                 >
                   Sign in with password instead
                 </button>
@@ -259,7 +259,7 @@ export function LoginForm({
                     <button
                       type="button"
                       onClick={() => setShowForgotPw(true)}
-                      className="mt-1.5 text-xs text-[var(--accent-text)] hover:underline"
+                      className="mt-1.5 text-xs text-[var(--accent-text)] hover:underline [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                     >
                       Forgot password?
                     </button>
@@ -268,14 +268,14 @@ export function LoginForm({
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-2.5 px-4 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-foreground)] font-semibold rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full py-2.5 px-4 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-foreground)] font-semibold rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                 >
                   {loading ? "Please wait..." : isSignUp ? "Create contractor account" : "Sign in"}
                 </button>
                 <button
                   type="button"
                   onClick={() => setLoginMode("magic")}
-                  className="w-full py-2 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                  className="w-full py-2 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                 >
                   Sign in with magic link instead
                 </button>
@@ -285,7 +285,7 @@ export function LoginForm({
                 <button
                   type="button"
                   onClick={() => setIsSignUp(!isSignUp)}
-                  className="text-[var(--accent-text)] hover:underline font-medium"
+                  className="text-[var(--accent-text)] hover:underline font-medium [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                 >
                   {isSignUp ? "Sign in" : "Sign up as contractor"}
                 </button>

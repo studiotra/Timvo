@@ -497,7 +497,7 @@ export function CreateInvoiceSlideOver({
                   : "Logs to include"}
               </p>
               {!isFixedProject && logs.length > 0 && (
-                <label className="flex items-center gap-1.5 text-xs text-[var(--text-secondary)] cursor-pointer">
+                <label className="flex items-center gap-1.5 text-xs text-[var(--text-secondary)] cursor-pointer [@media(pointer:coarse)]:min-h-[44px]">
                   <input
                     type="checkbox"
                     checked={groupByTask}
@@ -525,7 +525,7 @@ export function CreateInvoiceSlideOver({
                   return (
                     <label
                       key={log.id}
-                      className="flex items-center gap-3 py-3 cursor-pointer hover:bg-[var(--bg-card)]/50 px-1 -mx-1 rounded"
+                      className="flex items-center gap-3 py-3 cursor-pointer hover:bg-[var(--bg-card)]/50 px-1 -mx-1 rounded [@media(pointer:coarse)]:min-h-[44px]"
                     >
                       <input
                         type="checkbox"
@@ -589,7 +589,7 @@ export function CreateInvoiceSlideOver({
               <button
                 type="button"
                 onClick={addManualItem}
-                className="text-xs text-[var(--accent-text)] hover:underline"
+                className="text-xs text-[var(--accent-text)] hover:underline [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
               >
                 + Add line
               </button>
@@ -647,7 +647,7 @@ export function CreateInvoiceSlideOver({
                       <button
                         type="button"
                         onClick={() => removeManualItem(m.id)}
-                        className="text-[var(--danger-text)] hover:underline text-sm px-1"
+                        className="text-[var(--danger-text)] hover:underline text-sm px-1 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                         aria-label="Remove"
                       >
                         ✕
@@ -686,7 +686,7 @@ export function CreateInvoiceSlideOver({
             </div>
           )}
           {polishAvailable ? (
-            <label className="flex items-center gap-2 cursor-pointer">
+            <label className="flex items-center gap-2 cursor-pointer [@media(pointer:coarse)]:min-h-[44px]">
               <input
                 type="checkbox"
                 checked={aiPolish}
@@ -720,7 +720,7 @@ export function CreateInvoiceSlideOver({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 border border-[var(--border)] rounded-lg text-[var(--text-primary)] text-sm hover:bg-[var(--bg-card)]"
+                className="px-4 py-2 border border-[var(--border)] rounded-lg text-[var(--text-primary)] text-sm hover:bg-[var(--bg-card)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
               >
                 Cancel
               </button>
@@ -729,7 +729,7 @@ export function CreateInvoiceSlideOver({
                 onClick={handleSubmit}
                 disabled={!canCreate}
                 title={disabledReason ?? undefined}
-                className="px-4 py-2 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-foreground)] font-semibold rounded-lg text-sm disabled:opacity-50"
+                className="px-4 py-2 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-foreground)] font-semibold rounded-lg text-sm disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
               >
                 {submitting ? "Creating…" : "Create & Lock"}
               </button>

@@ -183,7 +183,7 @@ export function OrgAssignmentsBoard({ data }: { data: AssignmentBoardData }) {
                                   type="button"
                                   disabled={busy}
                                   onClick={() => handleUnmap(row.shareId)}
-                                  className="mt-1 text-xs text-[var(--danger-text)] hover:underline"
+                                  className="mt-1 text-xs text-[var(--danger-text)] hover:underline [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                                 >
                                   Unassign
                                 </button>

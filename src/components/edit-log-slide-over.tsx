@@ -38,7 +38,7 @@ function SubmitButton() {
     <button
       type="submit"
       disabled={pending}
-      className="px-4 py-2 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-foreground)] font-semibold rounded-lg disabled:opacity-50 disabled:pointer-events-none"
+      className="px-4 py-2 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-foreground)] font-semibold rounded-lg disabled:opacity-50 disabled:pointer-events-none [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
     >
       {pending ? "Saving..." : "Save"}
     </button>
@@ -355,7 +355,7 @@ export function EditLogSlideOver({
                     <button
                       type="button"
                       onClick={handleAddTask}
-                      className="rounded bg-[var(--accent)] px-2 py-1 text-sm text-[var(--accent-foreground)]"
+                      className="rounded bg-[var(--accent)] px-2 py-1 text-sm text-[var(--accent-foreground)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                     >
                       Add
                     </button>
@@ -365,7 +365,7 @@ export function EditLogSlideOver({
                         setAddingTask(false);
                         setNewTaskName("");
                       }}
-                      className="text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                      className="text-[var(--text-muted)] hover:text-[var(--text-primary)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                     >
                       ✕
                     </button>
@@ -374,7 +374,7 @@ export function EditLogSlideOver({
                   <button
                     type="button"
                     onClick={() => setAddingTask(true)}
-                    className="whitespace-nowrap text-sm text-[var(--accent-text)] hover:underline"
+                    className="whitespace-nowrap text-sm text-[var(--accent-text)] hover:underline [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                   >
                     + New task
                   </button>
@@ -440,7 +440,7 @@ export function EditLogSlideOver({
             />
           </div>
           <div>
-            <label className="flex cursor-pointer items-center gap-2">
+            <label className="flex cursor-pointer items-center gap-2 [@media(pointer:coarse)]:min-h-[44px]">
               <input
                 type="radio"
                 name="is_billable"
@@ -451,7 +451,7 @@ export function EditLogSlideOver({
               />
               <span className="text-sm">Billable</span>
             </label>
-            <label className="mt-2 flex cursor-pointer items-center gap-2">
+            <label className="mt-2 flex cursor-pointer items-center gap-2 [@media(pointer:coarse)]:min-h-[44px]">
               <input
                 type="radio"
                 name="is_billable"
@@ -473,7 +473,7 @@ export function EditLogSlideOver({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg border border-[var(--border)] px-4 py-2 text-[var(--text-primary)] hover:bg-[var(--bg-card)]"
+            className="rounded-lg border border-[var(--border)] px-4 py-2 text-[var(--text-primary)] hover:bg-[var(--bg-card)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
           >
             Cancel
           </button>

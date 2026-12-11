@@ -179,7 +179,7 @@ export function InvoicesContent({
       <button
         type="button"
         onClick={() => toggleSort(sort)}
-        className={`text-left text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] hover:text-[var(--text-primary)] ${className}`}
+        className={`text-left text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] hover:text-[var(--text-primary)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px] ${className}`}
       >
         {label}
         {active ? (sortDir === "asc" ? " ↑" : " ↓") : ""}
@@ -195,7 +195,7 @@ export function InvoicesContent({
             <button
               key={t}
               onClick={() => setActiveTab(t)}
-              className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all sm:px-4 sm:text-[12px] ${
+              className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all sm:px-4 sm:text-[12px] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px] ${
                 activeTab === t
                   ? "bg-[var(--accent-bg)] text-[var(--accent-text)]"
                   : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
@@ -257,7 +257,7 @@ export function InvoicesContent({
         </select>
         <button
           onClick={() => setInvoiceOpen(true)}
-          className="rounded-lg bg-[var(--accent)] px-4 py-2.5 text-[12px] font-bold text-[var(--accent-foreground)] transition-all hover:-translate-y-px"
+          className="rounded-lg bg-[var(--accent)] px-4 py-2.5 text-[12px] font-bold text-[var(--accent-foreground)] transition-all hover:-translate-y-px [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
         >
           + New Invoice
         </button>
@@ -274,7 +274,7 @@ export function InvoicesContent({
             {activeTab === "All statuses" && !search && !yearFilter && (
               <button
                 onClick={() => setInvoiceOpen(true)}
-                className="rounded-lg bg-[var(--accent)] px-5 py-2.5 font-semibold text-[var(--accent-foreground)] transition-colors hover:bg-[var(--accent-hover)]"
+                className="rounded-lg bg-[var(--accent)] px-5 py-2.5 font-semibold text-[var(--accent-foreground)] transition-colors hover:bg-[var(--accent-hover)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
               >
                 Create Invoice
               </button>
@@ -310,7 +310,7 @@ export function InvoicesContent({
               <Link
                 key={inv.id}
                 href={`/invoices/${inv.id}`}
-                className="flex items-center gap-2 border-b border-[var(--divider)] px-3 py-2 transition-colors last:border-0 hover:bg-[var(--row-hover)] sm:gap-3 sm:px-5 sm:py-3"
+                className="flex items-center gap-2 border-b border-[var(--divider)] px-3 py-2 transition-colors last:border-0 hover:bg-[var(--row-hover)] sm:gap-3 sm:px-5 sm:py-3 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
               >
                 <span className="min-w-[70px] font-mono text-xs font-semibold text-[var(--accent-text)] sm:min-w-[90px]">
                   {invoiceNumberLabel(invoicePrefix, inv.invoice_number)}

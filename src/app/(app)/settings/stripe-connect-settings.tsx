@@ -99,7 +99,7 @@ export function StripeConnectSettings({
                 type="button"
                 onClick={() => void handleRefresh()}
                 disabled={busy}
-                className="rounded-lg border border-[var(--border)] px-3 py-2 text-[13px] font-medium hover:bg-[var(--row-hover)] disabled:opacity-50"
+                className="rounded-lg border border-[var(--border)] px-3 py-2 text-[13px] font-medium hover:bg-[var(--row-hover)] disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
               >
                 Refresh status
               </button>
@@ -107,7 +107,7 @@ export function StripeConnectSettings({
                 type="button"
                 onClick={() => void handleDisconnect()}
                 disabled={busy}
-                className="rounded-lg border border-[var(--border)] px-3 py-2 text-[13px] font-medium text-[var(--danger-text)] hover:bg-[var(--danger-bg)] disabled:opacity-50"
+                className="rounded-lg border border-[var(--border)] px-3 py-2 text-[13px] font-medium text-[var(--danger-text)] hover:bg-[var(--danger-bg)] disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
               >
                 Disconnect
               </button>
@@ -118,7 +118,7 @@ export function StripeConnectSettings({
             <p className="text-[13px] text-[var(--warning-text)]">Setup in progress — complete Stripe onboarding.</p>
             <a
               href="/api/stripe/connect/start"
-              className="inline-flex rounded-lg bg-[var(--accent)] px-4 py-2 text-[13px] font-semibold text-[var(--accent-foreground)] hover:bg-[var(--accent-hover)]"
+              className="inline-flex rounded-lg bg-[var(--accent)] px-4 py-2 text-[13px] font-semibold text-[var(--accent-foreground)] hover:bg-[var(--accent-hover)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px] [@media(pointer:coarse)]:items-center"
             >
               Continue setup
             </a>
@@ -126,7 +126,7 @@ export function StripeConnectSettings({
         ) : (
           <a
             href={configured && canAcceptPayments ? "/api/stripe/connect/start" : undefined}
-            className={`inline-flex rounded-lg px-4 py-2 text-[13px] font-semibold text-[var(--accent-foreground)] ${
+            className={`inline-flex rounded-lg px-4 py-2 text-[13px] font-semibold text-[var(--accent-foreground)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px] [@media(pointer:coarse)]:items-center ${
               configured && canAcceptPayments
                 ? "bg-[var(--accent)] hover:bg-[var(--accent-hover)]"
                 : "pointer-events-none bg-[var(--text-muted)] opacity-50"

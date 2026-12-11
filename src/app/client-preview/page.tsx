@@ -12,7 +12,7 @@ export default function ClientPortalPreviewPage() {
   return (
     <div className="min-h-screen bg-[var(--bg-app)]">
       <header className="flex h-14 items-center justify-between border-b border-[var(--border)] bg-[var(--bg-sidebar)] px-6">
-        <Link href="/client-preview" className="flex items-center gap-2">
+        <Link href="/client-preview" className="flex items-center gap-2 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]">
           <TimvoLogo variant="mark" height={28} />
           <span className="font-bold text-[var(--text-primary)]">
             {invitorBusinessName}
@@ -76,7 +76,7 @@ export default function ClientPortalPreviewPage() {
               <Link
                 key={c.id}
                 href="/client-preview/example"
-                className="block rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-5 transition-all hover:border-[var(--accent-border)] hover:bg-[var(--accent-bg)]"
+                className="block rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-5 transition-all hover:border-[var(--accent-border)] hover:bg-[var(--accent-bg)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
               >
                 <h3 className="font-semibold text-[var(--text-primary)]">{c.name}</h3>
                 <p className="mt-1 text-sm text-[var(--text-secondary)]">

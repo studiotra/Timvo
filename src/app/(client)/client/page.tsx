@@ -129,7 +129,7 @@ export default async function ClientPortalPage() {
               <Link
                 key={c.id}
                 href={`/client/${c.id}`}
-                className="group block rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-5 transition-all hover:border-[var(--accent-border)] hover:bg-[var(--accent-bg)]"
+                className="group block rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-5 transition-all hover:border-[var(--accent-border)] hover:bg-[var(--accent-bg)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
               >
                 <h3 className="font-semibold text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-text)]">
                   {c.name}

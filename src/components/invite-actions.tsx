@@ -39,7 +39,7 @@ export function InviteActions({ inviteId }: { inviteId: string }) {
         type="button"
         onClick={handleResend}
         disabled={loading}
-        className="text-xs text-[var(--accent-text)] hover:underline disabled:opacity-50"
+        className="text-xs text-[var(--accent-text)] hover:underline disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
       >
         Resend
       </button>
@@ -47,7 +47,7 @@ export function InviteActions({ inviteId }: { inviteId: string }) {
         type="button"
         onClick={handleRevoke}
         disabled={loading}
-        className="text-xs text-[var(--red)] hover:underline disabled:opacity-50"
+        className="text-xs text-[var(--red)] hover:underline disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
       >
         Revoke
       </button>

@@ -359,14 +359,14 @@ export function InvoiceDetailContent({
         <button
           type="button"
           onClick={() => setEditOpen(true)}
-          className="px-4 py-2 border border-[var(--border)] rounded-lg text-[var(--text-primary)] text-sm font-semibold hover:bg-[var(--bg-card)]"
+          className="px-4 py-2 border border-[var(--border)] rounded-lg text-[var(--text-primary)] text-sm font-semibold hover:bg-[var(--bg-card)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
         >
           Edit Invoice
         </button>
         <button
           type="button"
           onClick={handleDelete}
-          className="px-4 py-2 text-[var(--red)] hover:opacity-90 text-sm font-semibold"
+          className="px-4 py-2 text-[var(--red)] hover:opacity-90 text-sm font-semibold [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
         >
           Delete
         </button>

@@ -55,7 +55,7 @@ export function ShareToViewerBar({
         type="button"
         disabled={busy || selectedLogIds.length === 0}
         onClick={handleShare}
-        className="rounded-lg bg-[var(--success-solid)] px-3 py-1.5 text-sm font-semibold text-[var(--success-foreground)] disabled:opacity-50"
+        className="rounded-lg bg-[var(--success-solid)] px-3 py-1.5 text-sm font-semibold text-[var(--success-foreground)] disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
       >
         {busy ? "Sharing…" : selectedLogIds.length ? `Share ${selectedLogIds.length} selected` : "Select logs"}
       </button>

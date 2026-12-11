@@ -82,7 +82,7 @@ export function AppShell({ children, logoUrl, displayName = "?" }: AppShellProps
         )}
       >
         <div className="flex items-center justify-between border-b border-[var(--border)] px-4 py-4 md:justify-start md:px-5 md:py-6">
-          <Link href="/" className="flex flex-col gap-0.5">
+          <Link href="/" className="flex flex-col gap-0.5 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]">
             <TimvoLogo variant="logo" height={26} />
             <div className="text-xs font-medium uppercase tracking-widest text-[var(--text-muted)]">
               {desktopShell ? "Desktop" : "Freelance OS"}
@@ -90,7 +90,7 @@ export function AppShell({ children, logoUrl, displayName = "?" }: AppShellProps
           </Link>
           <button
             onClick={() => setSidebarOpen(false)}
-            className="rounded-lg p-2 text-[var(--text-secondary)] hover:bg-[var(--row-hover)] md:hidden"
+            className="rounded-lg p-2 text-[var(--text-secondary)] hover:bg-[var(--row-hover)] md:hidden [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
             aria-label="Close menu"
           >
             <X className="h-5 w-5" />
@@ -112,7 +112,7 @@ export function AppShell({ children, logoUrl, displayName = "?" }: AppShellProps
                   key={href}
                   href={href}
                   className={cn(
-                    "relative flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] font-medium transition-all",
+                    "relative flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] font-medium transition-all [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]",
                     isActive
                       ? "bg-[var(--accent-bg)] text-[var(--accent-text)]"
                       : "text-[var(--text-secondary)] hover:bg-[var(--row-hover)] hover:text-[var(--text-primary)]"
@@ -132,7 +132,7 @@ export function AppShell({ children, logoUrl, displayName = "?" }: AppShellProps
         <div className="border-t border-[var(--border)] p-4">
         <button
           onClick={handleSignOut}
-          className="w-full py-2 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+          className="w-full py-2 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
         >
           {t("common.signOut")}
         </button>
@@ -146,7 +146,7 @@ export function AppShell({ children, logoUrl, displayName = "?" }: AppShellProps
           <div className="flex min-w-0 items-center gap-2">
             <button
               onClick={() => setSidebarOpen(true)}
-              className="flex-shrink-0 rounded-lg p-2 text-[var(--text-secondary)] hover:bg-[var(--row-hover)] md:hidden"
+              className="flex-shrink-0 rounded-lg p-2 text-[var(--text-secondary)] hover:bg-[var(--row-hover)] md:hidden [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
               aria-label="Open menu"
             >
               <Menu className="h-5 w-5" />
@@ -167,7 +167,7 @@ export function AppShell({ children, logoUrl, displayName = "?" }: AppShellProps
               {today}
             </span>
             <ThemeToggle />
-            <Link href="/settings" className="flex-shrink-0 rounded-full ring-2 ring-transparent hover:ring-[var(--accent-border)] transition-all">
+            <Link href="/settings" className="flex-shrink-0 rounded-full ring-2 ring-transparent hover:ring-[var(--accent-border)] transition-all [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px] [@media(pointer:coarse)]:inline-flex [@media(pointer:coarse)]:items-center">
               {logoUrl ? (
                 <div className="relative h-8 w-8 overflow-hidden rounded-full">
                   <Image

@@ -76,7 +76,7 @@ export function AgencyConnectionsSettings({
           <button
             type="submit"
             disabled={busy}
-            className="rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-foreground)] disabled:opacity-50"
+            className="rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-foreground)] disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
           >
             {busy ? "Sending…" : "Send invite"}
           </button>
@@ -91,7 +91,7 @@ export function AgencyConnectionsSettings({
             <button
               type="button"
               onClick={copyInvite}
-              className="text-[12px] font-semibold text-[var(--accent-text)] hover:underline"
+              className="text-[12px] font-semibold text-[var(--accent-text)] hover:underline [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
             >
               Copy link
             </button>
@@ -112,7 +112,7 @@ export function AgencyConnectionsSettings({
                     type="button"
                     disabled={leavingId === org.id}
                     onClick={() => handleLeave(org.id)}
-                    className="text-[12px] font-semibold text-[var(--danger-text)] hover:underline disabled:opacity-50"
+                    className="text-[12px] font-semibold text-[var(--danger-text)] hover:underline disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                   >
                     {leavingId === org.id ? "Unlinking…" : "Unlink"}
                   </button>

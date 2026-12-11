@@ -251,7 +251,7 @@ export function DashboardContent({
               </div>
               <button
                 onClick={() => setManualLogOpen(true)}
-                className="rounded-md border border-[var(--accent-border)] bg-[var(--accent-bg)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-text)] transition-colors hover:underline"
+                className="rounded-md border border-[var(--accent-border)] bg-[var(--accent-bg)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-text)] transition-colors hover:underline [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
               >
                 + {t("dashboard.manualLog")}
               </button>
@@ -321,7 +321,7 @@ export function DashboardContent({
               </div>
               <button
                 onClick={() => setInvoiceOpen(true)}
-                className="flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-4 py-2.5 text-[12px] font-bold text-[var(--accent-foreground)] transition-all hover:-translate-y-px"
+                className="flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-4 py-2.5 text-[12px] font-bold text-[var(--accent-foreground)] transition-all hover:-translate-y-px [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
               >
                 ⚡ {t("dashboard.generateInvoice")}
               </button>
@@ -415,7 +415,7 @@ export function DashboardContent({
                   <Link
                     key={inv.id}
                     href={`/invoices/${inv.id}`}
-                    className="flex items-center gap-3 px-5 py-3 transition-colors hover:bg-[var(--row-hover)]"
+                    className="flex items-center gap-3 px-5 py-3 transition-colors hover:bg-[var(--row-hover)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                   >
                     <div>
                       <div className="font-mono text-xs font-semibold text-[var(--accent-text)]">

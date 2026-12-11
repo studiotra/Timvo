@@ -193,7 +193,7 @@ export function AddTaskSlideOver({
                   Billable / Non-billable
                 </label>
                 <div className="flex gap-4">
-                  <label className="flex cursor-pointer items-center gap-2">
+                  <label className="flex cursor-pointer items-center gap-2 [@media(pointer:coarse)]:min-h-[44px]">
                     <input
                       type="radio"
                       name="is_billable"
@@ -203,7 +203,7 @@ export function AddTaskSlideOver({
                     />
                     <span className="text-sm">Billable</span>
                   </label>
-                  <label className="flex cursor-pointer items-center gap-2">
+                  <label className="flex cursor-pointer items-center gap-2 [@media(pointer:coarse)]:min-h-[44px]">
                     <input
                       type="radio"
                       name="is_billable"
@@ -224,14 +224,14 @@ export function AddTaskSlideOver({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg border border-[var(--border)] px-4 py-2 text-[var(--text-primary)] hover:bg-[var(--bg-card)]"
+            className="rounded-lg border border-[var(--border)] px-4 py-2 text-[var(--text-primary)] hover:bg-[var(--bg-card)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={saving}
-            className="rounded-lg bg-[var(--accent)] px-4 py-2 font-semibold text-[var(--accent-foreground)] hover:bg-[var(--accent-hover)] disabled:opacity-50"
+            className="rounded-lg bg-[var(--accent)] px-4 py-2 font-semibold text-[var(--accent-foreground)] hover:bg-[var(--accent-hover)] disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
           >
             {saving ? "Saving..." : "Add Task"}
           </button>

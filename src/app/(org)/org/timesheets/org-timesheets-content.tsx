@@ -70,7 +70,7 @@ function ShareRow({
                 type="checkbox"
                 checked={Boolean(selected)}
                 onChange={() => onToggle?.(row.shareId)}
-                className="rounded border-[var(--border-control)]"
+                className="rounded border-[var(--border-control)] [@media(pointer:coarse)]:h-6 [@media(pointer:coarse)]:w-6"
                 aria-label={`Select ${row.shareId}`}
               />
             ) : null}
@@ -118,7 +118,7 @@ function ShareRow({
               <button
                 type="button"
                 onClick={() => setApproving((v) => !v)}
-                className="rounded-md bg-[var(--success-bg)] px-2 py-1 text-xs font-semibold text-[var(--success-text)]"
+                className="rounded-md bg-[var(--success-bg)] px-2 py-1 text-xs font-semibold text-[var(--success-text)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
               >
                 {approving ? "Cancel" : "Approve"}
               </button>
@@ -126,7 +126,7 @@ function ShareRow({
                 type="button"
                 disabled={busy}
                 onClick={() => review("reject")}
-                className="rounded-md bg-[var(--danger-bg)] px-2 py-1 text-xs font-semibold text-[var(--danger-text)] disabled:opacity-50"
+                className="rounded-md bg-[var(--danger-bg)] px-2 py-1 text-xs font-semibold text-[var(--danger-text)] disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
               >
                 Reject
               </button>
@@ -166,7 +166,7 @@ function ShareRow({
                 type="button"
                 disabled={busy}
                 onClick={() => review("approve")}
-                className="rounded-lg bg-[var(--success-solid)] px-3 py-1.5 text-xs font-semibold text-[var(--success-foreground)] disabled:opacity-50"
+                className="rounded-lg bg-[var(--success-solid)] px-3 py-1.5 text-xs font-semibold text-[var(--success-foreground)] disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
               >
                 {busy ? "Saving…" : "Confirm approve"}
               </button>
@@ -224,7 +224,7 @@ function TimesheetTable({
                   type="checkbox"
                   checked={allSelected}
                   onChange={(e) => onToggleAll?.(selectableIds, e.target.checked)}
-                  className="rounded border-[var(--border-control)]"
+                  className="rounded border-[var(--border-control)] [@media(pointer:coarse)]:h-6 [@media(pointer:coarse)]:w-6"
                   aria-label="Select all pending"
                 />
               </th>
@@ -340,7 +340,7 @@ export function OrgTimesheetsContent({
             type="button"
             disabled={busy || selectedCount === 0}
             onClick={() => bulk("approve")}
-            className="rounded-lg bg-[var(--success-solid)] px-3 py-1.5 text-sm font-semibold text-[var(--success-foreground)] disabled:opacity-50"
+            className="rounded-lg bg-[var(--success-solid)] px-3 py-1.5 text-sm font-semibold text-[var(--success-foreground)] disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
           >
             {busy ? "Working…" : "Bulk approve"}
           </button>
@@ -348,7 +348,7 @@ export function OrgTimesheetsContent({
             type="button"
             disabled={busy || selectedCount === 0}
             onClick={() => bulk("reject")}
-            className="rounded-lg bg-[var(--red)] px-3 py-1.5 text-sm font-semibold text-white disabled:opacity-50"
+            className="rounded-lg bg-[var(--red)] px-3 py-1.5 text-sm font-semibold text-white disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
           >
             Bulk reject
           </button>
@@ -357,7 +357,7 @@ export function OrgTimesheetsContent({
               type="button"
               disabled={busy}
               onClick={() => setSelectedIds(new Set())}
-              className="text-xs text-[var(--text-muted)] hover:text-[var(--text-secondary)]"
+              className="text-xs text-[var(--text-muted)] hover:text-[var(--text-secondary)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
             >
               Clear
             </button>

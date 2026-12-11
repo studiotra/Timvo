@@ -164,7 +164,7 @@ export function OrgClientDetailContent({
             <button
               type="submit"
               disabled={busy}
-              className="rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-foreground)] disabled:opacity-50"
+              className="rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-foreground)] disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
             >
               Add project
             </button>
@@ -178,7 +178,7 @@ export function OrgClientDetailContent({
           <button
             type="button"
             onClick={() => setAddOpen(true)}
-            className="rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-foreground)]"
+            className="rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-foreground)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
           >
             Add project
           </button>
@@ -219,7 +219,7 @@ export function OrgClientDetailContent({
                       <button
                         type="button"
                         onClick={() => setEditingId(editingId === p.id ? null : p.id)}
-                        className="text-xs font-semibold text-[var(--accent-text)] hover:underline"
+                        className="text-xs font-semibold text-[var(--accent-text)] hover:underline [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                       >
                         {editingId === p.id ? "Cancel" : "Edit"}
                       </button>
@@ -299,7 +299,7 @@ export function OrgClientDetailContent({
                       <button
                         type="submit"
                         disabled={busy}
-                        className="rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-foreground)] disabled:opacity-50"
+                        className="rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-foreground)] disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                       >
                         Save project
                       </button>

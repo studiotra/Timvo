@@ -53,7 +53,7 @@ export function OrgClientsContent({
     <div>
       <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold text-[var(--text-primary)]">Clients</h1>
-        <label className="flex items-center gap-2 text-sm text-[var(--text-secondary)]">
+        <label className="flex items-center gap-2 text-sm text-[var(--text-secondary)] [@media(pointer:coarse)]:min-h-[44px]">
           <input
             type="checkbox"
             checked={showArchived}
@@ -91,7 +91,7 @@ export function OrgClientsContent({
             <button
               type="submit"
               disabled={busy}
-              className="rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-foreground)] disabled:opacity-50"
+              className="rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-foreground)] disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
             >
               {busy ? "Adding…" : "Add client"}
             </button>
@@ -121,7 +121,7 @@ export function OrgClientsContent({
                   />
                 </div>
               )}
-              <Link href={`/org/clients/${c.id}`} className="block p-5 pr-12">
+              <Link href={`/org/clients/${c.id}`} className="block p-5 pr-12 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]">
                 <div className="flex flex-wrap items-center gap-2">
                   <h3 className="font-semibold text-[var(--text-primary)]">{c.name}</h3>
                   {c.status === "archived" && <ArchivedBadge />}

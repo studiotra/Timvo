@@ -47,7 +47,7 @@ export function PublishToViewerPanel({
       </p>
       <div className="mb-3 max-h-40 overflow-y-auto space-y-1">
         {approved.map((row) => (
-          <label key={row.shareId} className="flex items-center gap-2 text-sm">
+          <label key={row.shareId} className="flex items-center gap-2 text-sm [@media(pointer:coarse)]:min-h-[44px]">
             <input
               type="checkbox"
               checked={selected.includes(row.shareId)}
@@ -81,7 +81,7 @@ export function PublishToViewerPanel({
           type="button"
           disabled={busy}
           onClick={handlePublish}
-          className="rounded-lg bg-[var(--success-solid)] px-4 py-1.5 text-sm font-semibold text-[var(--success-foreground)] disabled:opacity-50"
+          className="rounded-lg bg-[var(--success-solid)] px-4 py-1.5 text-sm font-semibold text-[var(--success-foreground)] disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
         >
           {busy ? "Publishing…" : "Publish to viewer"}
         </button>
