@@ -72,7 +72,7 @@ function MetricCard({
       }`}
     >
       <div className="mb-3.5 flex items-start justify-between">
-        <span className="text-[11px] font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+        <span className="text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
           {label}
         </span>
         <div
@@ -85,7 +85,7 @@ function MetricCard({
       <div className="font-mono text-[26px] font-semibold leading-none tracking-tight text-[var(--text-primary)]">
         {value}
       </div>
-      <div className={`mt-1.5 text-[11px] font-medium text-[var(--text-muted)] ${subClass}`}>
+      <div className={`mt-1.5 text-xs font-medium text-[var(--text-muted)] ${subClass}`}>
         {sub}
       </div>
     </div>
@@ -126,7 +126,7 @@ export function DashboardContent({
       {/* MVP Hero: Effective rate, most profitable client, projection */}
       <div className="mb-7 grid grid-cols-1 gap-4 md:grid-cols-3">
         <div className="rounded-2xl border border-[var(--accent-border)] bg-[var(--accent-bg)] p-5">
-          <div className="text-[11px] font-bold uppercase tracking-wide text-[var(--text-muted)]">
+          <div className="text-xs font-bold uppercase tracking-wide text-[var(--text-muted)]">
             {t("dashboard.effectiveRate")}
           </div>
           <div className="mt-2 font-mono text-2xl font-bold text-[var(--accent-text)]">
@@ -137,7 +137,7 @@ export function DashboardContent({
             )}
           </div>
           {targetRate != null && (
-            <div className="mt-1 text-[11px] text-[var(--text-muted)]">
+            <div className="mt-1 text-xs text-[var(--text-muted)]">
               Target: ${targetRate.toFixed(0)}/hr
               {effectiveRate != null && effectiveRate >= targetRate ? (
                 <span className="ml-1.5 text-[var(--success-text)]">✓</span>
@@ -146,7 +146,7 @@ export function DashboardContent({
           )}
         </div>
         <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] p-5">
-          <div className="text-[11px] font-bold uppercase tracking-wide text-[var(--text-muted)]">
+          <div className="text-xs font-bold uppercase tracking-wide text-[var(--text-muted)]">
             {t("dashboard.mostProfitableClient")}
           </div>
           <div className="mt-2 font-semibold text-[var(--text-primary)]">
@@ -163,19 +163,19 @@ export function DashboardContent({
           </div>
         </div>
         <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] p-5">
-          <div className="text-[11px] font-bold uppercase tracking-wide text-[var(--text-muted)]">
+          <div className="text-xs font-bold uppercase tracking-wide text-[var(--text-muted)]">
             {t("dashboard.projectedAnnual")}
           </div>
           <div className="mt-2 font-mono text-2xl font-bold text-[var(--text-primary)]">
             ${projectedAnnual.toLocaleString("en-US", { minimumFractionDigits: 0 })}
           </div>
           {incomeSummary != null && (
-            <div className="mt-1 text-[11px] text-[var(--text-muted)]">
+            <div className="mt-1 text-xs text-[var(--text-muted)]">
               {t("dashboard.ytd")}: ${incomeSummary.ytd.toLocaleString("en-US", { minimumFractionDigits: 0 })}
             </div>
           )}
           {annualGoal != null && (
-            <div className="mt-1 text-[11px] text-[var(--text-muted)]">
+            <div className="mt-1 text-xs text-[var(--text-muted)]">
               Goal: ${annualGoal.toLocaleString()}
               {gapToGoal != null && (
                 <span className={gapToGoal >= 0 ? "text-[var(--warning-text)]" : "text-[var(--success-text)]"}>
@@ -245,13 +245,13 @@ export function DashboardContent({
                 <div className="text-[13px] font-bold text-[var(--text-primary)]">
                   {t("dashboard.weeklyActivity")}
                 </div>
-                <div className="mt-0.5 text-[11px] text-[var(--text-muted)]">
+                <div className="mt-0.5 text-xs text-[var(--text-muted)]">
                   {t("dashboard.weekTotal")}
                 </div>
               </div>
               <button
                 onClick={() => setManualLogOpen(true)}
-                className="rounded-md border border-[var(--accent-border)] bg-[var(--accent-bg)] px-3 py-1.5 text-[11px] font-semibold text-[var(--accent-text)] transition-colors hover:bg-[var(--accent-bg)]"
+                className="rounded-md border border-[var(--accent-border)] bg-[var(--accent-bg)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-text)] transition-colors hover:underline"
               >
                 + {t("dashboard.manualLog")}
               </button>
@@ -263,7 +263,7 @@ export function DashboardContent({
                     key={i}
                     className="flex flex-1 flex-col items-center gap-1.5"
                   >
-                    <span className="font-mono text-[10px] font-medium text-[var(--text-muted)]">
+                    <span className="font-mono text-xs font-medium text-[var(--text-muted)]">
                       {(hours || 0).toFixed(1)}h
                     </span>
                     <div
@@ -280,7 +280,7 @@ export function DashboardContent({
                 {DAYS.map((d) => (
                   <span
                     key={d}
-                    className="flex-1 text-center text-[10px] font-semibold text-[var(--text-muted)]"
+                    className="flex-1 text-center text-xs font-semibold text-[var(--text-muted)]"
                   >
                     {d}
                   </span>
@@ -295,14 +295,14 @@ export function DashboardContent({
                   <div className="font-mono text-[22px] font-semibold tracking-tight text-[var(--accent-text)]">
                     ${unbilledTotal.toLocaleString("en-US", { minimumFractionDigits: 2 })}
                   </div>
-                  <div className="mt-0.5 text-[11px] font-medium text-[var(--text-muted)]">
+                  <div className="mt-0.5 text-xs font-medium text-[var(--text-muted)]">
                     {t("dashboard.unbilled")}
                     {unbilledLogCount > 0 && (
                       <span className="ml-1">· {unbilledLogCount} logs</span>
                     )}
                   </div>
                   {unbilledMissingRateCount > 0 && (
-                    <div className="mt-1 text-[11px] font-medium text-[var(--warning-text)]">
+                    <div className="mt-1 text-sm font-medium text-[var(--warning-text)]">
                       {unbilledMissingRateCount} log
                       {unbilledMissingRateCount === 1 ? "" : "s"} have no project or
                       service rate — set a rate before invoicing.
@@ -314,7 +314,7 @@ export function DashboardContent({
                   <div className="font-mono text-[18px] font-semibold tracking-tight text-[var(--success-text)]">
                     ${receivedTotal.toLocaleString("en-US", { minimumFractionDigits: 2 })}
                   </div>
-                  <div className="mt-0.5 text-[11px] font-medium text-[var(--text-muted)]">
+                  <div className="mt-0.5 text-xs font-medium text-[var(--text-muted)]">
                     {t("dashboard.received")}
                   </div>
                 </div>
@@ -336,7 +336,7 @@ export function DashboardContent({
               </div>
               <Link
                 href="/clients"
-                className="text-[11px] font-semibold text-[var(--accent-text)]"
+                className="text-xs font-semibold text-[var(--accent-text)]"
               >
                 {t("dashboard.viewAll")}
               </Link>
@@ -365,15 +365,15 @@ export function DashboardContent({
                       <div className="text-[12px] font-medium text-[var(--text-primary)]">
                         {log.title || log.description || log.projectName || "Time"}
                       </div>
-                      <div className="text-[10px] font-semibold text-[var(--text-muted)]">
+                      <div className="text-xs font-semibold text-[var(--text-muted)]">
                         {log.projectName}
                       </div>
                     </div>
-                    <span className="font-mono text-[11px] font-medium text-[var(--text-secondary)]">
+                    <span className="font-mono text-xs font-medium text-[var(--text-secondary)]">
                       {(log.duration_minutes / 60).toFixed(1)}h
                     </span>
                     <span
-                      className={`rounded px-1.5 py-0.5 text-[9px] font-bold ${
+                      className={`rounded px-1.5 py-0.5 text-xs font-bold ${
                         log.isBilled
                           ? "bg-[var(--status-draft-bg)] text-[var(--status-draft-text)]"
                           : "bg-[var(--success-bg)] text-[var(--success-text)]"
@@ -400,7 +400,7 @@ export function DashboardContent({
               </div>
               <Link
                 href="/invoices"
-                className="text-[11px] font-semibold text-[var(--accent-text)]"
+                className="text-xs font-semibold text-[var(--accent-text)]"
               >
                 + {t("common.add")}
               </Link>
@@ -418,13 +418,13 @@ export function DashboardContent({
                     className="flex items-center gap-3 px-5 py-3 transition-colors hover:bg-[var(--row-hover)]"
                   >
                     <div>
-                      <div className="font-mono text-[11px] font-semibold text-[var(--accent-text)]">
+                      <div className="font-mono text-xs font-semibold text-[var(--accent-text)]">
                         #{inv.id.slice(0, 8)}
                       </div>
                       <div className="text-[12px] font-medium text-[var(--text-primary)]">
                         {inv.clientName}
                       </div>
-                      <div className="text-[11px] text-[var(--text-muted)]">
+                      <div className="text-xs text-[var(--text-muted)]">
                         {inv.date}
                       </div>
                     </div>
@@ -434,7 +434,7 @@ export function DashboardContent({
                       </div>
                       <div className="mt-1">
                         <span
-                          className={`inline-block rounded px-2 py-0.5 text-[9px] font-bold uppercase ${
+                          className={`inline-block rounded px-2 py-0.5 text-xs font-bold uppercase ${
                             inv.status === "paid"
                               ? "bg-[var(--status-paid-bg)] text-[var(--status-paid-text)]"
                               : inv.status === "sent"

@@ -257,11 +257,11 @@ export function SidebarTimerWidget({ scope = "contractor" }: { scope?: TimerScop
     return (
       <div className="relative mx-3 my-4 overflow-hidden rounded-xl border border-[var(--accent-border)] bg-[var(--accent-bg)] p-3">
         <div className="absolute left-0 right-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--accent-border)] to-transparent" />
-        <div className="mb-1 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-widest text-[var(--accent-text)]">
+        <div className="mb-1 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-[var(--accent-text)]">
           <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--success)]" />
           Active Session
         </div>
-        <div className="mb-2 truncate text-[11px] text-[var(--text-secondary)]" title={
+        <div className="mb-2 truncate text-xs text-[var(--text-secondary)]" title={
           [
             activeTimer.projectName,
             activeTimer.clientName,
@@ -281,7 +281,7 @@ export function SidebarTimerWidget({ scope = "contractor" }: { scope?: TimerScop
           type="button"
           onClick={handleStop}
           disabled={actionLoading}
-          className="w-full rounded-md border border-[var(--danger-border)] bg-[var(--danger-bg)] px-2 py-1.5 text-[11px] font-semibold text-[var(--danger-text)] transition-colors hover:underline disabled:opacity-50"
+          className="w-full rounded-md border border-[var(--danger-border)] bg-[var(--danger-bg)] px-2 py-1.5 text-xs font-semibold text-[var(--danger-text)] transition-colors hover:underline disabled:opacity-50"
         >
           ■ Stop Timer
         </button>
@@ -291,7 +291,7 @@ export function SidebarTimerWidget({ scope = "contractor" }: { scope?: TimerScop
 
   return (
     <div className="mx-3 my-4 rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-3">
-      <div className="mb-2 text-[10px] font-semibold uppercase tracking-widest text-[var(--text-muted)]">
+      <div className="mb-2 text-xs font-semibold uppercase tracking-widest text-[var(--text-muted)]">
         Timer
       </div>
       <select
@@ -375,14 +375,14 @@ export function SidebarTimerWidget({ scope = "contractor" }: { scope?: TimerScop
               <button
                 type="button"
                 onClick={handleAddTask}
-                className="rounded bg-[var(--accent)] px-2 py-1 text-[10px] text-[var(--accent-foreground)]"
+                className="rounded bg-[var(--accent)] px-2 py-1 text-xs text-[var(--accent-foreground)]"
               >
                 Add
               </button>
               <button
                 type="button"
                 onClick={() => { setAddingTask(false); setNewTaskName(""); }}
-                className="text-[10px] text-[var(--text-muted)]"
+                className="text-xs text-[var(--text-muted)]"
               >
                 ✕
               </button>
@@ -391,7 +391,7 @@ export function SidebarTimerWidget({ scope = "contractor" }: { scope?: TimerScop
             <button
               type="button"
               onClick={() => setAddingTask(true)}
-              className="text-[10px] text-[var(--accent-text)] hover:underline"
+              className="text-xs text-[var(--accent-text)] hover:underline"
             >
               + New task
             </button>
@@ -402,7 +402,7 @@ export function SidebarTimerWidget({ scope = "contractor" }: { scope?: TimerScop
         type="button"
         onClick={handleStart}
         disabled={actionLoading || !clientId || projects.length === 0 || !serviceId}
-        className="w-full rounded-lg bg-[var(--accent)] px-2 py-1.5 text-[11px] font-semibold text-[var(--accent-foreground)] transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-50"
+        className="w-full rounded-lg bg-[var(--accent)] px-2 py-1.5 text-xs font-semibold text-[var(--accent-foreground)] transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-50"
       >
         ▶ Start Timer
       </button>

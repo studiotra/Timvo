@@ -79,7 +79,7 @@ export function OrgTeamSettings({
 
   return (
     <section>
-      <div className="mb-3.5 text-[11px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
+      <div className="mb-3.5 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">
         Team
       </div>
       <div className="space-y-4 rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
@@ -152,7 +152,7 @@ export function OrgTeamSettings({
                   <p className="truncate text-sm text-[var(--text-primary)]">
                     {m.email}
                     {isYou ? (
-                      <span className="ml-2 text-[11px] text-[var(--text-muted)]">(you)</span>
+                      <span className="ml-2 text-xs text-[var(--text-muted)]">(you)</span>
                     ) : null}
                   </p>
                   {!canManage && (

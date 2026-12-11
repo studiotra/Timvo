@@ -75,11 +75,11 @@ export function OrganizationSignupForm({
             className="rounded-xl border border-[var(--border)] bg-[var(--bg-card)]/50 px-3 py-3 text-center transition hover:border-[var(--accent-border)]"
           >
             <p className="text-[14px] font-semibold text-[var(--text-primary)]">Contractor</p>
-            <p className="mt-0.5 text-[10px] text-[var(--text-muted)]">Solo / freelancer</p>
+            <p className="mt-0.5 text-xs text-[var(--text-muted)]">Solo / freelancer</p>
           </Link>
           <div className="rounded-xl border border-[var(--accent-border)] bg-[var(--accent-bg)] px-3 py-3 text-center">
             <p className="text-[14px] font-semibold text-[var(--text-primary)]">Agency</p>
-            <p className="mt-0.5 text-[10px] text-[var(--accent-text)]">You&apos;re here</p>
+            <p className="mt-0.5 text-xs text-[var(--accent-text)]">You&apos;re here</p>
           </div>
         </div>
         <div className="bg-[var(--bg-card)] border border-[var(--border)] rounded-xl p-6 shadow-xl">

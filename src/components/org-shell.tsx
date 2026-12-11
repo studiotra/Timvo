@@ -71,7 +71,7 @@ export function OrgShell({ children, orgName, hasContractorDashboard }: OrgShell
         <div className="flex items-center justify-between border-b border-[var(--border)] px-4 py-4 md:px-5 md:py-6">
           <Link href="/org" className="flex flex-col gap-0.5">
             <TimvoLogo variant="logo" height={26} />
-            <div className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+            <div className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
               {desktopShell ? "Desktop · Org" : "Organization"}
             </div>
           </Link>

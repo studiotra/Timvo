@@ -65,11 +65,11 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
   return (
     <form onSubmit={handleSubmit} className="space-y-7">
       <section>
-        <div className="mb-3.5 text-[11px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
+        <div className="mb-3.5 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">
           {t("settings.language")}
         </div>
         <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
-          <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+          <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
             {t("settings.timezone")}
           </label>
           <select
@@ -85,7 +85,7 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
           </select>
         </div>
         <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
-          <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+          <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
             {t("settings.languageLabel")}
           </label>
           <select
@@ -103,12 +103,12 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
       </section>
 
       <section>
-        <div className="mb-3.5 text-[11px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
+        <div className="mb-3.5 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">
           {t("settings.business")}
         </div>
         <div className="space-y-2">
           <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
-            <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
               {t("settings.fullName")}
             </label>
             <input
@@ -120,7 +120,7 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
             />
           </div>
           <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
-            <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
               {t("settings.logoUrl")}
             </label>
             <input
@@ -142,7 +142,7 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
             )}
           </div>
           <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
-            <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
               {t("settings.businessName")}
             </label>
             <input
@@ -154,7 +154,7 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
             />
           </div>
           <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
-            <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
               {t("settings.phoneNumber")}
             </label>
             <input
@@ -166,7 +166,7 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
             />
           </div>
           <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
-            <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
               {t("settings.address")}
             </label>
             <textarea
@@ -181,12 +181,12 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
       </section>
 
       <section>
-        <div className="mb-3.5 text-[11px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
+        <div className="mb-3.5 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">
           {t("settings.bankPayments")}
         </div>
         <div className="space-y-2">
           <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
-            <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
               {t("settings.bankName")}
             </label>
             <input
@@ -198,7 +198,7 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
             />
           </div>
           <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
-            <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
               {t("settings.accountNumber")}
             </label>
             <input
@@ -211,7 +211,7 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
             />
           </div>
           <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
-            <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
               {t("settings.routingNumber")}
             </label>
             <input
@@ -226,12 +226,12 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
       </section>
 
       <section>
-        <div className="mb-3.5 text-[11px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
+        <div className="mb-3.5 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">
           {t("settings.tax")}
         </div>
         <div className="space-y-2">
           <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
-            <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
               {t("settings.taxRate")}
             </label>
             <input
@@ -246,7 +246,7 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
             />
           </div>
           <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
-            <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
               {t("settings.taxId")}
             </label>
             <input
@@ -261,12 +261,12 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
       </section>
 
       <section>
-        <div className="mb-3.5 text-[11px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
+        <div className="mb-3.5 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">
           {t("settings.invoiceSettings")}
         </div>
         <div className="space-y-2">
           <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
-            <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
               {t("settings.defaultDueDays")}
             </label>
             <input
@@ -280,7 +280,7 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
             />
           </div>
           <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
-            <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
               {t("settings.defaultFooter")}
             </label>
             <textarea
@@ -292,7 +292,7 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
             />
           </div>
           <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
-            <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
               {t("settings.defaultTerms")}
             </label>
             <textarea
@@ -304,7 +304,7 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
             />
           </div>
           <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
-            <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
               {t("settings.defaultCurrency")}
             </label>
             <select
@@ -320,7 +320,7 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
             </select>
           </div>
           <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
-            <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
               {t("settings.invoicePrefix")}
             </label>
             <input
@@ -332,7 +332,7 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
             />
           </div>
           <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
-            <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
               {t("settings.targetHourlyRate")}
             </label>
             <input
@@ -344,10 +344,10 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
               defaultValue={profile?.target_hourly_rate ?? ""}
               className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 font-mono text-base text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
             />
-            <p className="mt-1 text-[11px] text-[var(--text-muted)]">For effective rate comparison</p>
+            <p className="mt-1 text-xs text-[var(--text-muted)]">For effective rate comparison</p>
           </div>
           <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
-            <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
               {t("settings.annualIncomeGoal")}
             </label>
             <input
@@ -359,7 +359,7 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
               defaultValue={profile?.annual_income_goal ?? ""}
               className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 font-mono text-base text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
             />
-            <p className="mt-1 text-[11px] text-[var(--text-muted)]">Used for projection vs target</p>
+            <p className="mt-1 text-sm text-[var(--text-muted)]">Used for projection vs target</p>
           </div>
         </div>
       </section>

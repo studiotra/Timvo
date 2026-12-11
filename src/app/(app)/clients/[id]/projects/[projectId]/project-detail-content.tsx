@@ -530,7 +530,7 @@ export function ProjectDetailContent({
                         >
                           {task.name}
                           {task.serviceName && (
-                            <span className="ml-2 inline-flex rounded-full bg-[var(--success-bg)] px-2 py-0.5 text-[10px] font-medium text-[var(--success-text)] no-underline">
+                            <span className="ml-2 inline-flex rounded-full bg-[var(--success-bg)] px-2 py-0.5 text-xs font-medium text-[var(--success-text)] no-underline">
                               {task.serviceName}
                             </span>
                           )}

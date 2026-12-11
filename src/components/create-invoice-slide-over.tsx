@@ -401,7 +401,7 @@ export function CreateInvoiceSlideOver({
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+              <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
                 Date from
               </label>
               <input
@@ -412,7 +412,7 @@ export function CreateInvoiceSlideOver({
               />
             </div>
             <div>
-              <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+              <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
                 Date to
               </label>
               <input
@@ -423,7 +423,7 @@ export function CreateInvoiceSlideOver({
               />
             </div>
           </div>
-          <p className="text-[11px] text-[var(--text-muted)]">
+          <p className="text-sm text-[var(--text-muted)]">
             Optional: limit unbilled logs to a date range
           </p>
           <div className="grid grid-cols-2 gap-3">
@@ -484,7 +484,7 @@ export function CreateInvoiceSlideOver({
               <p className="text-xs text-[var(--text-muted)] mt-0.5">
                 Invoice will show tasks (no time) and total: ${fixedPrice.toLocaleString()}
               </p>
-              <p className="text-[11px] text-[var(--text-muted)] mt-1">
+              <p className="text-sm text-[var(--text-muted)] mt-1">
                 Your reports will calculate effective rate: ${fixedPrice.toLocaleString()} ÷ total hours logged
               </p>
             </div>
@@ -537,7 +537,7 @@ export function CreateInvoiceSlideOver({
                         <span className="text-[var(--text-primary)] font-medium block truncate">
                           {label}
                         </span>
-                        <span className="text-[11px] text-[var(--text-muted)] flex flex-wrap gap-x-2">
+                        <span className="text-xs text-[var(--text-muted)] flex flex-wrap gap-x-2">
                           {dateLabel && <span>{dateLabel}</span>}
                           {log.service_name && <span>{log.service_name}</span>}
                           {log.description?.trim() &&
@@ -573,7 +573,7 @@ export function CreateInvoiceSlideOver({
               </div>
             )}
             {!isFixedProject && logs.length > 0 && (
-              <p className="mt-2 text-[11px] text-[var(--text-muted)]">
+              <p className="mt-2 text-sm text-[var(--text-muted)]">
                 {groupByTask
                   ? "Same-task logs will be combined into one line on the invoice."
                   : "Each selected log will be its own line on the invoice."}
@@ -596,7 +596,7 @@ export function CreateInvoiceSlideOver({
             </div>
             {manualItems.length > 0 && (
               <div className="space-y-2">
-                <div className="grid grid-cols-[1fr_60px_80px_90px_auto] gap-2 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                <div className="grid grid-cols-[1fr_60px_80px_90px_auto] gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                   <span>Description</span>
                   <span className="text-right">Qty</span>
                   <span className="text-right">Rate</span>
@@ -657,7 +657,7 @@ export function CreateInvoiceSlideOver({
                 })}
               </div>
             )}
-            <p className="mt-1 text-[11px] text-[var(--text-muted)]">
+            <p className="mt-1 text-sm text-[var(--text-muted)]">
               Use a negative rate for discounts (e.g. qty 1, rate −50).
             </p>
           </div>

@@ -136,7 +136,7 @@ export function OrgClientActions({
 
 export function ArchivedBadge() {
   return (
-    <span className="rounded bg-[var(--status-draft-bg)] px-2 py-0.5 text-[10px] font-bold uppercase text-[var(--status-draft-text)]">
+    <span className="rounded bg-[var(--status-draft-bg)] px-2 py-0.5 text-xs font-bold uppercase text-[var(--status-draft-text)]">
       Archived
     </span>
   );

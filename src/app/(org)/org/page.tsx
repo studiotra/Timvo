@@ -30,7 +30,7 @@ export default async function OrgDashboardPage() {
             key={item.label}
             className="rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-4"
           >
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--text-secondary)]">
+            <p className="text-xs font-semibold uppercase tracking-wide text-[var(--text-secondary)]">
               {item.label}
             </p>
             <p className="mt-1 text-2xl font-bold text-[var(--text-primary)]">{item.value}</p>

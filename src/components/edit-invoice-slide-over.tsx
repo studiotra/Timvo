@@ -270,13 +270,13 @@ export function EditInvoiceSlideOver({
               </button>
             </div>
             {lockedCount > 0 && (
-              <p className="mb-2 text-[11px] text-[var(--text-muted)]">
+              <p className="mb-2 text-sm text-[var(--text-muted)]">
                 {lockedCount} line{lockedCount === 1 ? "" : "s"} from time logs are
                 locked (Create & Lock).
               </p>
             )}
             <div className="space-y-2">
-              <div className="grid grid-cols-[1fr_60px_80px_90px_auto] gap-2 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+              <div className="grid grid-cols-[1fr_60px_80px_90px_auto] gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                 <span>Description</span>
                 <span className="text-right">Qty</span>
                 <span className="text-right">Rate</span>
@@ -340,7 +340,7 @@ export function EditInvoiceSlideOver({
                 );
               })}
             </div>
-            <p className="mt-1 text-[11px] text-[var(--text-muted)]">
+            <p className="mt-1 text-sm text-[var(--text-muted)]">
               Negative rates are allowed for discounts. Amount is always qty × rate.
             </p>
           </div>

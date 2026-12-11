@@ -137,14 +137,14 @@ export function ClientsContent({
             <div className="mb-1 text-[14px] font-bold tracking-tight text-[var(--text-primary)]">
               {client.name}
             </div>
-            <div className="mb-3 text-[11px] font-medium text-[var(--text-muted)]">
+            <div className="mb-3 text-xs font-medium text-[var(--text-muted)]">
               {client.email || "—"}
             </div>
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--bg-inset)] px-2 py-0.5 font-mono text-[10px] font-bold text-[var(--text-secondary)]">
+              <span className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--bg-inset)] px-2 py-0.5 font-mono text-xs font-bold text-[var(--text-secondary)]">
                 {client.currency ?? "USD"}
               </span>
-              <span className="rounded bg-[var(--success-bg)] px-2 py-0.5 text-[9px] font-bold text-[var(--success-text)]">
+              <span className="rounded bg-[var(--success-bg)] px-2 py-0.5 text-xs font-bold text-[var(--success-text)]">
                 ACTIVE
               </span>
             </div>
@@ -154,7 +154,7 @@ export function ClientsContent({
                   e.preventDefault();
                   openEdit(client);
                 }}
-                className="text-[11px] font-semibold text-[var(--accent-text)] hover:underline"
+                className="text-xs font-semibold text-[var(--accent-text)] hover:underline"
               >
                 {t("common.edit")}
               </button>
@@ -164,7 +164,7 @@ export function ClientsContent({
                   handleDelete(client.id);
                 }}
                 disabled={deletingId === client.id}
-                className="text-[11px] font-semibold text-[var(--danger-text)] hover:underline disabled:opacity-50"
+                className="text-xs font-semibold text-[var(--danger-text)] hover:underline disabled:opacity-50"
               >
                 {deletingId === client.id ? "Deleting…" : t("common.delete")}
               </button>
@@ -181,7 +181,7 @@ export function ClientsContent({
       </div>
 
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <span className="text-[11px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
+        <span className="text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">
           Projects
         </span>
         <input
@@ -236,7 +236,7 @@ export function ClientsContent({
                 <div className="text-[13px] font-semibold text-[var(--text-primary)]">
                   {p.name}
                 </div>
-                <div className="mt-0.5 text-[11px] text-[var(--text-muted)]">
+                <div className="mt-0.5 text-xs text-[var(--text-muted)]">
                   {p.clientName}
                 </div>
               </div>
@@ -247,11 +247,11 @@ export function ClientsContent({
                     ? `$${Number(p.hourly_rate)}/hr`
                     : "—"}
               </span>
-              <span className="rounded px-1.5 py-0.5 text-[9px] font-bold uppercase text-[var(--text-muted)]">
+              <span className="rounded px-1.5 py-0.5 text-xs font-bold uppercase text-[var(--text-muted)]">
                 {p.billing_type}
               </span>
               <span
-                className={`rounded px-2 py-0.5 text-[9px] font-bold ${
+                className={`rounded px-2 py-0.5 text-xs font-bold ${
                   p.status === "active"
                     ? "bg-[var(--success-bg)] text-[var(--success-text)]"
                     : "bg-[var(--status-draft-bg)] text-[var(--status-draft-text)]"

@@ -179,7 +179,7 @@ export function InvoicesContent({
       <button
         type="button"
         onClick={() => toggleSort(sort)}
-        className={`text-left text-[9px] font-bold uppercase tracking-wider text-[var(--text-muted)] hover:text-[var(--text-primary)] sm:text-[10px] ${className}`}
+        className={`text-left text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] hover:text-[var(--text-primary)] ${className}`}
       >
         {label}
         {active ? (sortDir === "asc" ? " ↑" : " ↓") : ""}
@@ -195,7 +195,7 @@ export function InvoicesContent({
             <button
               key={t}
               onClick={() => setActiveTab(t)}
-              className={`shrink-0 rounded-lg px-3 py-1.5 text-[11px] font-semibold transition-all sm:px-4 sm:text-[12px] ${
+              className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all sm:px-4 sm:text-[12px] ${
                 activeTab === t
                   ? "bg-[var(--accent-bg)] text-[var(--accent-text)]"
                   : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
@@ -312,18 +312,18 @@ export function InvoicesContent({
                 href={`/invoices/${inv.id}`}
                 className="flex items-center gap-2 border-b border-[var(--divider)] px-3 py-2 transition-colors last:border-0 hover:bg-[var(--row-hover)] sm:gap-3 sm:px-5 sm:py-3"
               >
-                <span className="min-w-[70px] font-mono text-[10px] font-semibold text-[var(--accent-text)] sm:min-w-[90px] sm:text-[11px]">
+                <span className="min-w-[70px] font-mono text-xs font-semibold text-[var(--accent-text)] sm:min-w-[90px]">
                   {invoiceNumberLabel(invoicePrefix, inv.invoice_number)}
                 </span>
-                <span className="min-w-0 flex-1 truncate text-[11px] font-medium text-[var(--text-primary)] sm:text-[12px]">
+                <span className="min-w-0 flex-1 truncate text-xs font-medium text-[var(--text-primary)] sm:text-[12px]">
                   {(inv.clients as { name?: string } | null)?.name ?? "—"}
                 </span>
-                <span className="hidden min-w-[70px] text-[11px] text-[var(--text-muted)] sm:inline">
+                <span className="hidden min-w-[70px] text-xs text-[var(--text-muted)] sm:inline">
                   {inv.issued_at
                     ? formatDateOnly(inv.issued_at)
                     : formatDateOnly(inv.created_at.slice(0, 10))}
                 </span>
-                <span className="hidden min-w-[70px] text-[11px] text-[var(--text-muted)] md:inline">
+                <span className="hidden min-w-[70px] text-xs text-[var(--text-muted)] md:inline">
                   {inv.due_at ? formatDateOnly(inv.due_at) : "—"}
                 </span>
                 <span className="min-w-[70px] text-right font-mono text-[12px] font-semibold text-[var(--text-primary)] sm:min-w-[80px] sm:text-[13px]">
@@ -331,7 +331,7 @@ export function InvoicesContent({
                 </span>
                 <span className="min-w-[70px] flex justify-center">
                   <span
-                    className="rounded-full px-2.5 py-0.5 text-[9px] font-bold uppercase"
+                    className="rounded-full px-2.5 py-0.5 text-xs font-bold uppercase"
                     style={(() => {
                       const s = getDisplayStatus(inv);
                       return {

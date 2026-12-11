@@ -183,14 +183,14 @@ export function OrgAssignmentsBoard({ data }: { data: AssignmentBoardData }) {
                                   type="button"
                                   disabled={busy}
                                   onClick={() => handleUnmap(row.shareId)}
-                                  className="mt-1 text-[10px] text-[var(--danger-text)] hover:underline"
+                                  className="mt-1 text-xs text-[var(--danger-text)] hover:underline"
                                 >
                                   Unassign
                                 </button>
                               </div>
                             ))}
                             {assigned.length === 0 && (
-                              <p className="py-4 text-center text-[11px] text-[var(--text-muted)]">
+                              <p className="py-4 text-center text-xs text-[var(--text-muted)]">
                                 Drop share here
                               </p>
                             )}

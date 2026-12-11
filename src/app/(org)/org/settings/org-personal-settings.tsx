@@ -42,7 +42,7 @@ export function OrgPersonalSettings({
 
   return (
     <section>
-      <div className="mb-3.5 text-[11px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
+      <div className="mb-3.5 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">
         Your account
       </div>
       <div className="space-y-4 rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
@@ -57,7 +57,7 @@ export function OrgPersonalSettings({
 
         <form onSubmit={handleSave} className="space-y-3 border-t border-[var(--border)] pt-4">
           <div>
-            <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
               Display name
             </label>
             <input
@@ -67,7 +67,7 @@ export function OrgPersonalSettings({
             />
           </div>
           <div>
-            <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
               Timezone
             </label>
             <select
@@ -83,7 +83,7 @@ export function OrgPersonalSettings({
             </select>
           </div>
           <div>
-            <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
               Language
             </label>
             <select

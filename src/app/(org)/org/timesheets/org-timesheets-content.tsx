@@ -83,19 +83,19 @@ function ShareRow({
               <div className="text-[var(--text-primary)]">
                 {row.mappedClientName} · {row.mappedProjectName}
               </div>
-              <div className="text-[10px] text-[var(--text-muted)]">
+              <div className="text-xs text-[var(--text-muted)]">
                 from {row.clientName} / {row.projectName}
               </div>
             </div>
           ) : (
             <div>
               <div className="text-[var(--warning-text)]">Unmapped</div>
-              <div className="text-[10px] text-[var(--text-muted)]">
+              <div className="text-xs text-[var(--text-muted)]">
                 {row.clientName} / {row.projectName}
               </div>
               <Link
                 href="/org/assignments"
-                className="text-[10px] text-[var(--accent-text)] hover:underline"
+                className="text-xs text-[var(--accent-text)] hover:underline"
               >
                 Assign on board →
               </Link>
@@ -217,7 +217,7 @@ function TimesheetTable({
     <div className="overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--bg-card)]">
       <table className="w-full min-w-[760px] text-left">
         <thead>
-          <tr className="border-b border-[var(--border)] text-[11px] uppercase text-[var(--text-muted)]">
+          <tr className="border-b border-[var(--border)] text-xs uppercase text-[var(--text-muted)]">
             {selectable ? (
               <th className="px-4 py-3">
                 <input

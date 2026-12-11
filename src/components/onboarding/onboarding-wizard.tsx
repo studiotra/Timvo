@@ -64,7 +64,7 @@ export function OnboardingWizard({ variant, displayName, onDismiss }: Props) {
         </div>
 
         <div className="flex items-center justify-between border-b border-[var(--border)] px-6 py-4">
-          <p className="text-[11px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
+          <p className="text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">
             {variant === "org" ? "Agency setup" : "Getting started"} · {index + 1}/{steps.length}
           </p>
           <button

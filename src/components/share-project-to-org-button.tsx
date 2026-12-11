@@ -116,7 +116,7 @@ export function ShareProjectToOrgButton({
             <p className="mb-2 text-xs font-semibold text-[var(--text-primary)]">
               Share project with agency
             </p>
-            <p className="mb-2 text-[10px] text-[var(--text-muted)]">
+            <p className="mb-2 text-sm text-[var(--text-muted)]">
               Optional — submitting logs also shares the project automatically.
             </p>
             {active.length > 0 && (
@@ -138,11 +138,11 @@ export function ShareProjectToOrgButton({
                       </button>
                     </div>
                     {s.mappedClientName && s.mappedProjectName ? (
-                      <span className="text-[10px] text-[var(--success-text)]">
+                      <span className="text-xs text-[var(--success-text)]">
                         Mapped → {s.mappedClientName} · {s.mappedProjectName}
                       </span>
                     ) : (
-                      <span className="text-[10px] text-[var(--warning-text)]">
+                      <span className="text-xs text-[var(--warning-text)]">
                         Awaiting agency mapping
                       </span>
                     )}

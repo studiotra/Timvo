@@ -124,7 +124,7 @@ export function LoginForm({
             }`}
           >
             <p className="text-[15px] font-semibold text-[var(--text-primary)]">Contractor</p>
-            <p className="mt-1 text-[11px] leading-snug text-[var(--text-secondary)]">
+            <p className="mt-1 text-sm leading-snug text-[var(--text-secondary)]">
               Freelancer or solo business — track time &amp; invoice clients
             </p>
           </Link>
@@ -133,7 +133,7 @@ export function LoginForm({
             className="rounded-xl border border-[var(--border)] bg-[var(--bg-card)]/50 px-4 py-4 text-center transition hover:border-[var(--accent-border)] hover:bg-[var(--accent-bg)]"
           >
             <p className="text-[15px] font-semibold text-[var(--text-primary)]">Agency</p>
-            <p className="mt-1 text-[11px] leading-snug text-[var(--text-secondary)]">
+            <p className="mt-1 text-sm leading-snug text-[var(--text-secondary)]">
               Team workspace — staff, contractors &amp; timesheets
             </p>
           </Link>

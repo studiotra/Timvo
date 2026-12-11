@@ -51,7 +51,7 @@ export function OrgReportsContent({
           <div className="overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--bg-card)]">
             <table className="w-full min-w-[560px] text-left text-sm">
               <thead>
-                <tr className="border-b border-[var(--border)] text-[11px] uppercase text-[var(--text-muted)]">
+                <tr className="border-b border-[var(--border)] text-xs uppercase text-[var(--text-muted)]">
                   <th className="px-4 py-3">Source</th>
                   <th className="py-3 text-right">Hours</th>
                   <th className="py-3 text-right">Cost</th>

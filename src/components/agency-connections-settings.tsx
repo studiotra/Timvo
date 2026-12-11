@@ -55,7 +55,7 @@ export function AgencyConnectionsSettings({
 
   return (
     <section>
-      <div className="mb-3.5 text-[11px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
+      <div className="mb-3.5 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">
         Agencies
       </div>
       <div className="space-y-4 rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
@@ -85,7 +85,7 @@ export function AgencyConnectionsSettings({
         {lastInviteUrl && (
           <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-app)] p-3">
             <p className="mb-2 text-[12px] text-[var(--text-muted)]">Invite link</p>
-            <p className="mb-2 break-all font-mono text-[11px] text-[var(--text-secondary)]">
+            <p className="mb-2 break-all font-mono text-xs text-[var(--text-secondary)]">
               {lastInviteUrl}
             </p>
             <button

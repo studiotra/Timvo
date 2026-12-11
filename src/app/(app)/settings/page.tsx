@@ -48,7 +48,7 @@ export default async function SettingsPage({
   return (
     <div className="max-w-2xl space-y-7">
       <section>
-        <div className="mb-3.5 text-[11px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
+        <div className="mb-3.5 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">
           {t(locale, "settings.profile")}
         </div>
         <div className="flex items-center justify-between rounded-lg border border-[var(--border)] bg-[var(--bg-card)] px-5 py-3.5">
@@ -57,7 +57,7 @@ export default async function SettingsPage({
             {user.email ?? "—"}
           </span>
         </div>
-        <p className="mt-1 text-[11px] text-[var(--text-muted)]">
+        <p className="mt-1 text-sm text-[var(--text-muted)]">
           {t(locale, "settings.emailHint")}
         </p>
       </section>

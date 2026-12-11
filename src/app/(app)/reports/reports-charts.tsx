@@ -39,8 +39,8 @@ export function RevenueByClientChart({ data }: { data: ClientRevenue[] }) {
     <div className="h-[280px] w-full">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={chartData} layout="vertical" margin={{ left: 0, right: 20 }}>
-          <XAxis type="number" stroke="var(--chart-tick)" tick={{ fill: "var(--chart-tick)", fontSize: 11 }} tickFormatter={(v) => `$${v.toLocaleString()}`} />
-          <YAxis type="category" dataKey="name" stroke="var(--chart-tick)" tick={{ fill: "var(--chart-tick)", fontSize: 11 }} width={100} />
+          <XAxis type="number" stroke="var(--chart-tick)" tick={{ fill: "var(--chart-tick)", fontSize: 12 }} tickFormatter={(v) => `$${v.toLocaleString()}`} />
+          <YAxis type="category" dataKey="name" stroke="var(--chart-tick)" tick={{ fill: "var(--chart-tick)", fontSize: 12 }} width={100} />
           <Tooltip
             contentStyle={TOOLTIP_STYLE}
             labelStyle={{ color: "var(--text-primary)" }}
@@ -60,8 +60,8 @@ export function RevenueByPeriodChart({ data }: { data: PeriodRevenue[] }) {
     <div className="h-[220px] w-full">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} margin={{ top: 10, right: 10, left: 10, bottom: 10 }}>
-          <XAxis dataKey="period" stroke="var(--chart-tick)" tick={{ fill: "var(--chart-tick)", fontSize: 11 }} />
-          <YAxis stroke="var(--chart-tick)" tick={{ fill: "var(--chart-tick)", fontSize: 11 }} tickFormatter={(v) => `$${v >= 1000 ? `${(v/1000).toFixed(0)}k` : v}`} />
+          <XAxis dataKey="period" stroke="var(--chart-tick)" tick={{ fill: "var(--chart-tick)", fontSize: 12 }} />
+          <YAxis stroke="var(--chart-tick)" tick={{ fill: "var(--chart-tick)", fontSize: 12 }} tickFormatter={(v) => `$${v >= 1000 ? `${(v/1000).toFixed(0)}k` : v}`} />
           <Tooltip
             contentStyle={TOOLTIP_STYLE}
             formatter={(value: number | undefined) => [`$${(value ?? 0).toLocaleString()}`, "Revenue"]}
@@ -118,8 +118,8 @@ export function IncomeStabilityChart({ data }: { data: { month: string; amount: 
     <div className="h-[200px] w-full">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} margin={{ top: 10, right: 10, left: 10, bottom: 10 }}>
-          <XAxis dataKey="month" stroke="var(--chart-tick)" tick={{ fill: "var(--chart-tick)", fontSize: 10 }} />
-          <YAxis stroke="var(--chart-tick)" tick={{ fill: "var(--chart-tick)", fontSize: 11 }} tickFormatter={(v) => `$${v >= 1000 ? `${(v/1000).toFixed(0)}k` : v}`} />
+          <XAxis dataKey="month" stroke="var(--chart-tick)" tick={{ fill: "var(--chart-tick)", fontSize: 12 }} />
+          <YAxis stroke="var(--chart-tick)" tick={{ fill: "var(--chart-tick)", fontSize: 12 }} tickFormatter={(v) => `$${v >= 1000 ? `${(v/1000).toFixed(0)}k` : v}`} />
           <Tooltip
             contentStyle={TOOLTIP_STYLE}
             formatter={(value: number | undefined) => [`$${(value ?? 0).toLocaleString()}`, "Revenue"]}

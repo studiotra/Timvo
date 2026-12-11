@@ -52,7 +52,7 @@ export function ChangePasswordSection({ email }: { email: string }) {
 
   return (
     <section>
-      <div className="mb-3.5 text-[11px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
+      <div className="mb-3.5 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">
         Password
       </div>
       <form
@@ -62,7 +62,7 @@ export function ChangePasswordSection({ email }: { email: string }) {
         <div>
           <label
             htmlFor="current-password"
-            className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]"
+            className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]"
           >
             Current password
           </label>
@@ -79,7 +79,7 @@ export function ChangePasswordSection({ email }: { email: string }) {
         <div>
           <label
             htmlFor="new-password"
-            className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]"
+            className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]"
           >
             New password
           </label>
@@ -97,7 +97,7 @@ export function ChangePasswordSection({ email }: { email: string }) {
         <div>
           <label
             htmlFor="confirm-password"
-            className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]"
+            className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]"
           >
             Confirm new password
           </label>

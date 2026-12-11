@@ -403,7 +403,7 @@ export function LogsContent({
           <h3 className="mb-3 text-sm font-semibold text-[var(--text-primary)]">Weekly summary</h3>
           <div className="flex flex-wrap gap-6">
             <div>
-              <div className="text-[11px] font-bold uppercase tracking-wide text-[var(--text-muted)]">By day</div>
+              <div className="text-xs font-bold uppercase tracking-wide text-[var(--text-muted)]">By day</div>
               <div className="mt-2 flex gap-2">
                 {weekDays.map(({ key }, i) => {
                   const dayLogs = logsByDay[key] ?? [];
@@ -413,7 +413,7 @@ export function LogsContent({
                       key={key}
                       className="flex flex-col items-center rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 min-w-[48px]"
                     >
-                      <span className="text-[10px] font-medium text-[var(--text-muted)]">
+                      <span className="text-xs font-medium text-[var(--text-muted)]">
                         {dayLabels[i]}
                       </span>
                       <span className="font-mono text-sm font-bold text-[var(--text-primary)]">
@@ -425,7 +425,7 @@ export function LogsContent({
               </div>
             </div>
             <div>
-              <div className="text-[11px] font-bold uppercase tracking-wide text-[var(--text-muted)]">By client</div>
+              <div className="text-xs font-bold uppercase tracking-wide text-[var(--text-muted)]">By client</div>
               <div className="mt-2 flex flex-wrap gap-2">
                 {hoursByClient.length === 0 ? (
                   <span className="text-sm text-[var(--text-muted)]">No logs this week</span>
@@ -442,7 +442,7 @@ export function LogsContent({
               </div>
             </div>
             <div className="ml-auto flex items-center">
-              <span className="text-[11px] font-bold uppercase tracking-wide text-[var(--text-muted)]">Total</span>
+              <span className="text-xs font-bold uppercase tracking-wide text-[var(--text-muted)]">Total</span>
               <span className="ml-2 font-mono text-lg font-bold text-[var(--accent-text)]">{(totalMins / 60).toFixed(1)}h</span>
             </div>
           </div>
@@ -495,7 +495,7 @@ export function LogsContent({
             {dayLabels.map((label) => (
               <div
                 key={label}
-                className="px-1 py-2 text-center text-[9px] font-bold uppercase text-[var(--text-muted)] sm:px-2 sm:text-[10px]"
+                className="px-1 py-2 text-center text-xs font-bold uppercase text-[var(--text-muted)] sm:px-2"
               >
                 {label}
               </div>
@@ -521,7 +521,7 @@ export function LogsContent({
                     }`}
                   >
                     <div
-                      className={`mb-0.5 text-[10px] font-semibold sm:mb-1 sm:text-[11px] ${
+                      className={`mb-0.5 text-xs font-semibold sm:mb-1 ${
                         isToday ? "text-[var(--accent-text)]" : "text-[var(--text-muted)]"
                       }`}
                     >
@@ -533,7 +533,7 @@ export function LogsContent({
                           key={log.id}
                           type="button"
                           onClick={() => setEditingLog(log)}
-                          className="block w-full truncate rounded px-1 py-0.5 text-left text-[9px] bg-[var(--accent-bg)] text-[var(--accent-text)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] sm:text-[10px]"
+                          className="block w-full truncate rounded px-1 py-0.5 text-left text-xs bg-[var(--accent-bg)] text-[var(--accent-text)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                         >
                           {log.project_name}: {log.duration_minutes}m
                         </button>
@@ -545,14 +545,14 @@ export function LogsContent({
                           aria-label={`Show all ${dayLogs.length} logs for ${formatDateOnly(key, { month: "long", year: "numeric" })}`}
                           aria-haspopup="dialog"
                           aria-expanded={dayOpen}
-                          className="block w-full rounded px-1 py-0.5 text-left text-[8px] text-[var(--text-muted)] hover:bg-[var(--row-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] sm:text-[9px]"
+                          className="block w-full rounded px-1 py-0.5 text-left text-xs text-[var(--text-muted)] hover:bg-[var(--row-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                         >
                           +{overflowCount} more
                         </button>
                       )}
                     </div>
                     {dayLogs.length > 0 && (
-                      <div className="mt-auto pt-0.5 font-mono text-[8px] text-[var(--text-muted)] sm:pt-1 sm:text-[9px]">
+                      <div className="mt-auto pt-0.5 font-mono text-xs text-[var(--text-muted)] sm:pt-1">
                         {formatDayDuration(dayMins)}
                       </div>
                     )}
@@ -601,14 +601,14 @@ export function LogsContent({
                           }`}
                         >
                           <span
-                            className={`text-[10px] font-semibold ${
+                            className={`text-xs font-semibold ${
                               cell.isToday ? "text-[var(--accent-text)]" : "text-[var(--text-muted)]"
                             }`}
                           >
                             {cell.dayNum}
                           </span>
                           {!dim && dayLogs.length > 0 && (
-                            <span className="mt-0.5 flex items-center gap-1 font-mono text-[8px] text-[var(--text-muted)]">
+                            <span className="mt-0.5 flex items-center gap-1 font-mono text-xs text-[var(--text-muted)]">
                               {formatDayDuration(dayMins)}
                               <span
                                 className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent)]"
@@ -621,7 +621,7 @@ export function LogsContent({
                         {/* Wider screens: chips + overflow */}
                         <div className={`hidden h-full flex-col sm:flex ${dim ? "opacity-40" : ""}`}>
                           <div
-                            className={`mb-0.5 text-[10px] font-semibold sm:text-[11px] ${
+                            className={`mb-0.5 text-xs font-semibold ${
                               cell.isToday ? "text-[var(--accent-text)]" : "text-[var(--text-muted)]"
                             }`}
                           >
@@ -635,7 +635,7 @@ export function LogsContent({
                                     key={log.id}
                                     type="button"
                                     onClick={() => setEditingLog(log)}
-                                    className="block w-full truncate rounded px-1 py-0.5 text-left text-[9px] bg-[var(--accent-bg)] text-[var(--accent-text)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] sm:text-[10px]"
+                                    className="block w-full truncate rounded px-1 py-0.5 text-left text-xs bg-[var(--accent-bg)] text-[var(--accent-text)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                                   >
                                     {log.project_name}: {log.duration_minutes}m
                                   </button>
@@ -647,14 +647,14 @@ export function LogsContent({
                                     aria-label={`Show all ${dayLogs.length} logs for ${formatDateOnly(cell.dateKey, { month: "long", year: "numeric" })}`}
                                     aria-haspopup="dialog"
                                     aria-expanded={dayOpen}
-                                    className="block w-full rounded px-1 py-0.5 text-left text-[8px] text-[var(--text-muted)] hover:bg-[var(--row-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] sm:text-[9px]"
+                                    className="block w-full rounded px-1 py-0.5 text-left text-xs text-[var(--text-muted)] hover:bg-[var(--row-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                                   >
                                     +{overflowCount} more
                                   </button>
                                 )}
                               </div>
                               {dayLogs.length > 0 && (
-                                <div className="mt-auto pt-0.5 font-mono text-[8px] text-[var(--text-muted)] sm:text-[9px]">
+                                <div className="mt-auto pt-0.5 font-mono text-xs text-[var(--text-muted)]">
                                   {formatDayDuration(dayMins)}
                                 </div>
                               )}
@@ -723,7 +723,7 @@ export function LogsContent({
                       {(shareStatuses[log.id] ?? []).map((s) => (
                         <span
                           key={`${log.id}-${s.orgName}`}
-                          className="mt-0.5 mr-1 inline-block rounded bg-[var(--accent-bg)] px-1.5 py-0.5 text-[10px] text-[var(--accent-text)]"
+                          className="mt-0.5 mr-1 inline-block rounded bg-[var(--accent-bg)] px-1.5 py-0.5 text-xs text-[var(--accent-text)]"
                         >
                           {s.orgName}: {s.status}
                         </span>

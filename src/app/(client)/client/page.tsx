@@ -79,7 +79,7 @@ export default async function ClientPortalPage() {
 
       <div className="mb-8 grid grid-cols-2 gap-4 md:grid-cols-4">
         <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-4">
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--text-secondary)]">
+          <p className="text-xs font-semibold uppercase tracking-wide text-[var(--text-secondary)]">
             Active clients
           </p>
           <p className="mt-1 text-2xl font-bold text-[var(--text-primary)]">
@@ -87,7 +87,7 @@ export default async function ClientPortalPage() {
           </p>
         </div>
         <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-4">
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--text-secondary)]">
+          <p className="text-xs font-semibold uppercase tracking-wide text-[var(--text-secondary)]">
             Projects
           </p>
           <p className="mt-1 text-2xl font-bold text-[var(--text-primary)]">
@@ -95,7 +95,7 @@ export default async function ClientPortalPage() {
           </p>
         </div>
         <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-4">
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--text-secondary)]">
+          <p className="text-xs font-semibold uppercase tracking-wide text-[var(--text-secondary)]">
             Time logged
           </p>
           <p className="mt-1 font-mono text-2xl font-bold text-[var(--text-primary)]">
@@ -103,7 +103,7 @@ export default async function ClientPortalPage() {
           </p>
         </div>
         <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-4">
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--text-secondary)]">
+          <p className="text-xs font-semibold uppercase tracking-wide text-[var(--text-secondary)]">
             Status
           </p>
           <p className="mt-2 text-sm font-semibold text-[var(--success-text)]">Active</p>

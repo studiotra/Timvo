@@ -84,7 +84,7 @@ export function AppShell({ children, logoUrl, displayName = "?" }: AppShellProps
         <div className="flex items-center justify-between border-b border-[var(--border)] px-4 py-4 md:justify-start md:px-5 md:py-6">
           <Link href="/" className="flex flex-col gap-0.5">
             <TimvoLogo variant="logo" height={26} />
-            <div className="text-[10px] font-medium uppercase tracking-widest text-[var(--text-muted)]">
+            <div className="text-xs font-medium uppercase tracking-widest text-[var(--text-muted)]">
               {desktopShell ? "Desktop" : "Freelance OS"}
             </div>
           </Link>
@@ -100,7 +100,7 @@ export function AppShell({ children, logoUrl, displayName = "?" }: AppShellProps
         {!desktopShell && <SidebarTimerWidget />}
 
         <nav className="flex-1 px-3 pb-4 pt-2">
-          <div className="px-2 pb-1.5 pt-3 text-[9px] font-bold uppercase tracking-[0.2em] text-[var(--text-muted)]">
+          <div className="px-2 pb-1.5 pt-3 text-xs font-bold uppercase tracking-[0.2em] text-[var(--text-muted)]">
             {t("nav.main")}
           </div>
           <div className="flex flex-col gap-0.5">
@@ -163,7 +163,7 @@ export function AppShell({ children, logoUrl, displayName = "?" }: AppShellProps
             </h1>
           </div>
           <div className="flex flex-shrink-0 items-center gap-2 md:gap-3">
-            <span className="hidden font-mono text-[11px] font-medium text-[var(--text-muted)] sm:inline">
+            <span className="hidden font-mono text-xs font-medium text-[var(--text-muted)] sm:inline">
               {today}
             </span>
             <ThemeToggle />

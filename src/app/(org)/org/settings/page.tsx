@@ -83,7 +83,7 @@ export default async function OrgSettingsPage({
       />
 
       <section>
-        <div className="mb-3.5 text-[11px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
+        <div className="mb-3.5 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">
           Alerts
         </div>
         <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">

@@ -34,7 +34,7 @@ export function OrgProfileSettings({
 
   return (
     <section>
-      <div className="mb-3.5 text-[11px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
+      <div className="mb-3.5 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">
         Organization
       </div>
       <form
@@ -42,7 +42,7 @@ export function OrgProfileSettings({
         className="space-y-4 rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4"
       >
         <div>
-          <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+          <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
             Name
           </label>
           <input
@@ -54,7 +54,7 @@ export function OrgProfileSettings({
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+          <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
             Slug
           </label>
           <input
@@ -64,7 +64,7 @@ export function OrgProfileSettings({
             placeholder="agency-name"
             className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 font-mono text-base text-[var(--text-primary)] disabled:opacity-60"
           />
-          <p className="mt-1 text-[11px] text-[var(--text-muted)]">
+          <p className="mt-1 text-sm text-[var(--text-muted)]">
             Used for internal identification. Letters, numbers, and hyphens only.
           </p>
         </div>

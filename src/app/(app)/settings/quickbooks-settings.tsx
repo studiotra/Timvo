@@ -42,7 +42,7 @@ export function QuickBooksSettings({
 
   return (
     <section>
-      <div className="mb-3.5 text-[11px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
+      <div className="mb-3.5 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">
         QuickBooks
       </div>
       <div className="space-y-3 rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
