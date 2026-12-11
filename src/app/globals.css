@@ -13,59 +13,116 @@
   .dark {
     --bg-app: #111827;
     --bg-sidebar: #0d1424;
-    --bg-card: rgba(255, 255, 255, 0.03);
+    --bg-card: rgba(255,255,255,0.03);
+    --bg-inset: rgba(255,255,255,0.05);
+    --bg-field: rgba(255,255,255,0.05);
     --text-primary: #f9fafb;
     --text-secondary: #9ca3af;
-    --text-muted: #6b7280;
-    --accent: #6366f1;
-    --accent-hover: #818cf8;
-    --accent-text: #c7d2fe;
+    --text-muted: #8b93a3;
+    --accent: #5d55ef;
+    --accent-hover: #4338ca;
+    --accent-foreground: #ffffff;
+    --accent-text: #a5b4fc;
+    --accent-bg: rgba(129,140,248,0.14);
+    --accent-border: rgba(129,140,248,0.40);
     --success: #10b981;
+    --success-text: #34d399;
+    --success-bg: rgba(16,185,129,0.14);
+    --success-border: rgba(52,211,153,0.40);
+    --success-solid: #047857;
+    --success-foreground: #ffffff;
     --amber: #f59e0b;
+    --warning-text: #fbbf24;
+    --warning-bg: rgba(245,158,11,0.14);
+    --warning-border: rgba(251,191,36,0.40);
     --red: #ef4444;
-    --border: rgba(255, 255, 255, 0.08);
-    --border-strong: rgba(255, 255, 255, 0.12);
-    --row-hover: rgba(255, 255, 255, 0.05);
+    --danger-text: #f87171;
+    --danger-bg: rgba(239,68,68,0.14);
+    --danger-border: rgba(248,113,113,0.40);
+    --border: rgba(255,255,255,0.08);
+    --border-strong: rgba(255,255,255,0.16);
+    --border-control: rgba(255,255,255,0.38);
+    --divider: rgba(255,255,255,0.06);
+    --row-hover: rgba(255,255,255,0.05);
+    --scrim: rgba(0,0,0,0.60);
+    --chart-tick: var(--text-secondary);
+    --chart-1: #5d55ef;
+    --chart-2: #10b981;
+    --chart-3: #f59e0b;
+    --chart-4: #ec4899;
+    --chart-5: #8b5cf6;
+    --chart-6: #06b6d4;
+    --chart-7: #ef4444;
+    --chart-8: #84cc16;
   }
 
   .light {
     --bg-app: #f8fafc;
     --bg-sidebar: #ffffff;
-    --bg-card: rgba(255, 255, 255, 0.9);
+    --bg-card: #ffffff;
+    --bg-inset: #f1f5f9;
+    --bg-field: #ffffff;
     --text-primary: #111827;
     --text-secondary: #4b5563;
-    --text-muted: #6b7280;
-    --accent: #4f46e5;
+    --text-muted: #5f6877;
+    --accent: #5d55ef;
     --accent-hover: #4338ca;
+    --accent-foreground: #ffffff;
     --accent-text: #4338ca;
+    --accent-bg: rgba(93,85,239,0.10);
+    --accent-border: rgba(93,85,239,0.35);
     --success: #059669;
+    --success-text: #047857;
+    --success-bg: rgba(16,185,129,0.12);
+    --success-border: rgba(5,150,105,0.40);
+    --success-solid: #047857;
+    --success-foreground: #ffffff;
     --amber: #d97706;
+    --warning-text: #92400e;
+    --warning-bg: rgba(245,158,11,0.14);
+    --warning-border: rgba(217,119,6,0.45);
     --red: #dc2626;
-    --border: rgba(0, 0, 0, 0.08);
-    --border-strong: rgba(0, 0, 0, 0.12);
-    --row-hover: rgba(0, 0, 0, 0.04);
+    --danger-text: #b91c1c;
+    --danger-bg: rgba(239,68,68,0.10);
+    --danger-border: rgba(220,38,38,0.45);
+    --border: rgba(0,0,0,0.08);
+    --border-strong: rgba(0,0,0,0.16);
+    --border-control: #838d9d;
+    --divider: rgba(0,0,0,0.07);
+    --row-hover: rgba(0,0,0,0.04);
+    --scrim: rgba(17,24,39,0.45);
+    --chart-tick: var(--text-secondary);
+    --chart-1: #5d55ef;
+    --chart-2: #059669;
+    --chart-3: #d97706;
+    --chart-4: #db2777;
+    --chart-5: #7c3aed;
+    --chart-6: #0891b2;
+    --chart-7: #dc2626;
+    --chart-8: #65a30d;
   }
 
   /* Status badge colors (theme-aware) */
-  :root {
-    --status-draft-bg: rgba(156, 163, 175, 0.2);
+  :root,
+  .dark {
+    --status-draft-bg: rgba(156,163,175,0.20);
     --status-draft-text: #9ca3af;
-    --status-sent-bg: rgba(99, 102, 241, 0.25);
+    --status-sent-bg: rgba(99,102,241,0.25);
     --status-sent-text: #a5b4fc;
-    --status-paid-bg: rgba(16, 185, 129, 0.2);
+    --status-paid-bg: rgba(16,185,129,0.20);
     --status-paid-text: #34d399;
-    --status-overdue-bg: rgba(239, 68, 68, 0.25);
+    --status-overdue-bg: rgba(239,68,68,0.25);
     --status-overdue-text: #f87171;
   }
   .light {
-    --status-draft-bg: rgba(107, 114, 128, 0.15);
-    --status-draft-text: #4b5563;
-    --status-sent-bg: rgba(99, 102, 241, 0.15);
-    --status-sent-text: #4338ca;
-    --status-paid-bg: rgba(16, 185, 129, 0.15);
-    --status-paid-text: #047857;
-    --status-overdue-bg: rgba(239, 68, 68, 0.2);
-    --status-overdue-text: #dc2626;
+    --status-draft-bg: rgba(107,114,128,0.15);
+    --status-draft-text: #374151;
+    --status-sent-bg: rgba(99,102,241,0.12);
+    --status-sent-text: #3730a3;
+    --status-paid-bg: rgba(16,185,129,0.14);
+    --status-paid-text: #065f46;
+    --status-overdue-bg: rgba(239,68,68,0.12);
+    --status-overdue-text: #991b1b;
   }
 
   html {
