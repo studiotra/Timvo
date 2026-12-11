@@ -236,7 +236,7 @@ export async function inviteClientToPortal(clientId: string, email: string) {
       <p>You've been invited to view time records for <strong>${client.name}</strong>.</p>
       <p>Click below to create your password and access the client portal:</p>
       <p>
-        <a href="${inviteUrl}" style="display:inline-block;padding:12px 24px;background:#6366f1;color:white;text-decoration:none;border-radius:8px;font-weight:600;">Set up account</a>
+        <a href="${inviteUrl}" style="display:inline-block;padding:12px 24px;background:#5d55ef;color:white;text-decoration:none;border-radius:8px;font-weight:600;">Set up account</a>
       </p>
       <p style="color:#6b7280;font-size:14px;">This link expires in ${INVITE_EXPIRY_DAYS} days.</p>
       <p>— Timvo</p>
@@ -325,7 +325,7 @@ export async function resendClientInvite(inviteId: string) {
       <p>Hi there,</p>
       <p>This is a reminder that you're invited to view time records for <strong>${client.name}</strong>.</p>
       <p>
-        <a href="${inviteUrl}" style="display:inline-block;padding:12px 24px;background:#6366f1;color:white;text-decoration:none;border-radius:8px;font-weight:600;">Set up account</a>
+        <a href="${inviteUrl}" style="display:inline-block;padding:12px 24px;background:#5d55ef;color:white;text-decoration:none;border-radius:8px;font-weight:600;">Set up account</a>
       </p>
       <p>— Timvo</p>
     `,

@@ -76,13 +76,13 @@ export function PublicInvoiceView({
     <div className="min-h-screen py-12 px-4">
       <div className="max-w-2xl mx-auto">
         {paidSuccess && (
-          <div className="mb-6 rounded-xl border border-emerald-500/50 bg-emerald-500/10 px-6 py-4 text-center">
-            <p className="font-semibold text-emerald-400">Payment successful</p>
+          <div className="mb-6 rounded-xl border border-[var(--success-border)] bg-[var(--success-bg)] px-6 py-4 text-center">
+            <p className="font-semibold text-[var(--success-text)]">Payment successful</p>
             <p className="text-sm text-[var(--text-secondary)] mt-1">Thank you for your payment.</p>
           </div>
         )}
 
-        <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-8 shadow-lg">
+        <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-8 print:border-0 print:bg-white">
           <div className="mb-8 flex items-start justify-between">
             <div>
               {businessInfo.logoUrl ? (
@@ -107,11 +107,11 @@ export function PublicInvoiceView({
               <span
                 className={`mt-1 inline-block rounded px-2 py-0.5 text-xs font-semibold uppercase ${
                   invoice.status === "paid"
-                    ? "bg-emerald-500/20 text-emerald-400"
+                    ? "bg-[var(--success-bg)] text-[var(--success-text)]"
                     : invoice.status === "overdue"
-                      ? "bg-red-500/20 text-red-400"
+                      ? "bg-[var(--danger-bg)] text-[var(--danger-text)]"
                     : invoice.status === "sent"
-                      ? "bg-amber-500/20 text-amber-400"
+                      ? "bg-[var(--warning-bg)] text-[var(--warning-text)]"
                       : "bg-[var(--border)] text-[var(--text-muted)]"
                 }`}
               >
@@ -259,7 +259,7 @@ export function PublicInvoiceView({
           <div className="mt-8 text-center">
             <a
               href={invoice.stripe_payment_url}
-              className="inline-block px-8 py-4 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold rounded-xl shadow-lg transition-colors"
+              className="inline-block px-8 py-4 bg-[var(--success-solid)] hover:opacity-90 text-[var(--success-foreground)] font-semibold rounded-xl transition-colors [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
             >
               Pay Online
             </a>

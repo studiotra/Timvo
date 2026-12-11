@@ -55,7 +55,7 @@ export function AgencyConnectionsSettings({
 
   return (
     <section>
-      <div className="mb-3.5 text-[11px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
+      <div className="mb-3.5 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">
         Agencies
       </div>
       <div className="space-y-4 rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
@@ -71,12 +71,12 @@ export function AgencyConnectionsSettings({
             onChange={(e) => setEmail(e.target.value)}
             required
             placeholder="agency@email.com"
-            className="flex-1 rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-sm text-[var(--text-primary)]"
+            className="flex-1 rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm text-[var(--text-primary)]"
           />
           <button
             type="submit"
             disabled={busy}
-            className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+            className="rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-foreground)] disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
           >
             {busy ? "Sending…" : "Send invite"}
           </button>
@@ -85,13 +85,13 @@ export function AgencyConnectionsSettings({
         {lastInviteUrl && (
           <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-app)] p-3">
             <p className="mb-2 text-[12px] text-[var(--text-muted)]">Invite link</p>
-            <p className="mb-2 break-all font-mono text-[11px] text-[var(--text-secondary)]">
+            <p className="mb-2 break-all font-mono text-xs text-[var(--text-secondary)]">
               {lastInviteUrl}
             </p>
             <button
               type="button"
               onClick={copyInvite}
-              className="text-[12px] font-semibold text-accent hover:underline"
+              className="text-[12px] font-semibold text-[var(--accent-text)] hover:underline [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
             >
               Copy link
             </button>
@@ -112,7 +112,7 @@ export function AgencyConnectionsSettings({
                     type="button"
                     disabled={leavingId === org.id}
                     onClick={() => handleLeave(org.id)}
-                    className="text-[12px] font-semibold text-red-400 hover:underline disabled:opacity-50"
+                    className="text-[12px] font-semibold text-[var(--danger-text)] hover:underline disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                   >
                     {leavingId === org.id ? "Unlinking…" : "Unlink"}
                   </button>

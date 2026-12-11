@@ -57,7 +57,7 @@ export function OrgShell({ children, orgName, hasContractorDashboard }: OrgShell
     <div className="flex h-screen overflow-hidden bg-[var(--bg-app)]">
       {sidebarOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black/50 md:hidden"
+          className="fixed inset-0 z-40 bg-[var(--scrim)] md:hidden"
           onClick={() => setSidebarOpen(false)}
           aria-hidden="true"
         />
@@ -69,15 +69,15 @@ export function OrgShell({ children, orgName, hasContractorDashboard }: OrgShell
         )}
       >
         <div className="flex items-center justify-between border-b border-[var(--border)] px-4 py-4 md:px-5 md:py-6">
-          <Link href="/org" className="flex flex-col gap-0.5">
+          <Link href="/org" className="flex flex-col gap-0.5 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]">
             <TimvoLogo variant="logo" height={26} />
-            <div className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+            <div className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
               {desktopShell ? "Desktop · Org" : "Organization"}
             </div>
           </Link>
           <button
             type="button"
-            className="md:hidden text-[var(--text-muted)]"
+            className="md:hidden text-[var(--text-muted)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
             onClick={() => setSidebarOpen(false)}
             aria-label="Close menu"
           >
@@ -104,9 +104,9 @@ export function OrgShell({ children, orgName, hasContractorDashboard }: OrgShell
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors",
+                  "flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]",
                   active
-                    ? "bg-accent/15 text-accent"
+                    ? "bg-[var(--accent-bg)] text-[var(--accent-text)]"
                     : "text-[var(--text-secondary)] hover:bg-[var(--row-hover)] hover:text-[var(--text-primary)]"
                 )}
               >
@@ -121,7 +121,7 @@ export function OrgShell({ children, orgName, hasContractorDashboard }: OrgShell
           <div className="border-t border-[var(--border)] px-3 py-3">
             <Link
               href="/"
-              className="block rounded-lg px-3 py-2 text-[12px] font-medium text-[var(--text-secondary)] hover:bg-[var(--row-hover)]"
+              className="block rounded-lg px-3 py-2 text-[12px] font-medium text-[var(--text-secondary)] hover:bg-[var(--row-hover)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
             >
               ← Contractor dashboard
             </Link>
@@ -132,7 +132,7 @@ export function OrgShell({ children, orgName, hasContractorDashboard }: OrgShell
           <button
             type="button"
             onClick={handleSignOut}
-            className="w-full rounded-lg px-3 py-2 text-left text-[13px] text-[var(--text-secondary)] hover:bg-[var(--row-hover)]"
+            className="w-full rounded-lg px-3 py-2 text-left text-[13px] text-[var(--text-secondary)] hover:bg-[var(--row-hover)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
           >
             Sign out
           </button>
@@ -143,7 +143,7 @@ export function OrgShell({ children, orgName, hasContractorDashboard }: OrgShell
         <header className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--bg-card)] px-4 py-3 md:px-6">
           <button
             type="button"
-            className="md:hidden text-[var(--text-muted)]"
+            className="md:hidden text-[var(--text-muted)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
             onClick={() => setSidebarOpen(true)}
             aria-label="Open menu"
           >

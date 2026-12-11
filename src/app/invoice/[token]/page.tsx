@@ -27,8 +27,8 @@ export default async function PublicInvoicePage({
     console.error("Admin client init failed (missing SUPABASE_SERVICE_ROLE_KEY?):", e);
     return (
       <div className="min-h-screen flex items-center justify-center bg-[var(--bg-app)] p-4">
-        <div className="rounded-xl border border-amber-500/30 bg-amber-500/5 p-8 max-w-md text-center">
-          <p className="font-semibold text-amber-400">Invoice service temporarily unavailable</p>
+        <div className="rounded-xl border border-[var(--warning-border)] bg-[var(--warning-bg)] p-8 max-w-md text-center">
+          <p className="font-semibold text-[var(--warning-text)]">Invoice service temporarily unavailable</p>
           <p className="text-sm text-[var(--text-muted)] mt-2">Please contact the sender for a PDF copy of the invoice.</p>
         </div>
       </div>

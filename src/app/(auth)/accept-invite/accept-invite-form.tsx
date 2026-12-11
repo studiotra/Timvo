@@ -93,7 +93,7 @@ export function AcceptInviteForm({ token, email, clientName }: Props) {
             type="email"
             value={email}
             readOnly
-            className="w-full px-3 py-2 bg-[var(--bg-app)] border border-[var(--border)] rounded-lg text-[var(--text-primary)] opacity-80 cursor-not-allowed"
+            className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-base pointer-fine:text-sm text-[var(--text-primary)] opacity-80 cursor-not-allowed"
           />
           <p className="text-xs text-[var(--text-muted)] mt-1">
             Invite sent for {clientName}
@@ -110,15 +110,15 @@ export function AcceptInviteForm({ token, email, clientName }: Props) {
             onChange={(e) => setPassword(e.target.value)}
             required
             minLength={6}
-            className="w-full px-3 py-2 bg-[var(--bg-app)] border border-[var(--border)] rounded-lg text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
+            className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-base pointer-fine:text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus:border-transparent"
             placeholder="••••••••"
           />
         </div>
-        {error && <p className="text-sm text-red-400">{error}</p>}
+        {error && <p className="text-sm text-[var(--danger-text)]">{error}</p>}
         <button
           type="submit"
           disabled={loading}
-          className="w-full py-2.5 px-4 bg-accent hover:bg-accent-hover text-white font-semibold rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          className="w-full py-2.5 px-4 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-foreground)] font-semibold rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
         >
           {loading ? "Setting up..." : "Set up account"}
         </button>
@@ -127,7 +127,7 @@ export function AcceptInviteForm({ token, email, clientName }: Props) {
         Already have an account?{" "}
         <Link
           href={`/login?next=${encodeURIComponent(`/accept-invite?token=${token}`)}`}
-          className="text-accent hover:underline font-medium"
+          className="text-[var(--accent-text)] hover:underline font-medium"
         >
           Sign in
         </Link>

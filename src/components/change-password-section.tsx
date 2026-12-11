@@ -52,7 +52,7 @@ export function ChangePasswordSection({ email }: { email: string }) {
 
   return (
     <section>
-      <div className="mb-3.5 text-[11px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
+      <div className="mb-3.5 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">
         Password
       </div>
       <form
@@ -62,7 +62,7 @@ export function ChangePasswordSection({ email }: { email: string }) {
         <div>
           <label
             htmlFor="current-password"
-            className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]"
+            className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]"
           >
             Current password
           </label>
@@ -73,13 +73,13 @@ export function ChangePasswordSection({ email }: { email: string }) {
             onChange={(e) => setCurrentPassword(e.target.value)}
             required
             autoComplete="current-password"
-            className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-sm"
+            className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm"
           />
         </div>
         <div>
           <label
             htmlFor="new-password"
-            className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]"
+            className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]"
           >
             New password
           </label>
@@ -91,13 +91,13 @@ export function ChangePasswordSection({ email }: { email: string }) {
             required
             minLength={6}
             autoComplete="new-password"
-            className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-sm"
+            className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm"
           />
         </div>
         <div>
           <label
             htmlFor="confirm-password"
-            className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]"
+            className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]"
           >
             Confirm new password
           </label>
@@ -109,13 +109,13 @@ export function ChangePasswordSection({ email }: { email: string }) {
             required
             minLength={6}
             autoComplete="new-password"
-            className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-sm"
+            className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm"
           />
         </div>
         <button
           type="submit"
           disabled={busy}
-          className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+          className="rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-foreground)] disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
         >
           {busy ? "Updating…" : "Change password"}
         </button>

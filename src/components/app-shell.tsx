@@ -69,7 +69,7 @@ export function AppShell({ children, logoUrl, displayName = "?" }: AppShellProps
       {/* Mobile overlay */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black/50 md:hidden"
+          className="fixed inset-0 z-40 bg-[var(--scrim)] md:hidden"
           onClick={() => setSidebarOpen(false)}
           aria-hidden="true"
         />
@@ -82,15 +82,15 @@ export function AppShell({ children, logoUrl, displayName = "?" }: AppShellProps
         )}
       >
         <div className="flex items-center justify-between border-b border-[var(--border)] px-4 py-4 md:justify-start md:px-5 md:py-6">
-          <Link href="/" className="flex flex-col gap-0.5">
+          <Link href="/" className="flex flex-col gap-0.5 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]">
             <TimvoLogo variant="logo" height={26} />
-            <div className="text-[10px] font-medium uppercase tracking-widest text-[var(--text-muted)]">
+            <div className="text-xs font-medium uppercase tracking-widest text-[var(--text-muted)]">
               {desktopShell ? "Desktop" : "Freelance OS"}
             </div>
           </Link>
           <button
             onClick={() => setSidebarOpen(false)}
-            className="rounded-lg p-2 text-[var(--text-secondary)] hover:bg-white/5 md:hidden"
+            className="rounded-lg p-2 text-[var(--text-secondary)] hover:bg-[var(--row-hover)] md:hidden [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
             aria-label="Close menu"
           >
             <X className="h-5 w-5" />
@@ -100,7 +100,7 @@ export function AppShell({ children, logoUrl, displayName = "?" }: AppShellProps
         {!desktopShell && <SidebarTimerWidget />}
 
         <nav className="flex-1 px-3 pb-4 pt-2">
-          <div className="px-2 pb-1.5 pt-3 text-[9px] font-bold uppercase tracking-[0.2em] text-[var(--text-muted)]">
+          <div className="px-2 pb-1.5 pt-3 text-xs font-bold uppercase tracking-[0.2em] text-[var(--text-muted)]">
             {t("nav.main")}
           </div>
           <div className="flex flex-col gap-0.5">
@@ -112,14 +112,14 @@ export function AppShell({ children, logoUrl, displayName = "?" }: AppShellProps
                   key={href}
                   href={href}
                   className={cn(
-                    "relative flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] font-medium transition-all",
+                    "relative flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] font-medium transition-all [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]",
                     isActive
-                      ? "bg-indigo-500/12 text-[var(--accent-text)]"
+                      ? "bg-[var(--accent-bg)] text-[var(--accent-text)]"
                       : "text-[var(--text-secondary)] hover:bg-[var(--row-hover)] hover:text-[var(--text-primary)]"
                   )}
                 >
                   {isActive && (
-                    <span className="absolute left-0 top-1/2 h-5 w-0.5 -translate-y-1/2 rounded-r bg-accent" />
+                    <span className="absolute left-0 top-1/2 h-5 w-0.5 -translate-y-1/2 rounded-r bg-[var(--accent)]" />
                   )}
                   <span className="w-[18px] text-center text-[15px]">{icon}</span>
                   {t(labelKey)}
@@ -132,7 +132,7 @@ export function AppShell({ children, logoUrl, displayName = "?" }: AppShellProps
         <div className="border-t border-[var(--border)] p-4">
         <button
           onClick={handleSignOut}
-          className="w-full py-2 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+          className="w-full py-2 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
         >
           {t("common.signOut")}
         </button>
@@ -146,7 +146,7 @@ export function AppShell({ children, logoUrl, displayName = "?" }: AppShellProps
           <div className="flex min-w-0 items-center gap-2">
             <button
               onClick={() => setSidebarOpen(true)}
-              className="flex-shrink-0 rounded-lg p-2 text-[var(--text-secondary)] hover:bg-white/5 md:hidden"
+              className="flex-shrink-0 rounded-lg p-2 text-[var(--text-secondary)] hover:bg-[var(--row-hover)] md:hidden [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
               aria-label="Open menu"
             >
               <Menu className="h-5 w-5" />
@@ -163,11 +163,11 @@ export function AppShell({ children, logoUrl, displayName = "?" }: AppShellProps
             </h1>
           </div>
           <div className="flex flex-shrink-0 items-center gap-2 md:gap-3">
-            <span className="hidden font-mono text-[11px] font-medium text-[var(--text-muted)] sm:inline">
+            <span className="hidden font-mono text-xs font-medium text-[var(--text-muted)] sm:inline">
               {today}
             </span>
             <ThemeToggle />
-            <Link href="/settings" className="flex-shrink-0 rounded-full ring-2 ring-transparent hover:ring-indigo-500/40 transition-all">
+            <Link href="/settings" className="flex-shrink-0 rounded-full ring-2 ring-transparent hover:ring-[var(--accent-border)] transition-all [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px] [@media(pointer:coarse)]:inline-flex [@media(pointer:coarse)]:items-center">
               {logoUrl ? (
                 <div className="relative h-8 w-8 overflow-hidden rounded-full">
                   <Image
@@ -179,7 +179,7 @@ export function AppShell({ children, logoUrl, displayName = "?" }: AppShellProps
                   />
                 </div>
               ) : (
-                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-accent to-pink-500 text-[13px] font-bold text-white">
+                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[var(--accent)] to-pink-500 text-[13px] font-bold text-[var(--accent-foreground)]">
                   {displayName
                     .split(/\s+/)
                     .map((w) => w[0])

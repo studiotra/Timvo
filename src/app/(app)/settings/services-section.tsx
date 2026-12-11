@@ -102,7 +102,7 @@ export function ServicesSection({
   return (
     <section>
       <div className="mb-3.5 flex items-center justify-between gap-2">
-        <h2 className="text-[11px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
+        <h2 className="text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">
           Services
         </h2>
         <div className="flex items-center gap-2">
@@ -113,7 +113,7 @@ export function ServicesSection({
                 setStatusFilter(e.target.value as "active" | "archived" | "all")
               }
               aria-label="Filter services by status"
-              className="rounded-md border border-[var(--border)] bg-[var(--bg-app)] px-2 py-1 text-[11px] text-[var(--text-primary)]"
+              className="rounded-md border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1 text-base pointer-fine:text-sm text-[var(--text-primary)]"
             >
               <option value="active">Active</option>
               <option value="archived">Archived</option>
@@ -122,7 +122,7 @@ export function ServicesSection({
           )}
           <button
             onClick={openAdd}
-            className="rounded-md bg-indigo-500/10 px-2.5 py-1 text-[11px] font-semibold text-accent hover:bg-indigo-500/15"
+            className="rounded-md bg-[var(--accent-bg)] px-2.5 py-1 text-xs font-semibold text-[var(--accent-text)] hover:underline [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
           >
             Add Service
           </button>
@@ -165,15 +165,15 @@ export function ServicesSection({
                     </span>
                   )}
                   {archived && (
-                    <span className="ml-2 text-[10px] uppercase tracking-wide text-[var(--text-muted)]">
+                    <span className="ml-2 text-xs uppercase tracking-wide text-[var(--text-muted)]">
                       Archived
                     </span>
                   )}
                 </span>
-                <div className="flex gap-3 opacity-0 group-hover:opacity-100 transition-opacity">
+                <div className="flex gap-3 opacity-0 group-hover:opacity-100 transition-opacity [@media(hover:none)]:!opacity-100">
                   <button
                     onClick={() => openEdit(s)}
-                    className="text-sm text-accent hover:underline"
+                    className="text-sm text-[var(--accent-text)] hover:underline [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                   >
                     Edit
                   </button>
@@ -181,21 +181,21 @@ export function ServicesSection({
                     (archived ? (
                       <button
                         onClick={() => handleUnarchive(s)}
-                        className="text-sm text-accent hover:underline"
+                        className="text-sm text-[var(--accent-text)] hover:underline [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                       >
                         Restore
                       </button>
                     ) : (
                       <button
                         onClick={() => handleArchive(s)}
-                        className="text-sm text-[var(--text-muted)] hover:underline"
+                        className="text-sm text-[var(--text-muted)] hover:underline [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                       >
                         Archive
                       </button>
                     ))}
                   <button
                     onClick={() => handleDelete(s)}
-                    className="text-sm text-red-400 hover:underline"
+                    className="text-sm text-[var(--danger-text)] hover:underline [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                   >
                     Delete
                   </button>

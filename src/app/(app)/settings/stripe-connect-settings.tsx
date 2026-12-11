@@ -47,7 +47,7 @@ export function StripeConnectSettings({
 
   return (
     <section>
-      <div className="mb-3.5 text-[11px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
+      <div className="mb-3.5 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">
         Stripe payments
       </div>
       <div className="space-y-3 rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
@@ -56,32 +56,32 @@ export function StripeConnectSettings({
           Stripe account.
         </p>
         {flash === "connected" && (
-          <p className="text-sm text-emerald-400">Stripe connected — you can accept online payments.</p>
+          <p className="text-sm text-[var(--success-text)]">Stripe connected — you can accept online payments.</p>
         )}
         {flash === "pending" && (
-          <p className="text-sm text-amber-400">Stripe setup incomplete — finish onboarding in Stripe.</p>
+          <p className="text-sm text-[var(--warning-text)]">Stripe setup incomplete — finish onboarding in Stripe.</p>
         )}
         {flash === "error" && (
-          <p className="text-sm text-red-400">Couldn&apos;t connect Stripe. Try again.</p>
+          <p className="text-sm text-[var(--danger-text)]">Couldn&apos;t connect Stripe. Try again.</p>
         )}
         {flash === "not_configured" && (
-          <p className="text-sm text-red-400">Add STRIPE_SECRET_KEY to enable Stripe Connect.</p>
+          <p className="text-sm text-[var(--danger-text)]">Add STRIPE_SECRET_KEY to enable Stripe Connect.</p>
         )}
         {flash === "connect_not_enabled" && (
-          <p className="text-sm text-red-400">
+          <p className="text-sm text-[var(--danger-text)]">
             Enable Stripe Connect on your platform Stripe account (Dashboard → Connect → Get started),
             then try again.
           </p>
         )}
         {flash === "schema" && (
-          <p className="text-sm text-red-400">
+          <p className="text-sm text-[var(--danger-text)]">
             Database migration missing — run{" "}
             <code className="text-[12px]">20250831110000_stripe_connect.sql</code> in Supabase, then
             retry.
           </p>
         )}
         {!canAcceptPayments && (
-          <p className="rounded-lg bg-indigo-500/10 px-3 py-2 text-[12px] text-indigo-200/90">
+          <p className="rounded-lg bg-[var(--accent-bg)] px-3 py-2 text-[12px] text-[var(--accent-text)]">
             Online payments require a Solo or Team plan. You can still send invoices by email without
             a pay link.
           </p>
@@ -99,7 +99,7 @@ export function StripeConnectSettings({
                 type="button"
                 onClick={() => void handleRefresh()}
                 disabled={busy}
-                className="rounded-lg border border-[var(--border)] px-3 py-2 text-[13px] font-medium hover:bg-[var(--row-hover)] disabled:opacity-50"
+                className="rounded-lg border border-[var(--border-control)] px-3 py-2 text-[13px] font-medium hover:bg-[var(--row-hover)] disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
               >
                 Refresh status
               </button>
@@ -107,7 +107,7 @@ export function StripeConnectSettings({
                 type="button"
                 onClick={() => void handleDisconnect()}
                 disabled={busy}
-                className="rounded-lg border border-[var(--border)] px-3 py-2 text-[13px] font-medium text-red-400 hover:bg-red-500/10 disabled:opacity-50"
+                className="rounded-lg border border-[var(--border-control)] px-3 py-2 text-[13px] font-medium text-[var(--danger-text)] hover:bg-[var(--danger-bg)] disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
               >
                 Disconnect
               </button>
@@ -115,10 +115,10 @@ export function StripeConnectSettings({
           </>
         ) : pending ? (
           <>
-            <p className="text-[13px] text-amber-400">Setup in progress — complete Stripe onboarding.</p>
+            <p className="text-[13px] text-[var(--warning-text)]">Setup in progress — complete Stripe onboarding.</p>
             <a
               href="/api/stripe/connect/start"
-              className="inline-flex rounded-lg bg-indigo-500 px-4 py-2 text-[13px] font-semibold text-white hover:bg-indigo-400"
+              className="inline-flex rounded-lg bg-[var(--accent)] px-4 py-2 text-[13px] font-semibold text-[var(--accent-foreground)] hover:bg-[var(--accent-hover)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px] [@media(pointer:coarse)]:items-center"
             >
               Continue setup
             </a>
@@ -126,16 +126,16 @@ export function StripeConnectSettings({
         ) : (
           <a
             href={configured && canAcceptPayments ? "/api/stripe/connect/start" : undefined}
-            className={`inline-flex rounded-lg px-4 py-2 text-[13px] font-semibold text-white ${
+            className={`inline-flex rounded-lg px-4 py-2 text-[13px] font-semibold text-[var(--accent-foreground)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px] [@media(pointer:coarse)]:items-center ${
               configured && canAcceptPayments
-                ? "bg-indigo-500 hover:bg-indigo-400"
-                : "pointer-events-none bg-gray-500 opacity-50"
+                ? "bg-[var(--accent)] hover:bg-[var(--accent-hover)]"
+                : "pointer-events-none bg-[var(--text-muted)] opacity-50"
             }`}
           >
             Connect Stripe
           </a>
         )}
-        {error && <p className="text-sm text-red-400">{error}</p>}
+        {error && <p className="text-sm text-[var(--danger-text)]">{error}</p>}
       </div>
     </section>
   );

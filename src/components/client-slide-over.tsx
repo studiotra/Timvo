@@ -17,7 +17,7 @@ function SubmitButton() {
     <button
       type="submit"
       disabled={pending}
-      className="px-4 py-2 bg-accent hover:bg-accent-hover text-white font-semibold rounded-lg disabled:opacity-50"
+      className="px-4 py-2 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-foreground)] font-semibold rounded-lg disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
     >
       {pending ? "Saving..." : "Save"}
     </button>
@@ -100,7 +100,7 @@ export function ClientSlideOver({
               name="name"
               defaultValue={client?.name}
               required
-              className="w-full px-3 py-2 bg-[var(--bg-app)] border border-[var(--border)] rounded-lg text-[var(--text-primary)] focus:ring-2 focus:ring-accent focus:border-transparent"
+              className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-base pointer-fine:text-sm text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus:border-transparent"
               placeholder="Acme Corp"
             />
           </div>
@@ -112,7 +112,7 @@ export function ClientSlideOver({
               name="email"
               type="email"
               defaultValue={client?.email ?? ""}
-              className="w-full px-3 py-2 bg-[var(--bg-app)] border border-[var(--border)] rounded-lg text-[var(--text-primary)] focus:ring-2 focus:ring-accent focus:border-transparent"
+              className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-base pointer-fine:text-sm text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus:border-transparent"
               placeholder="billing@acme.com"
             />
           </div>
@@ -125,7 +125,7 @@ export function ClientSlideOver({
               rows={2}
               defaultValue={client?.address ?? ""}
               placeholder="Street, City, State, ZIP"
-              className="w-full px-3 py-2 bg-[var(--bg-app)] border border-[var(--border)] rounded-lg text-[var(--text-primary)] focus:ring-2 focus:ring-accent focus:border-transparent"
+              className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-base pointer-fine:text-sm text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus:border-transparent"
             />
           </div>
           <div className="grid grid-cols-2 gap-3">
@@ -138,7 +138,7 @@ export function ClientSlideOver({
                 type="tel"
                 defaultValue={client?.phone_number ?? ""}
                 placeholder="(555) 123-4567"
-                className="w-full px-3 py-2 bg-[var(--bg-app)] border border-[var(--border)] rounded-lg text-[var(--text-primary)] focus:ring-2 focus:ring-accent"
+                className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-base pointer-fine:text-sm text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
               />
             </div>
             <div>
@@ -150,7 +150,7 @@ export function ClientSlideOver({
                 type="tel"
                 defaultValue={client?.business_phone ?? ""}
                 placeholder="(555) 987-6543"
-                className="w-full px-3 py-2 bg-[var(--bg-app)] border border-[var(--border)] rounded-lg text-[var(--text-primary)] focus:ring-2 focus:ring-accent"
+                className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-base pointer-fine:text-sm text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
               />
             </div>
           </div>
@@ -163,7 +163,7 @@ export function ClientSlideOver({
               type="text"
               defaultValue={client?.extension ?? ""}
               placeholder="e.g. 101"
-              className="w-full max-w-[120px] px-3 py-2 bg-[var(--bg-app)] border border-[var(--border)] rounded-lg text-[var(--text-primary)] focus:ring-2 focus:ring-accent"
+              className="w-full max-w-[120px] px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-base pointer-fine:text-sm text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             />
           </div>
           <div>
@@ -175,7 +175,7 @@ export function ClientSlideOver({
               rows={3}
               defaultValue={client?.note ?? ""}
               placeholder="Internal notes about this client..."
-              className="w-full px-3 py-2 bg-[var(--bg-app)] border border-[var(--border)] rounded-lg text-[var(--text-primary)] focus:ring-2 focus:ring-accent focus:border-transparent"
+              className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-base pointer-fine:text-sm text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus:border-transparent"
             />
           </div>
           <div>
@@ -185,7 +185,7 @@ export function ClientSlideOver({
             <input
               name="tax_id"
               defaultValue={client?.tax_id ?? ""}
-              className="w-full px-3 py-2 bg-[var(--bg-app)] border border-[var(--border)] rounded-lg text-[var(--text-primary)] focus:ring-2 focus:ring-accent focus:border-transparent"
+              className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-base pointer-fine:text-sm text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus:border-transparent"
               placeholder="Optional"
             />
           </div>
@@ -196,7 +196,7 @@ export function ClientSlideOver({
             <select
               name="currency"
               defaultValue={client?.currency ?? "USD"}
-              className="w-full px-3 py-2 bg-[var(--bg-app)] border border-[var(--border)] rounded-lg text-[var(--text-primary)] focus:ring-2 focus:ring-accent"
+              className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-base pointer-fine:text-sm text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             >
               {CURRENCIES.map((c) => (
                 <option key={c} value={c}>
@@ -214,7 +214,7 @@ export function ClientSlideOver({
               <select
                 name="status"
                 defaultValue={client?.status ?? "active"}
-                className="w-full px-3 py-2 bg-[var(--bg-app)] border border-[var(--border)] rounded-lg text-[var(--text-primary)] focus:ring-2 focus:ring-accent"
+                className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-base pointer-fine:text-sm text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
               >
                 <option value="active">Active</option>
                 <option value="archived">Archived</option>
@@ -222,14 +222,14 @@ export function ClientSlideOver({
             </div>
           )}
           {error && (
-            <p className="text-sm text-red-400">{error}</p>
+            <p className="text-sm text-[var(--danger-text)]">{error}</p>
           )}
         </div>
         <div className="flex shrink-0 justify-end gap-3 border-t border-[var(--border)] p-5">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 border border-[var(--border)] rounded-lg text-[var(--text-primary)] hover:bg-[var(--bg-card)]"
+            className="px-4 py-2 border border-[var(--border-control)] rounded-lg text-[var(--text-primary)] hover:bg-[var(--bg-card)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
           >
             Cancel
           </button>

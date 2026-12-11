@@ -79,7 +79,7 @@ export function OrgTeamSettings({
 
   return (
     <section>
-      <div className="mb-3.5 text-[11px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
+      <div className="mb-3.5 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">
         Team
       </div>
       <div className="space-y-4 rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
@@ -97,12 +97,12 @@ export function OrgTeamSettings({
               onChange={(e) => setEmail(e.target.value)}
               required
               placeholder="teammate@email.com"
-              className="flex-1 rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-sm"
+              className="flex-1 rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm"
             />
             <select
               value={role}
               onChange={(e) => setRole(e.target.value)}
-              className="rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-sm"
+              className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm"
             >
               {ROLE_OPTIONS.map((r) => (
                 <option key={r.value} value={r.value}>
@@ -113,7 +113,7 @@ export function OrgTeamSettings({
             <button
               type="submit"
               disabled={busy}
-              className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+              className="rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-foreground)] disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
             >
               {busy ? "Adding…" : "Add member"}
             </button>
@@ -152,7 +152,7 @@ export function OrgTeamSettings({
                   <p className="truncate text-sm text-[var(--text-primary)]">
                     {m.email}
                     {isYou ? (
-                      <span className="ml-2 text-[11px] text-[var(--text-muted)]">(you)</span>
+                      <span className="ml-2 text-xs text-[var(--text-muted)]">(you)</span>
                     ) : null}
                   </p>
                   {!canManage && (
@@ -165,7 +165,7 @@ export function OrgTeamSettings({
                       value={m.role}
                       disabled={actingId === m.id || (isYou && m.role === "owner")}
                       onChange={(e) => handleRoleChange(m.id, e.target.value)}
-                      className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] px-2 py-1.5 text-xs capitalize"
+                      className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base pointer-fine:text-sm capitalize"
                     >
                       {!roleChoices.some((r) => r.value === m.role) && (
                         <option value={m.role}>{m.role}</option>
@@ -181,7 +181,7 @@ export function OrgTeamSettings({
                         type="button"
                         disabled={actingId === m.id}
                         onClick={() => handleRemove(m.id)}
-                        className="text-xs font-semibold text-red-400 hover:underline disabled:opacity-50"
+                        className="text-xs font-semibold text-[var(--danger-text)] hover:underline disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                       >
                         Remove
                       </button>

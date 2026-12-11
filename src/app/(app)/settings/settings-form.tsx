@@ -65,17 +65,17 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
   return (
     <form onSubmit={handleSubmit} className="space-y-7">
       <section>
-        <div className="mb-3.5 text-[11px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
+        <div className="mb-3.5 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">
           {t("settings.language")}
         </div>
         <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
-          <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+          <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
             {t("settings.timezone")}
           </label>
           <select
             name="timezone"
             defaultValue={profile?.timezone ?? "America/New_York"}
-            className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-[13px] text-[var(--text-primary)]"
+            className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm text-[var(--text-primary)]"
           >
             {timezones.map((tz) => (
               <option key={tz} value={tz}>
@@ -85,13 +85,13 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
           </select>
         </div>
         <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
-          <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+          <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
             {t("settings.languageLabel")}
           </label>
           <select
             name="locale"
             defaultValue={profile?.locale ?? "en"}
-            className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-[13px] text-[var(--text-primary)]"
+            className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm text-[var(--text-primary)]"
           >
             {LOCALE_OPTIONS.map((opt) => (
               <option key={opt.value} value={opt.value}>
@@ -103,12 +103,12 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
       </section>
 
       <section>
-        <div className="mb-3.5 text-[11px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
+        <div className="mb-3.5 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">
           {t("settings.business")}
         </div>
         <div className="space-y-2">
           <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
-            <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
               {t("settings.fullName")}
             </label>
             <input
@@ -116,11 +116,11 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
               type="text"
               placeholder="Your name"
               defaultValue={profile?.full_name ?? ""}
-              className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
             />
           </div>
           <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
-            <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
               {t("settings.logoUrl")}
             </label>
             <input
@@ -128,7 +128,7 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
               type="url"
               placeholder="https://..."
               defaultValue={profile?.logo_url ?? ""}
-              className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
             />
             {profile?.logo_url && (
               <Image
@@ -142,7 +142,7 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
             )}
           </div>
           <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
-            <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
               {t("settings.businessName")}
             </label>
             <input
@@ -150,11 +150,11 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
               type="text"
               placeholder="Your Business Name"
               defaultValue={profile?.business_name ?? ""}
-              className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
             />
           </div>
           <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
-            <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
               {t("settings.phoneNumber")}
             </label>
             <input
@@ -162,11 +162,11 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
               type="tel"
               placeholder="+1 (555) 123-4567"
               defaultValue={profile?.phone_number ?? ""}
-              className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
             />
           </div>
           <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
-            <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
               {t("settings.address")}
             </label>
             <textarea
@@ -174,19 +174,19 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
               rows={3}
               placeholder="Street, City, State, ZIP"
               defaultValue={profile?.address ?? ""}
-              className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
             />
           </div>
         </div>
       </section>
 
       <section>
-        <div className="mb-3.5 text-[11px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
+        <div className="mb-3.5 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">
           {t("settings.bankPayments")}
         </div>
         <div className="space-y-2">
           <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
-            <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
               {t("settings.bankName")}
             </label>
             <input
@@ -194,11 +194,11 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
               type="text"
               placeholder="e.g. Chase, Wells Fargo"
               defaultValue={profile?.bank_name ?? ""}
-              className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
             />
           </div>
           <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
-            <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
               {t("settings.accountNumber")}
             </label>
             <input
@@ -207,11 +207,11 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
               placeholder="••••1234"
               maxLength={4}
               defaultValue={profile?.bank_account ?? ""}
-              className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 font-mono text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 font-mono text-base pointer-fine:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
             />
           </div>
           <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
-            <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
               {t("settings.routingNumber")}
             </label>
             <input
@@ -219,19 +219,19 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
               type="text"
               placeholder="9 digits"
               defaultValue={profile?.bank_routing ?? ""}
-              className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 font-mono text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 font-mono text-base pointer-fine:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
             />
           </div>
         </div>
       </section>
 
       <section>
-        <div className="mb-3.5 text-[11px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
+        <div className="mb-3.5 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">
           {t("settings.tax")}
         </div>
         <div className="space-y-2">
           <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
-            <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
               {t("settings.taxRate")}
             </label>
             <input
@@ -242,11 +242,11 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
               step="0.01"
               placeholder="0"
               defaultValue={profile?.tax_rate ?? 0}
-              className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 font-mono text-[13px] text-[var(--text-primary)]"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 font-mono text-base pointer-fine:text-sm text-[var(--text-primary)]"
             />
           </div>
           <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
-            <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
               {t("settings.taxId")}
             </label>
             <input
@@ -254,19 +254,19 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
               type="text"
               placeholder="EIN or VAT number"
               defaultValue={profile?.tax_id ?? ""}
-              className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
             />
           </div>
         </div>
       </section>
 
       <section>
-        <div className="mb-3.5 text-[11px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
+        <div className="mb-3.5 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">
           {t("settings.invoiceSettings")}
         </div>
         <div className="space-y-2">
           <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
-            <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
               {t("settings.defaultDueDays")}
             </label>
             <input
@@ -276,11 +276,11 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
               max="365"
               placeholder="30"
               defaultValue={profile?.default_due_days ?? 30}
-              className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 font-mono text-[13px] text-[var(--text-primary)]"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 font-mono text-base pointer-fine:text-sm text-[var(--text-primary)]"
             />
           </div>
           <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
-            <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
               {t("settings.defaultFooter")}
             </label>
             <textarea
@@ -288,11 +288,11 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
               rows={2}
               placeholder="e.g. Thank you for your business"
               defaultValue={profile?.default_invoice_footer ?? ""}
-              className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
             />
           </div>
           <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
-            <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
               {t("settings.defaultTerms")}
             </label>
             <textarea
@@ -300,17 +300,17 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
               rows={4}
               placeholder="Payment is due within 30 days. Late payments may incur fees."
               defaultValue={profile?.default_invoice_terms ?? ""}
-              className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
             />
           </div>
           <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
-            <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
               {t("settings.defaultCurrency")}
             </label>
             <select
               name="default_currency"
               defaultValue={profile?.default_currency ?? "USD"}
-              className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-[13px] text-[var(--text-primary)]"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm text-[var(--text-primary)]"
             >
               {CURRENCIES.map((c) => (
                 <option key={c} value={c}>
@@ -320,7 +320,7 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
             </select>
           </div>
           <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
-            <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
               {t("settings.invoicePrefix")}
             </label>
             <input
@@ -328,11 +328,11 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
               type="text"
               placeholder="INV-"
               defaultValue={profile?.invoice_prefix ?? "INV-"}
-              className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 font-mono text-[13px] text-[var(--text-primary)]"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 font-mono text-base pointer-fine:text-sm text-[var(--text-primary)]"
             />
           </div>
           <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
-            <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
               {t("settings.targetHourlyRate")}
             </label>
             <input
@@ -342,12 +342,12 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
               step="0.01"
               placeholder="e.g. 150"
               defaultValue={profile?.target_hourly_rate ?? ""}
-              className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 font-mono text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 font-mono text-base pointer-fine:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
             />
-            <p className="mt-1 text-[11px] text-[var(--text-muted)]">For effective rate comparison</p>
+            <p className="mt-1 text-xs text-[var(--text-muted)]">For effective rate comparison</p>
           </div>
           <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
-            <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
               {t("settings.annualIncomeGoal")}
             </label>
             <input
@@ -357,22 +357,22 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
               step="1"
               placeholder="e.g. 120000"
               defaultValue={profile?.annual_income_goal ?? ""}
-              className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 font-mono text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 font-mono text-base pointer-fine:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
             />
-            <p className="mt-1 text-[11px] text-[var(--text-muted)]">Used for projection vs target</p>
+            <p className="mt-1 text-sm text-[var(--text-muted)]">Used for projection vs target</p>
           </div>
         </div>
       </section>
 
       {message && (
-        <p className={`text-sm ${message === t("common.saved") ? "text-emerald-400" : "text-red-400"}`}>
+        <p className={`text-sm ${message === t("common.saved") ? "text-[var(--success-text)]" : "text-[var(--danger-text)]"}`}>
           {message}
         </p>
       )}
       <button
         type="submit"
         disabled={saving}
-        className="rounded-lg bg-accent px-5 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-accent-hover disabled:opacity-50"
+        className="rounded-lg bg-[var(--accent)] px-5 py-2.5 text-[13px] font-semibold text-[var(--accent-foreground)] transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
       >
         {saving ? t("common.saving") : t("common.saveSettings")}
       </button>

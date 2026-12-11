@@ -53,12 +53,12 @@ export function OrgClientsContent({
     <div>
       <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold text-[var(--text-primary)]">Clients</h1>
-        <label className="flex items-center gap-2 text-sm text-[var(--text-secondary)]">
+        <label className="flex items-center gap-2 text-sm text-[var(--text-secondary)] [@media(pointer:coarse)]:min-h-[44px]">
           <input
             type="checkbox"
             checked={showArchived}
             onChange={(e) => setShowArchived(e.target.checked)}
-            className="h-3.5 w-3.5 rounded accent-accent"
+            className="h-3.5 w-3.5 rounded accent-[var(--accent)]"
           />
           Show archived{archivedCount > 0 ? ` (${archivedCount})` : ""}
         </label>
@@ -79,19 +79,19 @@ export function OrgClientsContent({
               onChange={(e) => setName(e.target.value)}
               placeholder="Client name"
               required
-              className="flex-1 rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-sm"
+              className="flex-1 rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm"
             />
             <input
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Email (optional)"
               type="email"
-              className="flex-1 rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-sm"
+              className="flex-1 rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm"
             />
             <button
               type="submit"
               disabled={busy}
-              className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+              className="rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-foreground)] disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
             >
               {busy ? "Adding…" : "Add client"}
             </button>
@@ -110,7 +110,7 @@ export function OrgClientsContent({
           {visible.map((c) => (
             <div
               key={c.id}
-              className="relative rounded-xl border border-[var(--border)] bg-[var(--bg-card)] transition-all hover:border-accent/50 hover:bg-accent/5"
+              className="relative rounded-xl border border-[var(--border)] bg-[var(--bg-card)] transition-all hover:border-[var(--accent-border)] hover:bg-[var(--accent-bg)]"
             >
               {canManage && (
                 <div className="absolute right-3 top-3">
@@ -121,7 +121,7 @@ export function OrgClientsContent({
                   />
                 </div>
               )}
-              <Link href={`/org/clients/${c.id}`} className="block p-5 pr-12">
+              <Link href={`/org/clients/${c.id}`} className="block p-5 pr-12 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]">
                 <div className="flex flex-wrap items-center gap-2">
                   <h3 className="font-semibold text-[var(--text-primary)]">{c.name}</h3>
                   {c.status === "archived" && <ArchivedBadge />}

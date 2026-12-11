@@ -38,12 +38,12 @@ export function ShareToViewerBar({
   }
 
   return (
-    <div className="mb-4 flex flex-wrap items-center gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/5 px-4 py-3">
+    <div className="mb-4 flex flex-wrap items-center gap-3 rounded-xl border border-[var(--success-border)] bg-[var(--success-bg)] px-4 py-3">
       <span className="text-sm font-medium text-[var(--text-primary)]">Share with viewer</span>
       <select
         value={clientId}
         onChange={(e) => setClientId(e.target.value)}
-        className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] px-3 py-1.5 text-sm"
+        className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-1.5 text-base pointer-fine:text-sm"
       >
         {viewerClients.map((c) => (
           <option key={c.id} value={c.id}>
@@ -55,7 +55,7 @@ export function ShareToViewerBar({
         type="button"
         disabled={busy || selectedLogIds.length === 0}
         onClick={handleShare}
-        className="rounded-lg bg-emerald-600 px-3 py-1.5 text-sm font-semibold text-white disabled:opacity-50"
+        className="rounded-lg bg-[var(--success-solid)] px-3 py-1.5 text-sm font-semibold text-[var(--success-foreground)] disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
       >
         {busy ? "Sharing…" : selectedLogIds.length ? `Share ${selectedLogIds.length} selected` : "Select logs"}
       </button>

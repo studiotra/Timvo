@@ -78,7 +78,7 @@ export function OrgClientActions({
           e.stopPropagation();
           setOpen((v) => !v);
         }}
-        className="rounded-lg border border-[var(--border)] px-2 py-1 text-sm text-[var(--text-secondary)] hover:bg-[var(--bg-app)] disabled:opacity-50"
+        className="rounded-lg border border-[var(--border-control)] px-2 py-1 text-sm text-[var(--text-secondary)] hover:bg-[var(--bg-app)] disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
       >
         ⋮
       </button>
@@ -92,7 +92,7 @@ export function OrgClientActions({
           <button
             type="button"
             role="menuitem"
-            className="block w-full px-3 py-1.5 text-left text-sm text-[var(--text-primary)] hover:bg-[var(--bg-app)]"
+            className="block w-full px-3 py-1.5 text-left text-sm text-[var(--text-primary)] hover:bg-[var(--bg-app)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
             onClick={(e) => {
               e.preventDefault();
               e.stopPropagation();
@@ -105,7 +105,7 @@ export function OrgClientActions({
           <button
             type="button"
             role="menuitem"
-            className="block w-full px-3 py-1.5 text-left text-sm text-[var(--text-primary)] hover:bg-[var(--bg-app)]"
+            className="block w-full px-3 py-1.5 text-left text-sm text-[var(--text-primary)] hover:bg-[var(--bg-app)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
             onClick={(e) => {
               e.preventDefault();
               e.stopPropagation();
@@ -118,7 +118,7 @@ export function OrgClientActions({
             <button
               type="button"
               role="menuitem"
-              className="block w-full px-3 py-1.5 text-left text-sm text-red-400 hover:bg-[var(--bg-app)]"
+              className="block w-full px-3 py-1.5 text-left text-sm text-[var(--danger-text)] hover:bg-[var(--bg-app)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
               onClick={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
@@ -136,7 +136,7 @@ export function OrgClientActions({
 
 export function ArchivedBadge() {
   return (
-    <span className="rounded bg-gray-500/10 px-2 py-0.5 text-[10px] font-bold uppercase text-gray-400">
+    <span className="rounded bg-[var(--status-draft-bg)] px-2 py-0.5 text-xs font-bold uppercase text-[var(--status-draft-text)]">
       Archived
     </span>
   );

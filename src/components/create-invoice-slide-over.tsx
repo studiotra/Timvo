@@ -339,7 +339,7 @@ export function CreateInvoiceSlideOver({
       <div className="flex h-full min-h-0 flex-col">
         <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-5">
           {error && (
-            <p className="rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm text-red-400" role="alert">
+            <p className="rounded-lg border border-[var(--danger-border)] bg-[var(--danger-bg)] px-3 py-2 text-sm text-[var(--danger-text)]" role="alert">
               {error}
             </p>
           )}
@@ -360,7 +360,7 @@ export function CreateInvoiceSlideOver({
                 type="date"
                 value={issuedAt}
                 onChange={(e) => setIssuedAt(e.target.value)}
-                className="w-full px-3 py-2 bg-[var(--bg-app)] border border-[var(--border)] rounded-lg text-[var(--text-primary)]"
+                className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-base pointer-fine:text-sm text-[var(--text-primary)]"
               />
             </div>
           </div>
@@ -371,7 +371,7 @@ export function CreateInvoiceSlideOver({
             <select
               value={clientId}
               onChange={(e) => setClientId(e.target.value)}
-              className="w-full px-3 py-2 bg-[var(--bg-app)] border border-[var(--border)] rounded-lg text-[var(--text-primary)] text-sm focus:ring-2 focus:ring-accent"
+              className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-[var(--text-primary)] text-base pointer-fine:text-sm focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             >
               <option value="">Select client</option>
               {clients.map((c) => (
@@ -389,7 +389,7 @@ export function CreateInvoiceSlideOver({
               value={projectId}
               onChange={(e) => setProjectId(e.target.value)}
               disabled={!clientId}
-              className="w-full px-3 py-2 bg-[var(--bg-app)] border border-[var(--border)] rounded-lg text-[var(--text-primary)] text-sm focus:ring-2 focus:ring-accent disabled:opacity-50"
+              className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-[var(--text-primary)] text-base pointer-fine:text-sm focus-visible:ring-2 focus-visible:ring-[var(--accent)] disabled:opacity-50"
             >
               <option value="">Select project</option>
               {projects.map((p) => (
@@ -401,29 +401,29 @@ export function CreateInvoiceSlideOver({
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+              <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
                 Date from
               </label>
               <input
                 type="date"
                 value={dateFrom}
                 onChange={(e) => setDateFrom(e.target.value)}
-                className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-2 py-1.5 text-[13px] text-[var(--text-primary)]"
+                className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base pointer-fine:text-sm text-[var(--text-primary)]"
               />
             </div>
             <div>
-              <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+              <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
                 Date to
               </label>
               <input
                 type="date"
                 value={dateTo}
                 onChange={(e) => setDateTo(e.target.value)}
-                className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-2 py-1.5 text-[13px] text-[var(--text-primary)]"
+                className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base pointer-fine:text-sm text-[var(--text-primary)]"
               />
             </div>
           </div>
-          <p className="text-[11px] text-[var(--text-muted)]">
+          <p className="text-sm text-[var(--text-muted)]">
             Optional: limit unbilled logs to a date range
           </p>
           <div className="grid grid-cols-2 gap-3">
@@ -435,7 +435,7 @@ export function CreateInvoiceSlideOver({
                 type="date"
                 value={dueAt}
                 onChange={(e) => setDueAt(e.target.value)}
-                className="w-full px-3 py-2 bg-[var(--bg-app)] border border-[var(--border)] rounded-lg text-[var(--text-primary)]"
+                className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-base pointer-fine:text-sm text-[var(--text-primary)]"
               />
             </div>
             <div>
@@ -450,7 +450,7 @@ export function CreateInvoiceSlideOver({
                 value={taxRateInput}
                 onChange={(e) => setTaxRateInput(e.target.value)}
                 placeholder="0"
-                className="w-full px-3 py-2 bg-[var(--bg-app)] border border-[var(--border)] rounded-lg text-[var(--text-primary)] font-mono"
+                className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-base pointer-fine:text-sm text-[var(--text-primary)] font-mono"
               />
             </div>
           </div>
@@ -463,7 +463,7 @@ export function CreateInvoiceSlideOver({
               onChange={(e) => setFooter(e.target.value)}
               rows={2}
               placeholder="e.g. Thank you for your business"
-              className="w-full px-3 py-2 bg-[var(--bg-app)] border border-[var(--border)] rounded-lg text-[var(--text-primary)] text-sm"
+              className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-[var(--text-primary)] text-base pointer-fine:text-sm"
             />
           </div>
           <div>
@@ -475,16 +475,16 @@ export function CreateInvoiceSlideOver({
               onChange={(e) => setTerms(e.target.value)}
               rows={3}
               placeholder="Payment is due within 30 days..."
-              className="w-full px-3 py-2 bg-[var(--bg-app)] border border-[var(--border)] rounded-lg text-[var(--text-primary)] text-sm"
+              className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-[var(--text-primary)] text-base pointer-fine:text-sm"
             />
           </div>
           {isFixedProject && (
-            <div className="rounded-lg border border-indigo-500/30 bg-indigo-500/5 px-4 py-3">
-              <p className="text-sm font-medium text-indigo-300">Fixed price project</p>
+            <div className="rounded-lg border border-[var(--accent-border)] bg-[var(--accent-bg)] px-4 py-3">
+              <p className="text-sm font-medium text-[var(--accent-text)]">Fixed price project</p>
               <p className="text-xs text-[var(--text-muted)] mt-0.5">
                 Invoice will show tasks (no time) and total: ${fixedPrice.toLocaleString()}
               </p>
-              <p className="text-[11px] text-[var(--text-muted)] mt-1">
+              <p className="text-sm text-[var(--text-muted)] mt-1">
                 Your reports will calculate effective rate: ${fixedPrice.toLocaleString()} ÷ total hours logged
               </p>
             </div>
@@ -497,12 +497,12 @@ export function CreateInvoiceSlideOver({
                   : "Logs to include"}
               </p>
               {!isFixedProject && logs.length > 0 && (
-                <label className="flex items-center gap-1.5 text-xs text-[var(--text-secondary)] cursor-pointer">
+                <label className="flex items-center gap-1.5 text-xs text-[var(--text-secondary)] cursor-pointer [@media(pointer:coarse)]:min-h-[44px]">
                   <input
                     type="checkbox"
                     checked={groupByTask}
                     onChange={(e) => setGroupByTask(e.target.checked)}
-                    className="w-3.5 h-3.5 rounded accent-accent"
+                    className="w-3.5 h-3.5 rounded accent-[var(--accent)]"
                   />
                   Group by task on invoice
                 </label>
@@ -525,19 +525,19 @@ export function CreateInvoiceSlideOver({
                   return (
                     <label
                       key={log.id}
-                      className="flex items-center gap-3 py-3 cursor-pointer hover:bg-[var(--bg-card)]/50 px-1 -mx-1 rounded"
+                      className="flex items-center gap-3 py-3 cursor-pointer hover:bg-[var(--bg-card)]/50 px-1 -mx-1 rounded [@media(pointer:coarse)]:min-h-[44px]"
                     >
                       <input
                         type="checkbox"
                         checked={selected.has(log.id)}
                         onChange={() => toggle(log.id)}
-                        className="w-[18px] h-[18px] rounded border-[var(--border)] accent-accent"
+                        className="w-[18px] h-[18px] rounded border-[var(--border-control)] accent-[var(--accent)]"
                       />
                       <span className="flex-1 text-sm min-w-0">
                         <span className="text-[var(--text-primary)] font-medium block truncate">
                           {label}
                         </span>
-                        <span className="text-[11px] text-[var(--text-muted)] flex flex-wrap gap-x-2">
+                        <span className="text-xs text-[var(--text-muted)] flex flex-wrap gap-x-2">
                           {dateLabel && <span>{dateLabel}</span>}
                           {log.service_name && <span>{log.service_name}</span>}
                           {log.description?.trim() &&
@@ -550,7 +550,7 @@ export function CreateInvoiceSlideOver({
                         <span
                           className={`font-mono text-xs shrink-0 ${
                             log.missing_rate
-                              ? "text-amber-400"
+                              ? "text-[var(--warning-text)]"
                               : "text-[var(--text-secondary)]"
                           }`}
                         >
@@ -565,7 +565,7 @@ export function CreateInvoiceSlideOver({
               </div>
             )}
             {!isFixedProject && selectedMissingRateCount > 0 && (
-              <div className="mt-3 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-300">
+              <div className="mt-3 rounded-lg border border-[var(--warning-border)] bg-[var(--warning-bg)] px-3 py-2 text-xs text-[var(--warning-text)]">
                 {selectedMissingRateCount} selected log
                 {selectedMissingRateCount === 1 ? "" : "s"} have no project or
                 service rate and will bill at $0.00. Set a project rate or link a
@@ -573,7 +573,7 @@ export function CreateInvoiceSlideOver({
               </div>
             )}
             {!isFixedProject && logs.length > 0 && (
-              <p className="mt-2 text-[11px] text-[var(--text-muted)]">
+              <p className="mt-2 text-sm text-[var(--text-muted)]">
                 {groupByTask
                   ? "Same-task logs will be combined into one line on the invoice."
                   : "Each selected log will be its own line on the invoice."}
@@ -589,14 +589,14 @@ export function CreateInvoiceSlideOver({
               <button
                 type="button"
                 onClick={addManualItem}
-                className="text-xs text-accent hover:underline"
+                className="text-xs text-[var(--accent-text)] hover:underline [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
               >
                 + Add line
               </button>
             </div>
             {manualItems.length > 0 && (
               <div className="space-y-2">
-                <div className="grid grid-cols-[1fr_60px_80px_90px_auto] gap-2 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                <div className="grid grid-cols-[1fr_60px_80px_90px_auto] gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                   <span>Description</span>
                   <span className="text-right">Qty</span>
                   <span className="text-right">Rate</span>
@@ -621,7 +621,7 @@ export function CreateInvoiceSlideOver({
                         aria-label="Description"
                         value={m.description}
                         onChange={(e) => updateManualItem(m.id, "description", e.target.value)}
-                        className="px-2 py-1.5 text-sm bg-[var(--bg-app)] border border-[var(--border)] rounded"
+                        className="px-2 py-1.5 text-base pointer-fine:text-sm bg-[var(--bg-field)] border border-[var(--border-control)] rounded"
                       />
                       <input
                         type="number"
@@ -630,7 +630,7 @@ export function CreateInvoiceSlideOver({
                         step="0.01"
                         value={m.quantity}
                         onChange={(e) => updateManualItem(m.id, "quantity", e.target.value)}
-                        className="px-2 py-1.5 text-sm font-mono bg-[var(--bg-app)] border border-[var(--border)] rounded"
+                        className="px-2 py-1.5 text-base pointer-fine:text-sm font-mono bg-[var(--bg-field)] border border-[var(--border-control)] rounded"
                       />
                       <input
                         type="number"
@@ -639,7 +639,7 @@ export function CreateInvoiceSlideOver({
                         step="0.01"
                         value={m.unit_rate}
                         onChange={(e) => updateManualItem(m.id, "unit_rate", e.target.value)}
-                        className="px-2 py-1.5 text-sm font-mono bg-[var(--bg-app)] border border-[var(--border)] rounded"
+                        className="px-2 py-1.5 text-base pointer-fine:text-sm font-mono bg-[var(--bg-field)] border border-[var(--border-control)] rounded"
                       />
                       <span className="px-2 py-1.5 text-sm font-mono text-right text-[var(--text-secondary)]">
                         {amt != null ? `$${amt.toFixed(2)}` : "—"}
@@ -647,7 +647,7 @@ export function CreateInvoiceSlideOver({
                       <button
                         type="button"
                         onClick={() => removeManualItem(m.id)}
-                        className="text-red-400 hover:text-red-300 text-sm px-1"
+                        className="text-[var(--danger-text)] hover:underline text-sm px-1 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                         aria-label="Remove"
                       >
                         ✕
@@ -657,13 +657,13 @@ export function CreateInvoiceSlideOver({
                 })}
               </div>
             )}
-            <p className="mt-1 text-[11px] text-[var(--text-muted)]">
+            <p className="mt-1 text-sm text-[var(--text-muted)]">
               Use a negative rate for discounts (e.g. qty 1, rate −50).
             </p>
           </div>
           )}
           {(selected.size > 0 || manualItems.length > 0) && (
-            <div className="rounded-lg border-2 border-accent/50 bg-accent/10 px-4 py-3 space-y-1">
+            <div className="rounded-lg border-2 border-[var(--accent-border)] bg-[var(--accent-bg)] px-4 py-3 space-y-1">
               <p className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">Live total</p>
               {money.taxRate != null && (
                 <>
@@ -686,12 +686,12 @@ export function CreateInvoiceSlideOver({
             </div>
           )}
           {polishAvailable ? (
-            <label className="flex items-center gap-2 cursor-pointer">
+            <label className="flex items-center gap-2 cursor-pointer [@media(pointer:coarse)]:min-h-[44px]">
               <input
                 type="checkbox"
                 checked={aiPolish}
                 onChange={(e) => setAiPolish(e.target.checked)}
-                className="w-4 h-4 rounded accent-accent"
+                className="w-4 h-4 rounded accent-[var(--accent)]"
               />
               <span className="text-sm text-[var(--text-secondary)]">
                 AI Polish descriptions
@@ -699,7 +699,7 @@ export function CreateInvoiceSlideOver({
             </label>
           ) : null}
           {polishNotice && (
-            <p className="text-xs text-amber-300" role="status">
+            <p className="text-xs text-[var(--warning-text)]" role="status">
               {polishNotice}
             </p>
           )}
@@ -712,7 +712,7 @@ export function CreateInvoiceSlideOver({
           )}
           <div className="flex flex-col items-end gap-2 ml-auto">
             {(error || disabledReason) && (
-              <p className="text-sm text-red-400 max-w-xs text-right" role="alert">
+              <p className="text-sm text-[var(--danger-text)] max-w-xs text-right" role="alert">
                 {error ?? disabledReason}
               </p>
             )}
@@ -720,7 +720,7 @@ export function CreateInvoiceSlideOver({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 border border-[var(--border)] rounded-lg text-[var(--text-primary)] text-sm hover:bg-[var(--bg-card)]"
+                className="px-4 py-2 border border-[var(--border-control)] rounded-lg text-[var(--text-primary)] text-sm hover:bg-[var(--bg-card)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
               >
                 Cancel
               </button>
@@ -729,7 +729,7 @@ export function CreateInvoiceSlideOver({
                 onClick={handleSubmit}
                 disabled={!canCreate}
                 title={disabledReason ?? undefined}
-                className="px-4 py-2 bg-accent hover:bg-accent-hover text-white font-semibold rounded-lg text-sm disabled:opacity-50"
+                className="px-4 py-2 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-foreground)] font-semibold rounded-lg text-sm disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
               >
                 {submitting ? "Creating…" : "Create & Lock"}
               </button>

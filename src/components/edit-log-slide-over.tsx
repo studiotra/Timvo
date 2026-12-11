@@ -38,7 +38,7 @@ function SubmitButton() {
     <button
       type="submit"
       disabled={pending}
-      className="px-4 py-2 bg-accent hover:bg-accent-hover text-white font-semibold rounded-lg disabled:opacity-50 disabled:pointer-events-none"
+      className="px-4 py-2 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-foreground)] font-semibold rounded-lg disabled:opacity-50 disabled:pointer-events-none [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
     >
       {pending ? "Saving..." : "Save"}
     </button>
@@ -252,7 +252,7 @@ export function EditLogSlideOver({
                 setTaskId("");
               }}
               required
-              className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-[var(--text-primary)] focus:ring-2 focus:ring-accent"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             >
               <option value="">Select client</option>
               {clients.map((c) => (
@@ -276,7 +276,7 @@ export function EditLogSlideOver({
                 setServiceId("");
                 setTaskId("");
               }}
-              className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-[var(--text-primary)] focus:ring-2 focus:ring-accent disabled:opacity-50"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)] disabled:opacity-50"
             >
               <option value="">Select project</option>
               {projects.map((p) => (
@@ -297,7 +297,7 @@ export function EditLogSlideOver({
                 setTaskId("");
               }}
               disabled={!projectId}
-              className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-[var(--text-primary)] focus:ring-2 focus:ring-accent disabled:opacity-50"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)] disabled:opacity-50"
             >
               <option value="">Select service</option>
               {serviceId && !services.some((s) => s.id === serviceId) && (
@@ -327,7 +327,7 @@ export function EditLogSlideOver({
                   const picked = tasks.find((t) => t.id === next);
                   if (picked?.serviceId) setServiceId(picked.serviceId);
                 }}
-                className="flex-1 rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-[var(--text-primary)] focus:ring-2 focus:ring-accent disabled:opacity-50"
+                className="flex-1 rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)] disabled:opacity-50"
               >
                 <option value="">No task</option>
                 {taskId && !tasks.some((t) => t.id === taskId) && (
@@ -350,12 +350,12 @@ export function EditLogSlideOver({
                       onChange={(e) => setNewTaskName(e.target.value)}
                       placeholder="Task name"
                       aria-label="New task name"
-                      className="flex-1 rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-2 py-1.5 text-sm text-[var(--text-primary)]"
+                      className="flex-1 rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base pointer-fine:text-sm text-[var(--text-primary)]"
                     />
                     <button
                       type="button"
                       onClick={handleAddTask}
-                      className="rounded bg-accent px-2 py-1 text-sm text-white"
+                      className="rounded bg-[var(--accent)] px-2 py-1 text-sm text-[var(--accent-foreground)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                     >
                       Add
                     </button>
@@ -365,7 +365,7 @@ export function EditLogSlideOver({
                         setAddingTask(false);
                         setNewTaskName("");
                       }}
-                      className="text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                      className="text-[var(--text-muted)] hover:text-[var(--text-primary)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                     >
                       ✕
                     </button>
@@ -374,7 +374,7 @@ export function EditLogSlideOver({
                   <button
                     type="button"
                     onClick={() => setAddingTask(true)}
-                    className="whitespace-nowrap text-sm text-accent hover:underline"
+                    className="whitespace-nowrap text-sm text-[var(--accent-text)] hover:underline [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                   >
                     + New task
                   </button>
@@ -392,10 +392,10 @@ export function EditLogSlideOver({
               required
               value={date}
               onChange={(e) => setDate(e.target.value)}
-              className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-[var(--text-primary)] focus:ring-2 focus:ring-accent"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             />
             {futureWarning && (
-              <p className="mt-1.5 text-sm text-amber-400">{futureWarning}</p>
+              <p className="mt-1.5 text-sm text-[var(--warning-text)]">{futureWarning}</p>
             )}
           </div>
           <div>
@@ -410,7 +410,7 @@ export function EditLogSlideOver({
                 value={startTime}
                 onChange={(e) => setStartTime(e.target.value)}
                 aria-label="Start time"
-                className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 font-mono text-[var(--text-primary)] focus:ring-2 focus:ring-accent"
+                className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 font-mono text-base pointer-fine:text-sm text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
               />
               <span className="text-[var(--text-muted)]">–</span>
               <input
@@ -420,7 +420,7 @@ export function EditLogSlideOver({
                 value={endTime}
                 onChange={(e) => setEndTime(e.target.value)}
                 aria-label="End time"
-                className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 font-mono text-[var(--text-primary)] focus:ring-2 focus:ring-accent"
+                className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 font-mono text-base pointer-fine:text-sm text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
               />
             </div>
             {overnightHint && (
@@ -436,35 +436,35 @@ export function EditLogSlideOver({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="e.g. Logo concepts"
-              className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-[var(--text-primary)] focus:ring-2 focus:ring-accent"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             />
           </div>
           <div>
-            <label className="flex cursor-pointer items-center gap-2">
+            <label className="flex cursor-pointer items-center gap-2 [@media(pointer:coarse)]:min-h-[44px]">
               <input
                 type="radio"
                 name="is_billable"
                 value="true"
                 checked={isBillable}
                 onChange={() => setIsBillable(true)}
-                className="accent-accent"
+                className="accent-[var(--accent)]"
               />
               <span className="text-sm">Billable</span>
             </label>
-            <label className="mt-2 flex cursor-pointer items-center gap-2">
+            <label className="mt-2 flex cursor-pointer items-center gap-2 [@media(pointer:coarse)]:min-h-[44px]">
               <input
                 type="radio"
                 name="is_billable"
                 value="false"
                 checked={!isBillable}
                 onChange={() => setIsBillable(false)}
-                className="accent-accent"
+                className="accent-[var(--accent)]"
               />
               <span className="text-sm">Non-billable</span>
             </label>
           </div>
           {error && (
-            <p className="text-sm text-red-400" role="alert">
+            <p className="text-sm text-[var(--danger-text)]" role="alert">
               {error}
             </p>
           )}
@@ -473,7 +473,7 @@ export function EditLogSlideOver({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg border border-[var(--border)] px-4 py-2 text-[var(--text-primary)] hover:bg-[var(--bg-card)]"
+            className="rounded-lg border border-[var(--border-control)] px-4 py-2 text-[var(--text-primary)] hover:bg-[var(--bg-card)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
           >
             Cancel
           </button>

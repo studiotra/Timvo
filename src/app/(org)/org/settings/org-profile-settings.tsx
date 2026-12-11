@@ -34,7 +34,7 @@ export function OrgProfileSettings({
 
   return (
     <section>
-      <div className="mb-3.5 text-[11px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
+      <div className="mb-3.5 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">
         Organization
       </div>
       <form
@@ -42,7 +42,7 @@ export function OrgProfileSettings({
         className="space-y-4 rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4"
       >
         <div>
-          <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+          <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
             Name
           </label>
           <input
@@ -50,11 +50,11 @@ export function OrgProfileSettings({
             onChange={(e) => setOrgName(e.target.value)}
             disabled={!canEdit}
             required
-            className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-sm text-[var(--text-primary)] disabled:opacity-60"
+            className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm text-[var(--text-primary)] disabled:opacity-60"
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+          <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
             Slug
           </label>
           <input
@@ -62,9 +62,9 @@ export function OrgProfileSettings({
             onChange={(e) => setOrgSlug(e.target.value)}
             disabled={!canEdit}
             placeholder="agency-name"
-            className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 font-mono text-sm text-[var(--text-primary)] disabled:opacity-60"
+            className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 font-mono text-base pointer-fine:text-sm text-[var(--text-primary)] disabled:opacity-60"
           />
-          <p className="mt-1 text-[11px] text-[var(--text-muted)]">
+          <p className="mt-1 text-sm text-[var(--text-muted)]">
             Used for internal identification. Letters, numbers, and hyphens only.
           </p>
         </div>
@@ -72,7 +72,7 @@ export function OrgProfileSettings({
           <button
             type="submit"
             disabled={busy}
-            className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+            className="rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-foreground)] disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
           >
             {busy ? "Saving…" : "Save organization"}
           </button>

@@ -39,10 +39,10 @@ export default function ResetPasswordPage() {
     <div className="min-h-screen flex items-center justify-center bg-[var(--bg-app)] px-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <Link href="/welcome" className="inline-flex justify-center hover:opacity-90">
+          <Link href="/welcome" className="inline-flex justify-center hover:opacity-90 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px] [@media(pointer:coarse)]:items-center">
             <TimvoLogo variant="logo" surface="auto" height={40} priority />
           </Link>
-          <h1 className="mt-4 text-2xl font-bold text-[var(--text-primary)] dark:text-white">Reset password</h1>
+          <h1 className="mt-4 text-2xl font-bold text-[var(--text-primary)]">Reset password</h1>
           <p className="text-[var(--text-secondary)] text-sm mt-1">Enter your new password</p>
         </div>
         <div className="bg-[var(--bg-card)] backdrop-blur-xl border border-[var(--border)] rounded-xl p-6 shadow-xl">
@@ -58,14 +58,14 @@ export default function ResetPasswordPage() {
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 minLength={6}
-                className="w-full px-3 py-2 bg-charcoal border border-[var(--border)] rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
+                className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-base pointer-fine:text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus:border-transparent"
                 placeholder="••••••••"
               />
             </div>
             {message && (
               <p
                 className={`text-sm ${
-                  message.type === "success" ? "text-green-400" : "text-red-400"
+                  message.type === "success" ? "text-[var(--success-text)]" : "text-[var(--danger-text)]"
                 }`}
               >
                 {message.text}
@@ -74,13 +74,13 @@ export default function ResetPasswordPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-2.5 px-4 bg-accent hover:bg-accent-hover text-white font-semibold rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full py-2.5 px-4 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-foreground)] font-semibold rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
             >
               {loading ? "Updating..." : "Update password"}
             </button>
           </form>
           <p className="mt-4 text-center">
-            <Link href="/login" className="text-sm text-accent hover:underline">
+            <Link href="/login" className="text-sm text-[var(--accent-text)] hover:underline">
               Back to sign in
             </Link>
           </p>

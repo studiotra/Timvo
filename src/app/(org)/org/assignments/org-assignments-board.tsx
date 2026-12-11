@@ -87,7 +87,7 @@ export function OrgAssignmentsBoard({ data }: { data: AssignmentBoardData }) {
       <p className="mb-6 text-sm text-[var(--text-secondary)]">
         Map a contractor&apos;s shared project to your end-client project (optional). Time for
         approval lives on{" "}
-        <Link href="/org/timesheets" className="text-violet-400 hover:underline">
+        <Link href="/org/timesheets" className="text-[var(--accent-text)] hover:underline">
           Timesheets
         </Link>
         .
@@ -122,7 +122,7 @@ export function OrgAssignmentsBoard({ data }: { data: AssignmentBoardData }) {
               ))
             )}
             {dragOverKey === "inbox" && (
-              <p className="text-center text-xs text-violet-400">Drop to unassign</p>
+              <p className="text-center text-xs text-[var(--accent-text)]">Drop to unassign</p>
             )}
           </div>
         </section>
@@ -168,7 +168,7 @@ export function OrgAssignmentsBoard({ data }: { data: AssignmentBoardData }) {
                           }}
                           className={`min-h-[100px] rounded-lg border border-dashed p-3 transition-colors ${
                             isOver
-                              ? "border-violet-500 bg-violet-500/10"
+                              ? "border-[var(--accent)] bg-[var(--accent-bg)]"
                               : "border-[var(--border)] bg-[var(--bg-app)]"
                           }`}
                         >
@@ -183,14 +183,14 @@ export function OrgAssignmentsBoard({ data }: { data: AssignmentBoardData }) {
                                   type="button"
                                   disabled={busy}
                                   onClick={() => handleUnmap(row.shareId)}
-                                  className="mt-1 text-[10px] text-red-400 hover:text-red-300"
+                                  className="mt-1 text-xs text-[var(--danger-text)] hover:underline [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                                 >
                                   Unassign
                                 </button>
                               </div>
                             ))}
                             {assigned.length === 0 && (
-                              <p className="py-4 text-center text-[11px] text-[var(--text-muted)]">
+                              <p className="py-4 text-center text-xs text-[var(--text-muted)]">
                                 Drop share here
                               </p>
                             )}

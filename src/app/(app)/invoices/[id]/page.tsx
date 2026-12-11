@@ -123,7 +123,7 @@ export default async function InvoiceDetailPage({
     <div className="max-w-3xl">
       <Link
         href="/invoices"
-        className="no-print mb-6 inline-block text-sm text-[var(--text-secondary)] hover:text-accent"
+        className="no-print mb-6 inline-block text-sm text-[var(--text-secondary)] hover:text-[var(--accent-text)]"
       >
         ← Back to Invoices
       </Link>

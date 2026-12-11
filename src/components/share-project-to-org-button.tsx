@@ -101,7 +101,7 @@ export function ShareProjectToOrgButton({
           if (!open) updatePosition();
           setOpen((v) => !v);
         }}
-        className="rounded-md border border-[var(--border)] px-2 py-1 text-xs font-semibold text-[var(--text-secondary)] hover:border-violet-500/50 hover:text-violet-400"
+        className="rounded-md border border-[var(--border-control)] px-2 py-1 text-xs font-semibold text-[var(--text-secondary)] hover:border-[var(--accent-border)] hover:text-[var(--accent-text)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
       >
         {active.length ? `Shared (${active.length})` : "Share to agency"}
       </button>
@@ -116,7 +116,7 @@ export function ShareProjectToOrgButton({
             <p className="mb-2 text-xs font-semibold text-[var(--text-primary)]">
               Share project with agency
             </p>
-            <p className="mb-2 text-[10px] text-[var(--text-muted)]">
+            <p className="mb-2 text-sm text-[var(--text-muted)]">
               Optional — submitting logs also shares the project automatically.
             </p>
             {active.length > 0 && (
@@ -132,17 +132,17 @@ export function ShareProjectToOrgButton({
                         type="button"
                         disabled={busy}
                         onClick={() => handleRevoke(s.organizationId)}
-                        className="text-red-400 hover:text-red-300 disabled:opacity-50"
+                        className="text-[var(--danger-text)] hover:underline disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                       >
                         Revoke
                       </button>
                     </div>
                     {s.mappedClientName && s.mappedProjectName ? (
-                      <span className="text-[10px] text-emerald-400">
+                      <span className="text-xs text-[var(--success-text)]">
                         Mapped → {s.mappedClientName} · {s.mappedProjectName}
                       </span>
                     ) : (
-                      <span className="text-[10px] text-amber-400/80">
+                      <span className="text-xs text-[var(--warning-text)]">
                         Awaiting agency mapping
                       </span>
                     )}
@@ -154,7 +154,7 @@ export function ShareProjectToOrgButton({
               <select
                 value={orgId}
                 onChange={(e) => setOrgId(e.target.value)}
-                className="flex-1 rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-2 py-1.5 text-xs"
+                className="flex-1 rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base pointer-fine:text-sm"
               >
                 {organizations.map((o) => (
                   <option key={o.id} value={o.id}>
@@ -166,7 +166,7 @@ export function ShareProjectToOrgButton({
                 type="button"
                 disabled={busy || !orgId}
                 onClick={handleShare}
-                className="rounded-lg bg-violet-600 px-2 py-1.5 text-xs font-semibold text-white disabled:opacity-50"
+                className="rounded-lg bg-[var(--accent)] px-2 py-1.5 text-xs font-semibold text-[var(--accent-foreground)] disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
               >
                 Share
               </button>

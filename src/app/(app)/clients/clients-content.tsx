@@ -9,7 +9,7 @@ import { useTranslations } from "@/contexts/locale-context";
 import type { ClientListItem } from "@/types/database";
 
 const AVATAR_COLORS = [
-  "linear-gradient(135deg,#6366F1,#818CF8)",
+  "linear-gradient(135deg,var(--accent),#818CF8)",
   "linear-gradient(135deg,#10B981,#34D399)",
   "linear-gradient(135deg,#F59E0B,#FBBF24)",
   "linear-gradient(135deg,#EC4899,#F472B6)",
@@ -92,12 +92,12 @@ export function ClientsContent({
             onChange={(e) => setClientSearch(e.target.value)}
             placeholder="Search clients…"
             aria-label="Search clients"
-            className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] px-3 py-1.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+            className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-1.5 text-base pointer-fine:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
           />
         </div>
         <button
           onClick={openAdd}
-          className="rounded-lg bg-gradient-to-r from-accent to-indigo-600 px-4 py-2.5 text-[12px] font-bold text-white shadow-lg shadow-indigo-500/35 transition-all hover:-translate-y-px hover:shadow-indigo-500/50"
+          className="rounded-lg bg-[var(--accent)] px-4 py-2.5 text-[12px] font-bold text-[var(--accent-foreground)] transition-all hover:-translate-y-px [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
         >
           + {t("clients.addClient")}
         </button>
@@ -119,7 +119,7 @@ export function ClientsContent({
           <Link
             key={client.id}
             href={`/clients/${client.id}`}
-            className="group rounded-[14px] border border-[var(--border)] bg-[var(--bg-card)] p-4 transition-all hover:-translate-y-px hover:border-indigo-500/30 hover:shadow-lg hover:shadow-black/20"
+            className="group rounded-[14px] border border-[var(--border)] bg-[var(--bg-card)] p-4 transition-all hover:-translate-y-px hover:border-[var(--border-control)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px] [@media(pointer:coarse)]:inline-flex [@media(pointer:coarse)]:items-center"
           >
             <div
               className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl text-[15px] font-extrabold text-white"
@@ -137,24 +137,24 @@ export function ClientsContent({
             <div className="mb-1 text-[14px] font-bold tracking-tight text-[var(--text-primary)]">
               {client.name}
             </div>
-            <div className="mb-3 text-[11px] font-medium text-[var(--text-muted)]">
+            <div className="mb-3 text-xs font-medium text-[var(--text-muted)]">
               {client.email || "—"}
             </div>
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1 rounded-md border border-white/10 bg-white/5 px-2 py-0.5 font-mono text-[10px] font-bold text-[var(--text-secondary)]">
+              <span className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--bg-inset)] px-2 py-0.5 font-mono text-xs font-bold text-[var(--text-secondary)]">
                 {client.currency ?? "USD"}
               </span>
-              <span className="rounded bg-emerald-500/10 px-2 py-0.5 text-[9px] font-bold text-emerald-400">
+              <span className="rounded bg-[var(--success-bg)] px-2 py-0.5 text-xs font-bold text-[var(--success-text)]">
                 ACTIVE
               </span>
             </div>
-            <div className="mt-3 flex gap-2 opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100">
+            <div className="mt-3 flex gap-2 opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100 [@media(hover:none)]:!opacity-100">
               <button
                 onClick={(e) => {
                   e.preventDefault();
                   openEdit(client);
                 }}
-                className="text-[11px] font-semibold text-accent hover:underline"
+                className="text-xs font-semibold text-[var(--accent-text)] hover:underline [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
               >
                 {t("common.edit")}
               </button>
@@ -164,7 +164,7 @@ export function ClientsContent({
                   handleDelete(client.id);
                 }}
                 disabled={deletingId === client.id}
-                className="text-[11px] font-semibold text-red-400 hover:underline disabled:opacity-50"
+                className="text-xs font-semibold text-[var(--danger-text)] hover:underline disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
               >
                 {deletingId === client.id ? "Deleting…" : t("common.delete")}
               </button>
@@ -173,7 +173,7 @@ export function ClientsContent({
         ))}
         <button
           onClick={openAdd}
-          className="flex min-h-[140px] cursor-pointer flex-col items-center justify-center gap-2 rounded-[14px] border border-dashed border-white/10 transition-all hover:border-indigo-500/40 hover:bg-indigo-500/5 hover:text-indigo-300"
+          className="flex min-h-[140px] cursor-pointer flex-col items-center justify-center gap-2 rounded-[14px] border border-dashed border-[var(--border-control)] transition-all hover:border-[var(--accent-border)] hover:bg-[var(--accent-bg)] hover:text-[var(--accent-text)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
         >
           <span className="text-2xl">+</span>
           <span className="text-[12px] font-semibold">{t("clients.newClient")}</span>
@@ -181,7 +181,7 @@ export function ClientsContent({
       </div>
 
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <span className="text-[11px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
+        <span className="text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">
           Projects
         </span>
         <input
@@ -190,7 +190,7 @@ export function ClientsContent({
           onChange={(e) => setProjectSearch(e.target.value)}
           placeholder="Search projects…"
           aria-label="Search projects"
-          className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] px-3 py-1.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+          className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-1.5 text-base pointer-fine:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
         />
       </div>
       <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-card)]">
@@ -207,7 +207,7 @@ export function ClientsContent({
             {filteredClients.length === 0 ? (
               <button
                 onClick={openAdd}
-                className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 font-semibold text-white hover:bg-accent-hover transition-colors"
+                className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-2.5 font-semibold text-[var(--accent-foreground)] hover:bg-[var(--accent-hover)] transition-colors [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
               >
                 + Add Client
               </button>
@@ -222,8 +222,8 @@ export function ClientsContent({
             <Link
               key={p.id}
               href={`/clients/${p.clientId}/projects/${p.id}`}
-              className={`flex items-center gap-3 px-5 py-3 transition-colors hover:bg-[var(--row-hover)] ${
-                i < filteredProjects.length - 1 ? "border-b border-white/5" : ""
+              className={`flex items-center gap-3 px-5 py-3 transition-colors hover:bg-[var(--row-hover)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px] ${
+                i < filteredProjects.length - 1 ? "border-b border-[var(--divider)]" : ""
               }`}
             >
               <div
@@ -236,7 +236,7 @@ export function ClientsContent({
                 <div className="text-[13px] font-semibold text-[var(--text-primary)]">
                   {p.name}
                 </div>
-                <div className="mt-0.5 text-[11px] text-[var(--text-muted)]">
+                <div className="mt-0.5 text-xs text-[var(--text-muted)]">
                   {p.clientName}
                 </div>
               </div>
@@ -247,14 +247,14 @@ export function ClientsContent({
                     ? `$${Number(p.hourly_rate)}/hr`
                     : "—"}
               </span>
-              <span className="rounded px-1.5 py-0.5 text-[9px] font-bold uppercase text-[var(--text-muted)]">
+              <span className="rounded px-1.5 py-0.5 text-xs font-bold uppercase text-[var(--text-muted)]">
                 {p.billing_type}
               </span>
               <span
-                className={`rounded px-2 py-0.5 text-[9px] font-bold ${
+                className={`rounded px-2 py-0.5 text-xs font-bold ${
                   p.status === "active"
-                    ? "bg-emerald-500/10 text-emerald-300"
-                    : "bg-gray-500/10 text-gray-400"
+                    ? "bg-[var(--success-bg)] text-[var(--success-text)]"
+                    : "bg-[var(--status-draft-bg)] text-[var(--status-draft-text)]"
                 }`}
               >
                 {p.status.toUpperCase()}
