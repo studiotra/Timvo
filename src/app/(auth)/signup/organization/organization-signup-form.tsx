@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { createClient } from "@/lib/supabase/client";
+import { loadBrowserClient } from "@/lib/supabase/load-client";
 import { signUpOrganization } from "@/app/actions/organizations";
 import { TimvoLogo } from "@/components/timvo-logo";
 
@@ -38,7 +38,7 @@ export function OrganizationSignupForm({
       return;
     }
 
-    const supabase = createClient();
+    const supabase = await loadBrowserClient();
     const { error: signInError } = await supabase.auth.signInWithPassword({
       email: email.trim(),
       password,

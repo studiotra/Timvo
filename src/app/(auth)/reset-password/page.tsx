@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/client";
+import { loadBrowserClient } from "@/lib/supabase/load-client";
 import { useRouter } from "next/navigation";
 import { TimvoLogo } from "@/components/timvo-logo";
 
@@ -11,7 +11,6 @@ export default function ResetPasswordPage() {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
-  const supabase = createClient();
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -19,6 +18,7 @@ export default function ResetPasswordPage() {
     setMessage(null);
 
     try {
+      const supabase = await loadBrowserClient();
       const { error } = await supabase.auth.updateUser({ password });
       if (error) throw error;
       setMessage({ type: "success", text: "Password updated. Redirecting..." });

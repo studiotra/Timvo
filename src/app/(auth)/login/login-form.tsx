@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { createClient } from "@/lib/supabase/client";
+import { loadBrowserClient } from "@/lib/supabase/load-client";
 import { TimvoLogo } from "@/components/timvo-logo";
 
 const ERROR_MESSAGES: Record<string, string> = {
@@ -30,7 +30,6 @@ export function LoginForm({
   const [showForgotPw, setShowForgotPw] = useState(false);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
-  const supabase = createClient();
 
   const errorMsg = error ? (ERROR_MESSAGES[error] ?? error) : null;
 
@@ -39,6 +38,7 @@ export function LoginForm({
     setLoading(true);
     setMessage(null);
     try {
+      const supabase = await loadBrowserClient();
       if (isSignUp) {
         const { error: err } = await supabase.auth.signUp({ email, password });
         if (err) throw err;
@@ -64,6 +64,7 @@ export function LoginForm({
     setLoading(true);
     setMessage(null);
     try {
+      const supabase = await loadBrowserClient();
       const { error: err } = await supabase.auth.signInWithOtp({
         email: email.trim(),
         options: {
@@ -87,6 +88,7 @@ export function LoginForm({
     setLoading(true);
     setMessage(null);
     try {
+      const supabase = await loadBrowserClient();
       const { error: err } = await supabase.auth.resetPasswordForEmail(email.trim(), {
         redirectTo: `${window.location.origin}/auth/callback?next=/reset-password`,
       });
