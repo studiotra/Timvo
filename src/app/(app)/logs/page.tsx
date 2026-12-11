@@ -1,3 +1,5 @@
+import { redirect } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
 import { getTimeLogs } from "@/app/actions/time-logs";
 import { getClientsForSelect } from "@/app/actions/clients-projects";
 import { getContractorOrganizations } from "@/app/actions/organizations";
@@ -24,6 +26,13 @@ export default async function LogsPage({
 }: {
   searchParams: Promise<SearchParams>;
 }) {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+
+  if (!user) {
+    redirect("/login");
+  }
+
   const params = await searchParams;
   const displayMode = parseLogsDisplayMode(params.display);
   const view = parseLogsViewMode(params.view);
