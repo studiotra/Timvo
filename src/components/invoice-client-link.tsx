@@ -29,7 +29,7 @@ export function InvoiceClientLink({ url }: Props) {
           href={url}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-indigo-400 hover:underline"
+          className="text-[var(--accent-text)] hover:underline"
         >
           {url}
         </a>

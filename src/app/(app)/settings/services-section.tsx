@@ -113,7 +113,7 @@ export function ServicesSection({
                 setStatusFilter(e.target.value as "active" | "archived" | "all")
               }
               aria-label="Filter services by status"
-              className="rounded-md border border-[var(--border)] bg-[var(--bg-app)] px-2 py-1 text-[11px] text-[var(--text-primary)]"
+              className="rounded-md border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1 text-base text-[var(--text-primary)]"
             >
               <option value="active">Active</option>
               <option value="archived">Archived</option>
@@ -122,7 +122,7 @@ export function ServicesSection({
           )}
           <button
             onClick={openAdd}
-            className="rounded-md bg-indigo-500/10 px-2.5 py-1 text-[11px] font-semibold text-accent hover:bg-indigo-500/15"
+            className="rounded-md bg-[var(--accent-bg)] px-2.5 py-1 text-[11px] font-semibold text-[var(--accent-text)] hover:bg-[var(--accent-bg)]"
           >
             Add Service
           </button>
@@ -173,7 +173,7 @@ export function ServicesSection({
                 <div className="flex gap-3 opacity-0 group-hover:opacity-100 transition-opacity">
                   <button
                     onClick={() => openEdit(s)}
-                    className="text-sm text-accent hover:underline"
+                    className="text-sm text-[var(--accent-text)] hover:underline"
                   >
                     Edit
                   </button>
@@ -181,7 +181,7 @@ export function ServicesSection({
                     (archived ? (
                       <button
                         onClick={() => handleUnarchive(s)}
-                        className="text-sm text-accent hover:underline"
+                        className="text-sm text-[var(--accent-text)] hover:underline"
                       >
                         Restore
                       </button>
@@ -195,7 +195,7 @@ export function ServicesSection({
                     ))}
                   <button
                     onClick={() => handleDelete(s)}
-                    className="text-sm text-red-400 hover:underline"
+                    className="text-sm text-[var(--danger-text)] hover:underline"
                   >
                     Delete
                   </button>

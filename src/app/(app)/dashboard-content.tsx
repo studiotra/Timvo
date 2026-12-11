@@ -67,7 +67,7 @@ function MetricCard({
     <div
       className={`rounded-[14px] border bg-[var(--bg-card)] p-5 backdrop-blur-sm transition-all hover:-translate-y-px hover:border-[var(--border-strong)] hover:shadow-xl hover:shadow-black/30 ${
         highlight
-          ? "border-indigo-500/25 bg-indigo-500/10 hover:border-indigo-500/40"
+          ? "border-[var(--accent-border)] bg-[var(--accent-bg)] hover:border-[var(--accent-border)]"
           : "border-[var(--border)]"
       }`}
     >
@@ -125,8 +125,8 @@ export function DashboardContent({
     <>
       {/* MVP Hero: Effective rate, most profitable client, projection */}
       <div className="mb-7 grid grid-cols-1 gap-4 md:grid-cols-3">
-        <div className="rounded-2xl border border-indigo-500/30 bg-gradient-to-br from-indigo-500/15 to-indigo-500/5 p-5">
-          <div className="text-[11px] font-bold uppercase tracking-wide text-indigo-300/80">
+        <div className="rounded-2xl border border-[var(--accent-border)] bg-[var(--accent-bg)] p-5">
+          <div className="text-[11px] font-bold uppercase tracking-wide text-[var(--text-muted)]">
             {t("dashboard.effectiveRate")}
           </div>
           <div className="mt-2 font-mono text-2xl font-bold text-[var(--accent-text)]">
@@ -140,7 +140,7 @@ export function DashboardContent({
             <div className="mt-1 text-[11px] text-[var(--text-muted)]">
               Target: ${targetRate.toFixed(0)}/hr
               {effectiveRate != null && effectiveRate >= targetRate ? (
-                <span className="ml-1.5 text-emerald-400">✓</span>
+                <span className="ml-1.5 text-[var(--success-text)]">✓</span>
               ) : null}
             </div>
           )}
@@ -153,7 +153,7 @@ export function DashboardContent({
             {mostProfitableClient ? (
               <>
                 {mostProfitableClient.name}
-                <span className="ml-2 font-mono text-[13px] font-bold text-emerald-400">
+                <span className="ml-2 font-mono text-[13px] font-bold text-[var(--success-text)]">
                   ${mostProfitableClient.effectiveRate.toFixed(0)}/hr
                 </span>
               </>
@@ -178,7 +178,7 @@ export function DashboardContent({
             <div className="mt-1 text-[11px] text-[var(--text-muted)]">
               Goal: ${annualGoal.toLocaleString()}
               {gapToGoal != null && (
-                <span className={gapToGoal >= 0 ? "text-amber-400" : "text-emerald-400"}>
+                <span className={gapToGoal >= 0 ? "text-[var(--warning-text)]" : "text-[var(--success-text)]"}>
                   {" "}
                   ({gapToGoal >= 0 ? "—" : "+"}${Math.abs(gapToGoal).toLocaleString()})
                 </span>
@@ -209,15 +209,15 @@ export function DashboardContent({
           value={`$${receivedTotal.toLocaleString("en-US", { minimumFractionDigits: 0 })}`}
           sub={t("dashboard.paidInvoices")}
           icon="💰"
-          iconBg="rgba(16,185,129,0.1)"
+          iconBg="var(--success-bg)"
         />
         <MetricCard
           label={t("dashboard.unbilled")}
           value={`$${unbilledTotal.toLocaleString("en-US", { minimumFractionDigits: 0 })}`}
           sub={unbilledSub}
-          subClass={unbilledMissingRateCount > 0 ? "text-amber-400" : ""}
+          subClass={unbilledMissingRateCount > 0 ? "text-[var(--warning-text)]" : ""}
           icon="⏳"
-          iconBg="rgba(245,158,11,0.1)"
+          iconBg="var(--warning-bg)"
           highlight
         />
         <MetricCard
@@ -225,14 +225,14 @@ export function DashboardContent({
           value={`${weekHours}h`}
           sub={t("dashboard.totalTracked")}
           icon="⏱"
-          iconBg="rgba(99,102,241,0.1)"
+          iconBg="var(--accent-bg)"
         />
         <MetricCard
           label={t("dashboard.recentInvoices")}
           value={String(recentInvoices.length)}
           sub={t("dashboard.last7Days")}
           icon="📄"
-          iconBg="rgba(99,102,241,0.1)"
+          iconBg="var(--accent-bg)"
         />
       </div>
 
@@ -251,7 +251,7 @@ export function DashboardContent({
               </div>
               <button
                 onClick={() => setManualLogOpen(true)}
-                className="rounded-md border border-indigo-500/30 bg-indigo-500/10 px-3 py-1.5 text-[11px] font-semibold text-accent transition-colors hover:bg-indigo-500/15"
+                className="rounded-md border border-[var(--accent-border)] bg-[var(--accent-bg)] px-3 py-1.5 text-[11px] font-semibold text-[var(--accent-text)] transition-colors hover:bg-[var(--accent-bg)]"
               >
                 + {t("dashboard.manualLog")}
               </button>
@@ -267,7 +267,7 @@ export function DashboardContent({
                       {(hours || 0).toFixed(1)}h
                     </span>
                     <div
-                      className="relative w-full rounded-t-md bg-gradient-to-t from-indigo-500/60 to-indigo-500/30"
+                      className="relative w-full rounded-t-md bg-gradient-to-t from-[var(--accent-border)] to-[var(--accent-bg)]"
                       style={{
                         height: `${Math.max(((hours || 0) / maxDayHours) * 100, hours > 0 ? 8 : 2)}px`,
                       }}
@@ -275,7 +275,7 @@ export function DashboardContent({
                   </div>
                 ))}
               </div>
-              <div className="mb-2.5 h-px bg-white/10" />
+              <div className="mb-2.5 h-px bg-[var(--row-hover)]" />
               <div className="flex justify-between">
                 {DAYS.map((d) => (
                   <span
@@ -289,7 +289,7 @@ export function DashboardContent({
             </div>
 
             {/* Unbilled / Received Banner */}
-            <div className="mx-5 mb-4 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-indigo-500/25 bg-gradient-to-br from-indigo-500/12 to-indigo-500/5 px-4 py-3.5">
+            <div className="mx-5 mb-4 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[var(--accent-border)] bg-[var(--accent-bg)] px-4 py-3.5">
               <div className="flex items-center gap-6">
                 <div>
                   <div className="font-mono text-[22px] font-semibold tracking-tight text-[var(--accent-text)]">
@@ -302,16 +302,16 @@ export function DashboardContent({
                     )}
                   </div>
                   {unbilledMissingRateCount > 0 && (
-                    <div className="mt-1 text-[11px] font-medium text-amber-400">
+                    <div className="mt-1 text-[11px] font-medium text-[var(--warning-text)]">
                       {unbilledMissingRateCount} log
                       {unbilledMissingRateCount === 1 ? "" : "s"} have no project or
                       service rate — set a rate before invoicing.
                     </div>
                   )}
                 </div>
-                <div className="h-10 w-px bg-white/10" />
+                <div className="h-10 w-px bg-[var(--row-hover)]" />
                 <div>
-                  <div className="font-mono text-[18px] font-semibold tracking-tight text-emerald-400">
+                  <div className="font-mono text-[18px] font-semibold tracking-tight text-[var(--success-text)]">
                     ${receivedTotal.toLocaleString("en-US", { minimumFractionDigits: 2 })}
                   </div>
                   <div className="mt-0.5 text-[11px] font-medium text-[var(--text-muted)]">
@@ -321,7 +321,7 @@ export function DashboardContent({
               </div>
               <button
                 onClick={() => setInvoiceOpen(true)}
-                className="flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-accent to-indigo-600 px-4 py-2.5 text-[12px] font-bold text-white shadow-lg shadow-indigo-500/35 transition-all hover:-translate-y-px hover:shadow-indigo-500/50"
+                className="flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-4 py-2.5 text-[12px] font-bold text-[var(--accent-foreground)] transition-all hover:-translate-y-px"
               >
                 ⚡ {t("dashboard.generateInvoice")}
               </button>
@@ -336,12 +336,12 @@ export function DashboardContent({
               </div>
               <Link
                 href="/clients"
-                className="text-[11px] font-semibold text-accent"
+                className="text-[11px] font-semibold text-[var(--accent-text)]"
               >
                 {t("dashboard.viewAll")}
               </Link>
             </div>
-            <div className="divide-y divide-white/5 px-5">
+            <div className="divide-y divide-[var(--divider)] px-5">
               {recentLogs.length === 0 ? (
                 <div className="py-8 text-center text-[12px] text-[var(--text-muted)]">
                   {t("dashboard.noLogs")}
@@ -350,7 +350,7 @@ export function DashboardContent({
                 recentLogs.slice(0, 6).map((log) => (
                   <div
                     key={log.id}
-                    className="flex items-center gap-3 border-b border-white/5 py-2.5 last:border-0"
+                    className="flex items-center gap-3 border-b border-[var(--divider)] py-2.5 last:border-0"
                   >
                     <div
                       className="h-1.5 w-1.5 flex-shrink-0 rounded-full"
@@ -375,8 +375,8 @@ export function DashboardContent({
                     <span
                       className={`rounded px-1.5 py-0.5 text-[9px] font-bold ${
                         log.isBilled
-                          ? "bg-gray-500/10 text-[var(--text-muted)]"
-                          : "bg-emerald-500/10 text-emerald-300"
+                          ? "bg-[var(--status-draft-bg)] text-[var(--status-draft-text)]"
+                          : "bg-[var(--success-bg)] text-[var(--success-text)]"
                       }`}
                     >
                       {log.isBilled ? "BILLED" : "UNBILLED"}
@@ -400,12 +400,12 @@ export function DashboardContent({
               </div>
               <Link
                 href="/invoices"
-                className="text-[11px] font-semibold text-accent"
+                className="text-[11px] font-semibold text-[var(--accent-text)]"
               >
                 + {t("common.add")}
               </Link>
             </div>
-            <div className="divide-y divide-white/5">
+            <div className="divide-y divide-[var(--divider)]">
               {recentInvoices.length === 0 ? (
                 <div className="px-5 py-8 text-center text-[12px] text-[var(--text-muted)]">
                   {t("dashboard.noInvoices")}
@@ -418,7 +418,7 @@ export function DashboardContent({
                     className="flex items-center gap-3 px-5 py-3 transition-colors hover:bg-[var(--row-hover)]"
                   >
                     <div>
-                      <div className="font-mono text-[11px] font-semibold text-accent">
+                      <div className="font-mono text-[11px] font-semibold text-[var(--accent-text)]">
                         #{inv.id.slice(0, 8)}
                       </div>
                       <div className="text-[12px] font-medium text-[var(--text-primary)]">
@@ -436,12 +436,12 @@ export function DashboardContent({
                         <span
                           className={`inline-block rounded px-2 py-0.5 text-[9px] font-bold uppercase ${
                             inv.status === "paid"
-                              ? "bg-emerald-500/10 text-emerald-300"
+                              ? "bg-[var(--status-paid-bg)] text-[var(--status-paid-text)]"
                               : inv.status === "sent"
-                                ? "bg-indigo-500/10 text-indigo-300"
+                                ? "bg-[var(--status-sent-bg)] text-[var(--status-sent-text)]"
                                 : inv.status === "draft"
-                                  ? "bg-gray-500/10 text-gray-400"
-                                  : "bg-red-500/10 text-red-400"
+                                  ? "bg-[var(--status-draft-bg)] text-[var(--status-draft-text)]"
+                                  : "bg-[var(--status-overdue-bg)] text-[var(--status-overdue-text)]"
                           }`}
                         >
                           {inv.status}

@@ -95,7 +95,7 @@ export function SlideOver({ open, onClose, title, children, className }: SlideOv
     <>
       <div
         className={cn(
-          "fixed inset-0 z-50 !mt-0 bg-black/50 backdrop-blur-sm transition-opacity",
+          "fixed inset-0 z-50 !mt-0 bg-[var(--scrim)] transition-opacity",
           open ? "opacity-100" : "pointer-events-none opacity-0"
         )}
         onClick={onClose}
@@ -116,7 +116,7 @@ export function SlideOver({ open, onClose, title, children, className }: SlideOv
         )}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between border-b border-white/[0.07] px-7 py-6">
+        <div className="flex items-start justify-between border-b border-[var(--divider)] px-7 py-6">
           <div>
             <h2
               id={titleId}
@@ -129,7 +129,7 @@ export function SlideOver({ open, onClose, title, children, className }: SlideOv
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-md border border-white/10 bg-white/5 text-[var(--text-secondary)] transition-colors hover:bg-white/10 hover:text-[var(--text-primary)]"
+            className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--bg-inset)] text-[var(--text-secondary)] transition-colors hover:bg-[var(--row-hover)] hover:text-[var(--text-primary)]"
           >
             ✕
           </button>

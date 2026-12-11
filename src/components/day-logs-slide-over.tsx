@@ -57,7 +57,7 @@ export function DayLogsSlideOver({
                     <button
                       type="button"
                       onClick={() => onSelectLog(log)}
-                      className="flex min-h-[40px] w-full flex-col justify-center rounded-lg px-3 py-2 text-left transition hover:bg-[var(--row-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                      className="flex min-h-[40px] w-full flex-col justify-center rounded-lg px-3 py-2 text-left transition hover:bg-[var(--row-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                     >
                       <span className="text-sm font-medium text-[var(--text-primary)]">
                         {log.project_name}

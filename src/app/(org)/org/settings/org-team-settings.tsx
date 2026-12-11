@@ -97,12 +97,12 @@ export function OrgTeamSettings({
               onChange={(e) => setEmail(e.target.value)}
               required
               placeholder="teammate@email.com"
-              className="flex-1 rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-sm"
+              className="flex-1 rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base"
             />
             <select
               value={role}
               onChange={(e) => setRole(e.target.value)}
-              className="rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-sm"
+              className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base"
             >
               {ROLE_OPTIONS.map((r) => (
                 <option key={r.value} value={r.value}>
@@ -113,7 +113,7 @@ export function OrgTeamSettings({
             <button
               type="submit"
               disabled={busy}
-              className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+              className="rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-foreground)] disabled:opacity-50"
             >
               {busy ? "Adding…" : "Add member"}
             </button>
@@ -165,7 +165,7 @@ export function OrgTeamSettings({
                       value={m.role}
                       disabled={actingId === m.id || (isYou && m.role === "owner")}
                       onChange={(e) => handleRoleChange(m.id, e.target.value)}
-                      className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] px-2 py-1.5 text-xs capitalize"
+                      className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base capitalize"
                     >
                       {!roleChoices.some((r) => r.value === m.role) && (
                         <option value={m.role}>{m.role}</option>
@@ -181,7 +181,7 @@ export function OrgTeamSettings({
                         type="button"
                         disabled={actingId === m.id}
                         onClick={() => handleRemove(m.id)}
-                        className="text-xs font-semibold text-red-400 hover:underline disabled:opacity-50"
+                        className="text-xs font-semibold text-[var(--danger-text)] hover:underline disabled:opacity-50"
                       >
                         Remove
                       </button>

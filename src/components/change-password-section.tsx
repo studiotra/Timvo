@@ -73,7 +73,7 @@ export function ChangePasswordSection({ email }: { email: string }) {
             onChange={(e) => setCurrentPassword(e.target.value)}
             required
             autoComplete="current-password"
-            className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-sm"
+            className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base"
           />
         </div>
         <div>
@@ -91,7 +91,7 @@ export function ChangePasswordSection({ email }: { email: string }) {
             required
             minLength={6}
             autoComplete="new-password"
-            className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-sm"
+            className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base"
           />
         </div>
         <div>
@@ -109,13 +109,13 @@ export function ChangePasswordSection({ email }: { email: string }) {
             required
             minLength={6}
             autoComplete="new-password"
-            className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-sm"
+            className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base"
           />
         </div>
         <button
           type="submit"
           disabled={busy}
-          className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+          className="rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-foreground)] disabled:opacity-50"
         >
           {busy ? "Updating…" : "Change password"}
         </button>

@@ -46,7 +46,7 @@ export default async function ReportsPage() {
           <div className="font-mono text-[26px] font-semibold tracking-tight text-[var(--text-primary)]">
             ${totalYTD.toLocaleString("en-US", { minimumFractionDigits: 0 })}
           </div>
-          <div className="mt-1.5 text-[11px] font-medium text-emerald-400">
+          <div className="mt-1.5 text-[11px] font-medium text-[var(--success-text)]">
             Paid invoices (incl. tax)
           </div>
         </div>
@@ -122,22 +122,22 @@ export default async function ReportsPage() {
           <IncomeStabilityChart data={incomeStability} />
         </div>
         {underpricedProjects.length > 0 && (
-          <div className="overflow-hidden rounded-2xl border border-amber-500/30 bg-amber-500/5 p-4">
-            <h2 className="mb-1 font-semibold text-amber-400">Underpriced project alerts</h2>
+          <div className="overflow-hidden rounded-2xl border border-[var(--warning-border)] bg-[var(--warning-bg)] p-4">
+            <h2 className="mb-1 font-semibold text-[var(--warning-text)]">Underpriced project alerts</h2>
             <p className="mb-4 text-xs text-[var(--text-muted)]">Projects earning below 70% of target rate</p>
             <div className="space-y-3 max-h-[200px] overflow-y-auto">
               {underpricedProjects.map((p) => (
                 <Link
                   key={p.projectId}
                   href={`/clients/${p.clientId}`}
-                  className="block rounded-lg border border-amber-500/20 bg-[var(--bg-app)]/50 px-4 py-3 hover:bg-amber-500/10 transition-colors"
+                  className="block rounded-lg border border-[var(--warning-border)] bg-[var(--bg-app)]/50 px-4 py-3 hover:bg-[var(--warning-bg)] transition-colors"
                 >
                   <div className="flex justify-between items-start gap-2">
                     <div>
                       <span className="font-medium text-[var(--text-primary)]">{p.projectName}</span>
                       <span className="text-xs text-[var(--text-muted)] ml-2">· {p.clientName}</span>
                     </div>
-                    <span className="font-mono text-sm text-amber-400 flex-shrink-0">
+                    <span className="font-mono text-sm text-[var(--warning-text)] flex-shrink-0">
                       ${p.effectiveRate.toFixed(0)}/hr vs ${p.targetRate.toFixed(0)} target
                     </span>
                   </div>
@@ -170,10 +170,10 @@ export default async function ReportsPage() {
                 const pct = totalRevenue > 0 ? (revenue / totalRevenue) * 100 : 0;
                 const rateColor =
                   effectiveRate != null && effectiveRate >= 100
-                    ? "text-emerald-400"
+                    ? "text-[var(--success-text)]"
                     : effectiveRate != null && effectiveRate >= 50
-                      ? "text-amber-400"
-                      : "text-red-400";
+                      ? "text-[var(--warning-text)]"
+                      : "text-[var(--danger-text)]";
                 const hoursLabel = Math.abs(totalHours - billableHours) < 0.01
                   ? `${totalHours.toFixed(1)}h`
                   : `${totalHours.toFixed(1)}h total (${billableHours.toFixed(1)}h billable)`;

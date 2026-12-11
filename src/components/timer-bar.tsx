@@ -164,7 +164,7 @@ export function TimerBar() {
           type="button"
           onClick={handleToggle}
           disabled={actionLoading}
-          className="px-4 py-2 bg-accent hover:bg-accent-hover text-white font-semibold rounded-lg text-sm transition-colors disabled:opacity-50"
+          className="px-4 py-2 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-foreground)] font-semibold rounded-lg text-sm transition-colors disabled:opacity-50"
         >
           {actionLoading
             ? "..."
@@ -182,7 +182,7 @@ export function TimerBar() {
           value={activeTimer ? "" : clientId}
           onChange={(e) => setClientId(e.target.value)}
           disabled={!!activeTimer}
-          className="px-3 py-1.5 bg-transparent border border-[var(--border)] rounded-md text-sm text-[var(--text-primary)] min-w-[120px] disabled:opacity-70"
+          className="px-3 py-1.5 bg-transparent border border-[var(--border-control)] rounded-md text-base text-[var(--text-primary)] min-w-[120px] disabled:opacity-70"
         >
           <option value="">Client</option>
           {clients.map((c) => (
@@ -193,7 +193,7 @@ export function TimerBar() {
           value={activeTimer ? "" : projectId}
           onChange={(e) => setProjectId(e.target.value)}
           disabled={!!activeTimer || !clientId}
-          className="px-3 py-1.5 bg-transparent border border-[var(--border)] rounded-md text-sm text-[var(--text-primary)] min-w-[140px] disabled:opacity-70"
+          className="px-3 py-1.5 bg-transparent border border-[var(--border-control)] rounded-md text-base text-[var(--text-primary)] min-w-[140px] disabled:opacity-70"
         >
           <option value="">Project</option>
           {projects.map((p) => (
@@ -205,7 +205,7 @@ export function TimerBar() {
             value={activeTimer ? "" : taskId}
             onChange={(e) => setTaskId(e.target.value)}
             disabled={!!activeTimer || !projectId}
-            className="px-3 py-1.5 bg-transparent border border-[var(--border)] rounded-md text-sm text-[var(--text-primary)] min-w-[140px] disabled:opacity-70"
+            className="px-3 py-1.5 bg-transparent border border-[var(--border-control)] rounded-md text-base text-[var(--text-primary)] min-w-[140px] disabled:opacity-70"
           >
             <option value="">Task (optional)</option>
             {tasks.map((t) => (
@@ -222,13 +222,13 @@ export function TimerBar() {
                     onChange={(e) => setNewTaskName(e.target.value)}
                     onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), handleAddTask())}
                     placeholder="Task name"
-                    className="w-28 px-2 py-1 rounded border border-[var(--border)] bg-[var(--bg-app)] text-sm text-[var(--text-primary)]"
+                    className="w-28 px-2 py-1 rounded border border-[var(--border-control)] bg-[var(--bg-field)] text-base text-[var(--text-primary)]"
                     autoFocus
                   />
                   <button
                     type="button"
                     onClick={handleAddTask}
-                    className="text-xs px-2 py-1 rounded bg-accent text-white hover:bg-accent-hover"
+                    className="text-xs px-2 py-1 rounded bg-[var(--accent)] text-[var(--accent-foreground)] hover:bg-[var(--accent-hover)]"
                   >
                     Add
                   </button>
@@ -244,7 +244,7 @@ export function TimerBar() {
                 <button
                   type="button"
                   onClick={() => setAddingTask(true)}
-                  className="text-xs text-accent hover:underline"
+                  className="text-xs text-[var(--accent-text)] hover:underline"
                 >
                   + New task
                 </button>

@@ -50,7 +50,7 @@ export function OrgProfileSettings({
             onChange={(e) => setOrgName(e.target.value)}
             disabled={!canEdit}
             required
-            className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-sm text-[var(--text-primary)] disabled:opacity-60"
+            className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base text-[var(--text-primary)] disabled:opacity-60"
           />
         </div>
         <div>
@@ -62,7 +62,7 @@ export function OrgProfileSettings({
             onChange={(e) => setOrgSlug(e.target.value)}
             disabled={!canEdit}
             placeholder="agency-name"
-            className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 font-mono text-sm text-[var(--text-primary)] disabled:opacity-60"
+            className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 font-mono text-base text-[var(--text-primary)] disabled:opacity-60"
           />
           <p className="mt-1 text-[11px] text-[var(--text-muted)]">
             Used for internal identification. Letters, numbers, and hyphens only.
@@ -72,7 +72,7 @@ export function OrgProfileSettings({
           <button
             type="submit"
             disabled={busy}
-            className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+            className="rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-foreground)] disabled:opacity-50"
           >
             {busy ? "Saving…" : "Save organization"}
           </button>

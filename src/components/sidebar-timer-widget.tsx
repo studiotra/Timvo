@@ -255,10 +255,10 @@ export function SidebarTimerWidget({ scope = "contractor" }: { scope?: TimerScop
 
   if (activeTimer) {
     return (
-      <div className="relative mx-3 my-4 overflow-hidden rounded-xl border border-indigo-500/30 bg-gradient-to-br from-indigo-500/15 to-indigo-500/5 p-3">
-        <div className="absolute left-0 right-0 top-0 h-px bg-gradient-to-r from-transparent via-indigo-500/60 to-transparent" />
+      <div className="relative mx-3 my-4 overflow-hidden rounded-xl border border-[var(--accent-border)] bg-[var(--accent-bg)] p-3">
+        <div className="absolute left-0 right-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--accent-border)] to-transparent" />
         <div className="mb-1 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-widest text-[var(--accent-text)]">
-          <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
+          <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--success)]" />
           Active Session
         </div>
         <div className="mb-2 truncate text-[11px] text-[var(--text-secondary)]" title={
@@ -281,7 +281,7 @@ export function SidebarTimerWidget({ scope = "contractor" }: { scope?: TimerScop
           type="button"
           onClick={handleStop}
           disabled={actionLoading}
-          className="w-full rounded-md border border-red-500/30 bg-red-500/15 px-2 py-1.5 text-[11px] font-semibold text-red-400 transition-colors hover:bg-red-500/25 disabled:opacity-50"
+          className="w-full rounded-md border border-[var(--danger-border)] bg-[var(--danger-bg)] px-2 py-1.5 text-[11px] font-semibold text-[var(--danger-text)] transition-colors hover:underline disabled:opacity-50"
         >
           ■ Stop Timer
         </button>
@@ -303,7 +303,7 @@ export function SidebarTimerWidget({ scope = "contractor" }: { scope?: TimerScop
           setTaskId("");
           setProjectTasks([]);
         }}
-        className="mb-1.5 w-full rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-2 py-1.5 text-[11px] text-[var(--text-primary)]"
+        className="mb-1.5 w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base text-[var(--text-primary)]"
       >
         <option value="">{clients.length === 0 ? "No clients" : "Select client"}</option>
         {clients.map((c) => (
@@ -319,7 +319,7 @@ export function SidebarTimerWidget({ scope = "contractor" }: { scope?: TimerScop
           setTaskId("");
         }}
         disabled={!clientId}
-        className="mb-1.5 w-full rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-2 py-1.5 text-[11px] text-[var(--text-primary)] disabled:opacity-50"
+        className="mb-1.5 w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base text-[var(--text-primary)] disabled:opacity-50"
       >
         <option value="">{projects.length === 0 ? "No projects" : "Select project"}</option>
         {projects.map((p) => (
@@ -332,7 +332,7 @@ export function SidebarTimerWidget({ scope = "contractor" }: { scope?: TimerScop
         value={serviceId}
         onChange={(e) => setServiceId(e.target.value)}
         disabled={!selectedProjectId}
-        className="mb-1.5 w-full rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-2 py-1.5 text-[11px] text-[var(--text-primary)] disabled:opacity-50"
+        className="mb-1.5 w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base text-[var(--text-primary)] disabled:opacity-50"
       >
         <option value="">
           {services.length === 0 ? "Add services first (Settings)" : "Service type *"}
@@ -353,7 +353,7 @@ export function SidebarTimerWidget({ scope = "contractor" }: { scope?: TimerScop
           value={taskId}
           onChange={(e) => setTaskId(e.target.value)}
           disabled={!selectedProjectId}
-          className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-2 py-1.5 text-[11px] text-[var(--text-primary)] disabled:opacity-50"
+          className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base text-[var(--text-primary)] disabled:opacity-50"
         >
           <option value="">Task (optional)</option>
           {tasks.map((t) => (
@@ -370,12 +370,12 @@ export function SidebarTimerWidget({ scope = "contractor" }: { scope?: TimerScop
                 onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), handleAddTask())}
                 placeholder="Task name"
                 aria-label="New task name"
-                className="flex-1 rounded border border-[var(--border)] bg-[var(--bg-app)] px-1.5 py-1 text-[11px] text-[var(--text-primary)]"
+                className="flex-1 rounded border border-[var(--border-control)] bg-[var(--bg-field)] px-1.5 py-1 text-base text-[var(--text-primary)]"
               />
               <button
                 type="button"
                 onClick={handleAddTask}
-                className="rounded bg-accent px-2 py-1 text-[10px] text-white"
+                className="rounded bg-[var(--accent)] px-2 py-1 text-[10px] text-[var(--accent-foreground)]"
               >
                 Add
               </button>
@@ -391,7 +391,7 @@ export function SidebarTimerWidget({ scope = "contractor" }: { scope?: TimerScop
             <button
               type="button"
               onClick={() => setAddingTask(true)}
-              className="text-[10px] text-accent hover:underline"
+              className="text-[10px] text-[var(--accent-text)] hover:underline"
             >
               + New task
             </button>
@@ -402,7 +402,7 @@ export function SidebarTimerWidget({ scope = "contractor" }: { scope?: TimerScop
         type="button"
         onClick={handleStart}
         disabled={actionLoading || !clientId || projects.length === 0 || !serviceId}
-        className="w-full rounded-lg bg-accent px-2 py-1.5 text-[11px] font-semibold text-white transition-colors hover:bg-accent-hover disabled:opacity-50"
+        className="w-full rounded-lg bg-[var(--accent)] px-2 py-1.5 text-[11px] font-semibold text-[var(--accent-foreground)] transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-50"
       >
         ▶ Start Timer
       </button>

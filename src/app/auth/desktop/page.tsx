@@ -54,7 +54,7 @@ function DesktopHandoffInner() {
     return (
       <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-6">
         <h1 className="text-xl font-semibold">Couldn’t open Timvo Desktop</h1>
-        <p className="mt-2 text-sm text-red-600">{error}</p>
+        <p className="mt-2 text-sm text-[var(--danger-text)]">{error}</p>
         <a href="/login?desktop=1" className="mt-6 text-sm font-medium underline">
           Sign in on the web
         </a>

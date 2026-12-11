@@ -71,7 +71,7 @@ function InviteMessage({ title, body }: { title: string; body: string }) {
       <div className="w-full max-w-md text-center">
         <h1 className="text-xl font-bold text-[var(--text-primary)]">{title}</h1>
         <p className="mt-2 text-sm text-[var(--text-secondary)]">{body}</p>
-        <Link href="/login" className="mt-6 inline-block font-medium text-accent hover:underline">
+        <Link href="/login" className="mt-6 inline-block font-medium text-[var(--accent-text)] hover:underline">
           Go to sign in
         </Link>
       </div>

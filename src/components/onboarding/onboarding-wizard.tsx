@@ -50,7 +50,7 @@ export function OnboardingWizard({ variant, displayName, onDismiss }: Props) {
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-[var(--scrim)] p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="onboarding-title"
@@ -58,7 +58,7 @@ export function OnboardingWizard({ variant, displayName, onDismiss }: Props) {
       <div className="relative flex w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-sidebar)] shadow-2xl">
         <div className="h-1 bg-[var(--border)]">
           <div
-            className="h-full bg-gradient-to-r from-indigo-500 to-violet-500 transition-all duration-300"
+            className="h-full bg-[var(--accent)] transition-all duration-300"
             style={{ width: `${progress}%` }}
           />
         </div>
@@ -78,7 +78,7 @@ export function OnboardingWizard({ variant, displayName, onDismiss }: Props) {
         </div>
 
         <div className="px-6 py-8">
-          <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-500/15 text-3xl">
+          <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--accent-bg)] text-3xl">
             {step.icon}
           </div>
           <h2
@@ -99,7 +99,7 @@ export function OnboardingWizard({ variant, displayName, onDismiss }: Props) {
                   key={b}
                   className="flex gap-2.5 text-[13px] leading-snug text-[var(--text-secondary)]"
                 >
-                  <span className="mt-0.5 text-indigo-400">✓</span>
+                  <span className="mt-0.5 text-[var(--accent-text)]">✓</span>
                   <span>{b}</span>
                 </li>
               ))}
@@ -108,7 +108,7 @@ export function OnboardingWizard({ variant, displayName, onDismiss }: Props) {
           {step.cta && (
             <Link
               href={step.cta.href}
-              className="mt-6 inline-flex text-[13px] font-semibold text-indigo-400 hover:text-indigo-300"
+              className="mt-6 inline-flex text-[13px] font-semibold text-[var(--accent-text)] hover:text-[var(--accent-text)]"
               onClick={() => void handleSkip()}
             >
               {step.cta.label} →
@@ -126,7 +126,7 @@ export function OnboardingWizard({ variant, displayName, onDismiss }: Props) {
                 onClick={() => setIndex(i)}
                 className={cn(
                   "h-2 rounded-full transition-all",
-                  i === index ? "w-6 bg-indigo-500" : "w-2 bg-[var(--border)] hover:bg-indigo-500/40"
+                  i === index ? "w-6 bg-[var(--accent)]" : "w-2 bg-[var(--border)] hover:bg-[var(--accent-bg)]"
                 )}
               />
             ))}
@@ -146,7 +146,7 @@ export function OnboardingWizard({ variant, displayName, onDismiss }: Props) {
               type="button"
               onClick={() => void handleNext()}
               disabled={busy}
-              className="rounded-lg bg-indigo-500 px-5 py-2 text-[13px] font-semibold text-white hover:bg-indigo-400 disabled:opacity-50"
+              className="rounded-lg bg-[var(--accent)] px-5 py-2 text-[13px] font-semibold text-[var(--accent-foreground)] hover:bg-[var(--accent-hover)] disabled:opacity-50"
             >
               {busy ? "Saving…" : isLast ? "Finish" : "Next"}
             </button>

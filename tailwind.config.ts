@@ -10,13 +10,36 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Timvo design system
-        charcoal: "#111827",
+        // Timvo design system: token-backed, values live in globals.css.
+        // Alpha modifiers (bg-accent/10) do not work on var() colours; use the *-bg tokens.
         accent: {
-          DEFAULT: "#6366F1",
-          hover: "#818CF8",
+          DEFAULT: "var(--accent)",
+          hover: "var(--accent-hover)",
+          foreground: "var(--accent-foreground)",
+          text: "var(--accent-text)",
+          bg: "var(--accent-bg)",
         },
-        success: "#10B981",
+        success: {
+          DEFAULT: "var(--success)",
+          text: "var(--success-text)",
+          bg: "var(--success-bg)",
+          solid: "var(--success-solid)",
+        },
+        warning: { DEFAULT: "var(--amber)", text: "var(--warning-text)", bg: "var(--warning-bg)" },
+        danger: { DEFAULT: "var(--red)", text: "var(--danger-text)", bg: "var(--danger-bg)" },
+        surface: {
+          app: "var(--bg-app)",
+          card: "var(--bg-card)",
+          side: "var(--bg-sidebar)",
+          inset: "var(--bg-inset)",
+        },
+        ink: { DEFAULT: "var(--text-primary)", 2: "var(--text-secondary)", muted: "var(--text-muted)" },
+        line: {
+          DEFAULT: "var(--border)",
+          strong: "var(--border-strong)",
+          control: "var(--border-control)",
+          divider: "var(--divider)",
+        },
       },
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],

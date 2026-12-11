@@ -67,7 +67,7 @@ export default async function ClientPortalPage() {
 
   return (
     <div>
-      <div className="mb-8 rounded-2xl border border-[var(--border)] bg-gradient-to-br from-accent/10 to-indigo-700/5 px-8 py-6">
+      <div className="mb-8 rounded-2xl border border-[var(--border)] bg-[var(--accent-bg)] px-8 py-6">
         <h1 className="text-2xl font-bold text-[var(--text-primary)]">
           Welcome to {businessName} Client Portal
         </h1>
@@ -106,7 +106,7 @@ export default async function ClientPortalPage() {
           <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--text-secondary)]">
             Status
           </p>
-          <p className="mt-2 text-sm font-semibold text-success">Active</p>
+          <p className="mt-2 text-sm font-semibold text-[var(--success-text)]">Active</p>
         </div>
       </div>
 
@@ -129,9 +129,9 @@ export default async function ClientPortalPage() {
               <Link
                 key={c.id}
                 href={`/client/${c.id}`}
-                className="group block rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-5 transition-all hover:border-accent/50 hover:bg-accent/5"
+                className="group block rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-5 transition-all hover:border-[var(--accent-border)] hover:bg-[var(--accent-bg)]"
               >
-                <h3 className="font-semibold text-[var(--text-primary)] transition-colors group-hover:text-accent">
+                <h3 className="font-semibold text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-text)]">
                   {c.name}
                 </h3>
                 <p className="mt-1 text-sm text-[var(--text-secondary)]">
@@ -149,13 +149,13 @@ export default async function ClientPortalPage() {
         </h2>
         <ul className="space-y-1">
           <li className="flex items-center gap-2 py-1 text-sm text-[var(--text-primary)]">
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-success" />
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--success)]" />
             Your account is ready
           </li>
           <li className="flex items-center gap-2 py-1 text-sm text-[var(--text-primary)]">
             <span
               className={`h-1.5 w-1.5 shrink-0 rounded-full ${
-                clients.length > 0 ? "bg-success" : "bg-[var(--text-muted)]"
+                clients.length > 0 ? "bg-[var(--success)]" : "bg-[var(--text-muted)]"
               }`}
             />
             Click a client above to view their time records

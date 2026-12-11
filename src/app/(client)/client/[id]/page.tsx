@@ -134,7 +134,7 @@ export default async function ClientPortalDetailPage({
     <div className="space-y-6">
       <Link
         href="/client"
-        className="text-sm text-[var(--text-secondary)] hover:text-accent inline-block"
+        className="text-sm text-[var(--text-secondary)] hover:text-[var(--accent-text)] inline-block"
       >
         ← Back to clients
       </Link>
@@ -185,7 +185,7 @@ export default async function ClientPortalDetailPage({
                 {" · "}
                 <span
                   className={
-                    p.status === "active" ? "text-success" : "text-[var(--text-muted)]"
+                    p.status === "active" ? "text-[var(--success-text)]" : "text-[var(--text-muted)]"
                   }
                 >
                   {p.status}
@@ -268,14 +268,14 @@ export default async function ClientPortalDetailPage({
                       </td>
                       <td className="px-4 py-3 text-center">
                         {log.is_billable ? (
-                          <span className="text-success">Yes</span>
+                          <span className="text-[var(--success-text)]">Yes</span>
                         ) : (
                           <span className="text-[var(--text-muted)]">No</span>
                         )}
                       </td>
                       <td className="px-4 py-3 text-center">
                         {log.is_billed ? (
-                          <span className="text-indigo-400">Yes</span>
+                          <span className="text-[var(--accent-text)]">Yes</span>
                         ) : (
                           <span className="text-[var(--text-muted)]">No</span>
                         )}

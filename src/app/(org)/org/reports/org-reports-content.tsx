@@ -17,14 +17,14 @@ export function OrgReportsContent({
 
       {alerts.length > 0 && (
         <section className="mb-8">
-          <h2 className="mb-3 text-sm font-semibold uppercase text-amber-400">
+          <h2 className="mb-3 text-sm font-semibold uppercase text-[var(--warning-text)]">
             Retainer alerts
           </h2>
           <div className="space-y-2">
             {alerts.map((a) => (
               <div
                 key={a.projectId}
-                className="rounded-xl border border-amber-500/30 bg-amber-500/5 px-4 py-3 text-sm"
+                className="rounded-xl border border-[var(--warning-border)] bg-[var(--warning-bg)] px-4 py-3 text-sm"
               >
                 <span className="font-medium text-[var(--text-primary)]">
                   {a.clientName} · {a.projectName}
@@ -67,7 +67,7 @@ export function OrgReportsContent({
                     <td className="py-3 text-right font-mono">${r.cost.toFixed(2)}</td>
                     <td className="py-3 text-right font-mono">${r.revenue.toFixed(2)}</td>
                     <td
-                      className={`py-3 text-right font-mono ${r.margin >= 0 ? "text-emerald-400" : "text-red-400"}`}
+                      className={`py-3 text-right font-mono ${r.margin >= 0 ? "text-[var(--success-text)]" : "text-[var(--danger-text)]"}`}
                     >
                       ${r.margin.toFixed(2)}
                     </td>

@@ -20,7 +20,7 @@ function SubmitButton() {
     <button
       type="submit"
       disabled={pending}
-      className="px-4 py-2 bg-accent hover:bg-accent-hover text-white font-semibold rounded-lg disabled:opacity-50"
+      className="px-4 py-2 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-foreground)] font-semibold rounded-lg disabled:opacity-50"
     >
       {pending ? "Saving..." : "Save"}
     </button>
@@ -181,11 +181,11 @@ export function ProjectSlideOver({
                 );
               }}
               required
-              className="w-full px-3 py-2 bg-[var(--bg-app)] border border-[var(--border)] rounded-lg text-[var(--text-primary)] focus:ring-2 focus:ring-accent focus:border-transparent"
+              className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus:border-transparent"
               placeholder="Brand Refresh"
             />
             {duplicateWarn && (
-              <p className="mt-1 text-xs text-amber-400">
+              <p className="mt-1 text-xs text-[var(--warning-text)]">
                 Another project on this client already uses this name.
               </p>
             )}
@@ -215,7 +215,7 @@ export function ProjectSlideOver({
                   e.target.value === "fixed" ? "fixed" : "hourly"
                 )
               }
-              className="w-full px-3 py-2 bg-[var(--bg-app)] border border-[var(--border)] rounded-lg text-[var(--text-primary)] focus:ring-2 focus:ring-accent"
+              className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             >
               <option value="hourly">Hourly</option>
               <option value="fixed">Fixed</option>
@@ -234,11 +234,11 @@ export function ProjectSlideOver({
                 value={form.hourlyRate}
                 onChange={(e) => updateField("hourlyRate", e.target.value)}
                 placeholder="e.g. 85"
-                className="w-full px-3 py-2 bg-[var(--bg-app)] border border-[var(--border)] rounded-lg text-[var(--text-primary)]"
+                className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-[var(--text-primary)]"
               />
               <p className="mt-1 text-xs text-[var(--text-muted)]">
                 When set, this overrides the{" "}
-                <Link href="/services" className="text-accent hover:underline">
+                <Link href="/services" className="text-[var(--accent-text)] hover:underline">
                   service rate
                 </Link>
                 . Leave empty to use the service rate on each log.
@@ -262,7 +262,7 @@ export function ProjectSlideOver({
                   onChange={(e) =>
                     updateField("retainerAmount", e.target.value)
                   }
-                  className="w-full px-3 py-2 bg-[var(--bg-app)] border border-[var(--border)] rounded-lg text-[var(--text-primary)]"
+                  className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-[var(--text-primary)]"
                 />
               </div>
               <div>
@@ -277,7 +277,7 @@ export function ProjectSlideOver({
                   onChange={(e) =>
                     updateField("retainerHours", e.target.value)
                   }
-                  className="w-full px-3 py-2 bg-[var(--bg-app)] border border-[var(--border)] rounded-lg text-[var(--text-primary)]"
+                  className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-[var(--text-primary)]"
                 />
               </div>
             </div>
@@ -298,7 +298,7 @@ export function ProjectSlideOver({
               placeholder="e.g. 8.5"
               value={form.taxRate}
               onChange={(e) => updateField("taxRate", e.target.value)}
-              className="w-full px-3 py-2 bg-[var(--bg-app)] border border-[var(--border)] rounded-lg text-[var(--text-primary)]"
+              className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-[var(--text-primary)]"
             />
             <p className="mt-1 text-xs text-[var(--text-muted)]">
               Leave empty to use profile default
@@ -319,7 +319,7 @@ export function ProjectSlideOver({
                   aria-label="Agreed fee"
                   value={form.agreedFee}
                   onChange={(e) => updateField("agreedFee", e.target.value)}
-                  className="w-full px-3 py-2 bg-[var(--bg-app)] border border-[var(--border)] rounded-lg text-[var(--text-primary)]"
+                  className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-[var(--text-primary)]"
                 />
               </div>
               <div>
@@ -335,7 +335,7 @@ export function ProjectSlideOver({
                   onChange={(e) =>
                     updateField("estimatedHours", e.target.value)
                   }
-                  className="w-full px-3 py-2 bg-[var(--bg-app)] border border-[var(--border)] rounded-lg text-[var(--text-primary)]"
+                  className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-[var(--text-primary)]"
                 />
               </div>
             </div>
@@ -356,13 +356,13 @@ export function ProjectSlideOver({
                   e.target.value === "archived" ? "archived" : "active"
                 )
               }
-              className="w-full px-3 py-2 bg-[var(--bg-app)] border border-[var(--border)] rounded-lg text-[var(--text-primary)] focus:ring-2 focus:ring-accent"
+              className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             >
               <option value="active">Active</option>
               <option value="archived">Archived</option>
             </select>
           </div>
-          {error && <p className="text-sm text-red-400">{error}</p>}
+          {error && <p className="text-sm text-[var(--danger-text)]">{error}</p>}
         </div>
         <div className="flex shrink-0 justify-end gap-3 border-t border-[var(--border)] p-5">
           <button

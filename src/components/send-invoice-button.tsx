@@ -45,7 +45,7 @@ export function SendInvoiceButton({
 
   if (status === "paid") {
     return (
-      <span className="rounded-lg bg-success/20 px-4 py-2 text-sm font-semibold text-success">
+      <span className="rounded-lg bg-[var(--success-bg)] px-4 py-2 text-sm font-semibold text-[var(--success-text)]">
         Paid
       </span>
     );
@@ -61,8 +61,8 @@ export function SendInvoiceButton({
             rel="noopener noreferrer"
             className={
               status === "overdue"
-                ? "rounded-lg bg-amber-500/20 px-4 py-2 text-sm font-semibold text-amber-400 hover:bg-amber-500/30"
-                : "rounded-lg bg-success px-4 py-2 text-sm font-semibold text-white hover:bg-success/80"
+                ? "rounded-lg bg-[var(--warning-bg)] px-4 py-2 text-sm font-semibold text-[var(--warning-text)] hover:underline"
+                : "rounded-lg bg-[var(--success-solid)] px-4 py-2 text-sm font-semibold text-[var(--success-foreground)] hover:opacity-90"
             }
           >
             Pay Online
@@ -75,7 +75,7 @@ export function SendInvoiceButton({
           className={
             hasBeenEmailed
               ? "rounded-lg border border-[var(--border)] px-4 py-2 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--row-hover)] disabled:opacity-50"
-              : "rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white hover:bg-accent-hover disabled:opacity-50"
+              : "rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-foreground)] hover:bg-[var(--accent-hover)] disabled:opacity-50"
           }
         >
           {loading
@@ -90,7 +90,7 @@ export function SendInvoiceButton({
           <span
             className={
               status === "overdue"
-                ? "text-sm font-medium text-red-400"
+                ? "text-sm font-medium text-[var(--danger-text)]"
                 : "text-sm text-[var(--text-muted)]"
             }
           >
@@ -98,7 +98,7 @@ export function SendInvoiceButton({
           </span>
         )}
       </div>
-      {error && <p className="text-sm text-red-400">{error}</p>}
+      {error && <p className="text-sm text-[var(--danger-text)]">{error}</p>}
     </div>
   );
 }

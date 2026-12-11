@@ -29,7 +29,7 @@ const TB = ({
     onClick={onClick}
     title={title}
     className={`rounded px-2 py-1 text-xs font-semibold transition ${
-      active ? "bg-accent/30 text-accent" : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+      active ? "bg-[var(--accent-bg)] text-[var(--accent-text)]" : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
     }`}
   >
     {children}
@@ -53,7 +53,7 @@ export function RichTextEditor({
       TextAlign.configure({ types: ["heading", "paragraph"] }),
       Link.configure({
         openOnClick: false,
-        HTMLAttributes: { class: "text-accent underline", target: "_blank", rel: "noopener noreferrer" },
+        HTMLAttributes: { class: "text-[var(--accent-text)] underline", target: "_blank", rel: "noopener noreferrer" },
       }),
       Image.configure({ inline: false, allowBase64: true }),
       TableKit,

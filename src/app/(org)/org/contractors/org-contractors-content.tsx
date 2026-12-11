@@ -63,12 +63,12 @@ export function OrgContractorsContent({
           type="email"
           placeholder="contractor@email.com"
           required
-          className="flex-1 rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-sm"
+          className="flex-1 rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base"
         />
         <button
           type="submit"
           disabled={busy}
-          className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+          className="rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-foreground)] disabled:opacity-50"
         >
           {busy ? "Linking…" : "Link contractor"}
         </button>
@@ -93,7 +93,7 @@ export function OrgContractorsContent({
                 type="button"
                 disabled={unlinkingId === c.id}
                 onClick={() => handleRemove(c.id)}
-                className="flex-shrink-0 rounded-lg border border-red-500/40 px-3 py-1.5 text-xs font-semibold text-red-400 hover:bg-red-500/10 disabled:opacity-50"
+                className="flex-shrink-0 rounded-lg border border-[var(--danger-border)] px-3 py-1.5 text-xs font-semibold text-[var(--danger-text)] hover:bg-[var(--danger-bg)] disabled:opacity-50"
               >
                 {unlinkingId === c.id ? "Removing…" : "Remove"}
               </button>

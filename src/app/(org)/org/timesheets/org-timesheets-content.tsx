@@ -70,7 +70,7 @@ function ShareRow({
                 type="checkbox"
                 checked={Boolean(selected)}
                 onChange={() => onToggle?.(row.shareId)}
-                className="rounded border-[var(--border)]"
+                className="rounded border-[var(--border-control)]"
                 aria-label={`Select ${row.shareId}`}
               />
             ) : null}
@@ -89,13 +89,13 @@ function ShareRow({
             </div>
           ) : (
             <div>
-              <div className="text-amber-400/90">Unmapped</div>
+              <div className="text-[var(--warning-text)]">Unmapped</div>
               <div className="text-[10px] text-[var(--text-muted)]">
                 {row.clientName} / {row.projectName}
               </div>
               <Link
                 href="/org/assignments"
-                className="text-[10px] text-violet-400 hover:underline"
+                className="text-[10px] text-[var(--accent-text)] hover:underline"
               >
                 Assign on board →
               </Link>
@@ -118,7 +118,7 @@ function ShareRow({
               <button
                 type="button"
                 onClick={() => setApproving((v) => !v)}
-                className="rounded-md bg-emerald-600/20 px-2 py-1 text-xs font-semibold text-emerald-400"
+                className="rounded-md bg-[var(--success-bg)] px-2 py-1 text-xs font-semibold text-[var(--success-text)]"
               >
                 {approving ? "Cancel" : "Approve"}
               </button>
@@ -126,7 +126,7 @@ function ShareRow({
                 type="button"
                 disabled={busy}
                 onClick={() => review("reject")}
-                className="rounded-md bg-red-600/20 px-2 py-1 text-xs font-semibold text-red-400 disabled:opacity-50"
+                className="rounded-md bg-[var(--danger-bg)] px-2 py-1 text-xs font-semibold text-[var(--danger-text)] disabled:opacity-50"
               >
                 Reject
               </button>
@@ -147,7 +147,7 @@ function ShareRow({
                   value={costRate}
                   onChange={(e) => setCostRate(e.target.value)}
                   placeholder="Contractor cost"
-                  className="mt-1 block w-32 rounded-lg border border-[var(--border)] bg-[var(--bg-card)] px-2 py-1.5 text-sm"
+                  className="mt-1 block w-32 rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base"
                 />
               </label>
               <label className="text-xs text-[var(--text-secondary)]">
@@ -159,14 +159,14 @@ function ShareRow({
                   value={billRate}
                   onChange={(e) => setBillRate(e.target.value)}
                   placeholder="Client bill rate"
-                  className="mt-1 block w-32 rounded-lg border border-[var(--border)] bg-[var(--bg-card)] px-2 py-1.5 text-sm"
+                  className="mt-1 block w-32 rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base"
                 />
               </label>
               <button
                 type="button"
                 disabled={busy}
                 onClick={() => review("approve")}
-                className="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-50"
+                className="rounded-lg bg-[var(--success-solid)] px-3 py-1.5 text-xs font-semibold text-[var(--success-foreground)] disabled:opacity-50"
               >
                 {busy ? "Saving…" : "Confirm approve"}
               </button>
@@ -224,7 +224,7 @@ function TimesheetTable({
                   type="checkbox"
                   checked={allSelected}
                   onChange={(e) => onToggleAll?.(selectableIds, e.target.checked)}
-                  className="rounded border-[var(--border)]"
+                  className="rounded border-[var(--border-control)]"
                   aria-label="Select all pending"
                 />
               </th>
@@ -316,21 +316,21 @@ export function OrgTimesheetsContent({
       <h1 className="mb-2 text-2xl font-bold text-[var(--text-primary)]">Timesheets</h1>
       <p className="mb-6 text-sm text-[var(--text-secondary)]">
         Approve or reject contractor submissions here. Mapping on{" "}
-        <Link href="/org/assignments" className="text-violet-400 hover:underline">
+        <Link href="/org/assignments" className="text-[var(--accent-text)] hover:underline">
           Assignments
         </Link>{" "}
         is optional and improves rate defaults and reports.
       </p>
 
       {unmappedPending > 0 && (
-        <div className="mb-4 rounded-xl border border-amber-500/30 bg-amber-500/5 px-4 py-3 text-sm text-amber-200">
+        <div className="mb-4 rounded-xl border border-[var(--warning-border)] bg-[var(--warning-bg)] px-4 py-3 text-sm text-[var(--warning-text)]">
           {unmappedPending} pending submission{unmappedPending === 1 ? "" : "s"} not mapped to an
           end-client project yet.
         </div>
       )}
 
       {pending.length > 0 && (
-        <div className="mb-4 flex flex-wrap items-center gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/5 px-4 py-3">
+        <div className="mb-4 flex flex-wrap items-center gap-3 rounded-xl border border-[var(--success-border)] bg-[var(--success-bg)] px-4 py-3">
           <span className="text-sm text-[var(--text-primary)]">
             {selectedCount === 0
               ? "Select pending rows to bulk approve"
@@ -340,7 +340,7 @@ export function OrgTimesheetsContent({
             type="button"
             disabled={busy || selectedCount === 0}
             onClick={() => bulk("approve")}
-            className="rounded-lg bg-emerald-600 px-3 py-1.5 text-sm font-semibold text-white disabled:opacity-50"
+            className="rounded-lg bg-[var(--success-solid)] px-3 py-1.5 text-sm font-semibold text-[var(--success-foreground)] disabled:opacity-50"
           >
             {busy ? "Working…" : "Bulk approve"}
           </button>
@@ -348,7 +348,7 @@ export function OrgTimesheetsContent({
             type="button"
             disabled={busy || selectedCount === 0}
             onClick={() => bulk("reject")}
-            className="rounded-lg bg-red-600/80 px-3 py-1.5 text-sm font-semibold text-white disabled:opacity-50"
+            className="rounded-lg bg-[var(--red)] px-3 py-1.5 text-sm font-semibold text-white disabled:opacity-50"
           >
             Bulk reject
           </button>
@@ -363,7 +363,7 @@ export function OrgTimesheetsContent({
             </button>
           )}
           {selectedUnmapped > 0 && (
-            <span className="text-xs text-amber-300">
+            <span className="text-xs text-[var(--warning-text)]">
               {selectedUnmapped} unmapped — rates may be incomplete
             </span>
           )}

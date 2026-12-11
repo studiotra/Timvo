@@ -38,14 +38,14 @@ export function SubmitToOrgBar({
   }
 
   return (
-    <div className="mb-4 flex flex-wrap items-center gap-3 rounded-xl border border-violet-500/30 bg-violet-500/5 px-4 py-3">
+    <div className="mb-4 flex flex-wrap items-center gap-3 rounded-xl border border-[var(--accent-border)] bg-[var(--accent-bg)] px-4 py-3">
       <span className="text-sm font-medium text-[var(--text-primary)]">
         Submit to organization
       </span>
       <select
         value={orgId}
         onChange={(e) => setOrgId(e.target.value)}
-        className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] px-3 py-1.5 text-sm"
+        className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-1.5 text-base"
       >
         {organizations.map((o) => (
           <option key={o.id} value={o.id}>
@@ -57,7 +57,7 @@ export function SubmitToOrgBar({
         type="button"
         disabled={busy || selectedLogIds.length === 0}
         onClick={handleSubmit}
-        className="rounded-lg bg-violet-600 px-3 py-1.5 text-sm font-semibold text-white disabled:opacity-50"
+        className="rounded-lg bg-[var(--accent)] px-3 py-1.5 text-sm font-semibold text-[var(--accent-foreground)] disabled:opacity-50"
       >
         {busy
           ? "Submitting…"

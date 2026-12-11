@@ -69,7 +69,7 @@ export function AppShell({ children, logoUrl, displayName = "?" }: AppShellProps
       {/* Mobile overlay */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black/50 md:hidden"
+          className="fixed inset-0 z-40 bg-[var(--scrim)] md:hidden"
           onClick={() => setSidebarOpen(false)}
           aria-hidden="true"
         />
@@ -90,7 +90,7 @@ export function AppShell({ children, logoUrl, displayName = "?" }: AppShellProps
           </Link>
           <button
             onClick={() => setSidebarOpen(false)}
-            className="rounded-lg p-2 text-[var(--text-secondary)] hover:bg-white/5 md:hidden"
+            className="rounded-lg p-2 text-[var(--text-secondary)] hover:bg-[var(--row-hover)] md:hidden"
             aria-label="Close menu"
           >
             <X className="h-5 w-5" />
@@ -114,12 +114,12 @@ export function AppShell({ children, logoUrl, displayName = "?" }: AppShellProps
                   className={cn(
                     "relative flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] font-medium transition-all",
                     isActive
-                      ? "bg-indigo-500/12 text-[var(--accent-text)]"
+                      ? "bg-[var(--accent-bg)] text-[var(--accent-text)]"
                       : "text-[var(--text-secondary)] hover:bg-[var(--row-hover)] hover:text-[var(--text-primary)]"
                   )}
                 >
                   {isActive && (
-                    <span className="absolute left-0 top-1/2 h-5 w-0.5 -translate-y-1/2 rounded-r bg-accent" />
+                    <span className="absolute left-0 top-1/2 h-5 w-0.5 -translate-y-1/2 rounded-r bg-[var(--accent)]" />
                   )}
                   <span className="w-[18px] text-center text-[15px]">{icon}</span>
                   {t(labelKey)}
@@ -146,7 +146,7 @@ export function AppShell({ children, logoUrl, displayName = "?" }: AppShellProps
           <div className="flex min-w-0 items-center gap-2">
             <button
               onClick={() => setSidebarOpen(true)}
-              className="flex-shrink-0 rounded-lg p-2 text-[var(--text-secondary)] hover:bg-white/5 md:hidden"
+              className="flex-shrink-0 rounded-lg p-2 text-[var(--text-secondary)] hover:bg-[var(--row-hover)] md:hidden"
               aria-label="Open menu"
             >
               <Menu className="h-5 w-5" />
@@ -167,7 +167,7 @@ export function AppShell({ children, logoUrl, displayName = "?" }: AppShellProps
               {today}
             </span>
             <ThemeToggle />
-            <Link href="/settings" className="flex-shrink-0 rounded-full ring-2 ring-transparent hover:ring-indigo-500/40 transition-all">
+            <Link href="/settings" className="flex-shrink-0 rounded-full ring-2 ring-transparent hover:ring-[var(--accent-border)] transition-all">
               {logoUrl ? (
                 <div className="relative h-8 w-8 overflow-hidden rounded-full">
                   <Image
@@ -179,7 +179,7 @@ export function AppShell({ children, logoUrl, displayName = "?" }: AppShellProps
                   />
                 </div>
               ) : (
-                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-accent to-pink-500 text-[13px] font-bold text-white">
+                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[var(--accent)] to-pink-500 text-[13px] font-bold text-[var(--accent-foreground)]">
                   {displayName
                     .split(/\s+/)
                     .map((w) => w[0])

@@ -10,7 +10,7 @@ export default async function OrgDashboardPage() {
 
   return (
     <div>
-      <div className="mb-8 rounded-2xl border border-[var(--border)] bg-gradient-to-br from-violet-500/10 to-indigo-600/5 px-8 py-6">
+      <div className="mb-8 rounded-2xl border border-[var(--border)] bg-[var(--accent-bg)] px-8 py-6">
         <h1 className="text-2xl font-bold text-[var(--text-primary)]">
           {stats.orgName || "Organization"}
         </h1>
@@ -41,7 +41,7 @@ export default async function OrgDashboardPage() {
       <div className="grid gap-4 md:grid-cols-3">
         <Link
           href="/org/clients"
-          className="rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-5 transition-colors hover:border-accent/40"
+          className="rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-5 transition-colors hover:border-[var(--accent-border)]"
         >
           <h2 className="font-semibold text-[var(--text-primary)]">Manage clients</h2>
           <p className="mt-1 text-sm text-[var(--text-secondary)]">
@@ -50,7 +50,7 @@ export default async function OrgDashboardPage() {
         </Link>
         <Link
           href="/org/timesheets"
-          className="rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-5 transition-colors hover:border-accent/40"
+          className="rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-5 transition-colors hover:border-[var(--accent-border)]"
         >
           <h2 className="font-semibold text-[var(--text-primary)]">Review timesheets</h2>
           <p className="mt-1 text-sm text-[var(--text-secondary)]">
@@ -61,7 +61,7 @@ export default async function OrgDashboardPage() {
         </Link>
         <Link
           href="/org/reports"
-          className="rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-5 transition-colors hover:border-accent/40"
+          className="rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-5 transition-colors hover:border-[var(--accent-border)]"
         >
           <h2 className="font-semibold text-[var(--text-primary)]">Reports & retainers</h2>
           <p className="mt-1 text-sm text-[var(--text-secondary)]">
@@ -73,8 +73,8 @@ export default async function OrgDashboardPage() {
       </div>
 
       {alerts.length > 0 && (
-        <div className="mt-8 rounded-xl border border-amber-500/30 bg-amber-500/5 p-4">
-          <h2 className="text-sm font-semibold text-amber-400 mb-2">Retainer alerts</h2>
+        <div className="mt-8 rounded-xl border border-[var(--warning-border)] bg-[var(--warning-bg)] p-4">
+          <h2 className="text-sm font-semibold text-[var(--warning-text)] mb-2">Retainer alerts</h2>
           <ul className="space-y-1 text-sm text-[var(--text-secondary)]">
             {alerts.slice(0, 5).map((a) => (
               <li key={a.projectId}>
@@ -82,7 +82,7 @@ export default async function OrgDashboardPage() {
               </li>
             ))}
           </ul>
-          <Link href="/org/reports" className="mt-2 inline-block text-xs text-accent hover:underline">
+          <Link href="/org/reports" className="mt-2 inline-block text-xs text-[var(--accent-text)] hover:underline">
             View all reports →
           </Link>
         </div>

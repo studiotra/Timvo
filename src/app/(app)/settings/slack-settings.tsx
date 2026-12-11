@@ -51,15 +51,15 @@ export function SlackSettings({
           .
         </p>
         {status === "connected" && (
-          <p className="text-sm text-emerald-400">
+          <p className="text-sm text-[var(--success-text)]">
             Slack connected. Check your Slack DMs for a welcome message from Timvo.
           </p>
         )}
         {status === "error" && (
-          <p className="text-sm text-red-400">Couldn’t connect Slack. Try again.</p>
+          <p className="text-sm text-[var(--danger-text)]">Couldn’t connect Slack. Try again.</p>
         )}
         {status === "not_configured" && (
-          <p className="text-sm text-red-400">
+          <p className="text-sm text-[var(--danger-text)]">
             Slack env vars are missing. Add SLACK_CLIENT_ID, SLACK_CLIENT_SECRET, and
             SLACK_SIGNING_SECRET.
           </p>
@@ -86,7 +86,7 @@ export function SlackSettings({
         ) : configured ? (
           <a
             href={oauthHref}
-            className="inline-flex rounded-lg bg-accent px-4 py-2 text-[13px] font-semibold text-white hover:bg-accent-hover"
+            className="inline-flex rounded-lg bg-[var(--accent)] px-4 py-2 text-[13px] font-semibold text-[var(--accent-foreground)] hover:bg-[var(--accent-hover)]"
           >
             Connect Slack
           </a>
@@ -95,7 +95,7 @@ export function SlackSettings({
             Slack isn’t configured on this server yet.
           </p>
         )}
-        {error && <p className="text-sm text-red-400">{error}</p>}
+        {error && <p className="text-sm text-[var(--danger-text)]">{error}</p>}
       </div>
     </section>
   );

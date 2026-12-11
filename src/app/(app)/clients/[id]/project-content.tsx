@@ -41,7 +41,7 @@ function projectRateLabel(project: ProjectListItem): ReactNode {
       Hourly · rates from{" "}
       <Link
         href="/services"
-        className="text-accent hover:underline"
+        className="text-[var(--accent-text)] hover:underline"
         onClick={(e) => e.stopPropagation()}
       >
         Services
@@ -186,7 +186,7 @@ export function ProjectContent({
           </button>
           <button
             onClick={openAdd}
-            className="w-fit rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white hover:bg-accent-hover"
+            className="w-fit rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-foreground)] hover:bg-[var(--accent-hover)]"
           >
             Add Project
           </button>
@@ -274,7 +274,7 @@ export function ProjectContent({
             </p>
             <button
               onClick={openAdd}
-              className="rounded-lg bg-accent px-5 py-2.5 font-semibold text-white transition-colors hover:bg-accent-hover"
+              className="rounded-lg bg-[var(--accent)] px-5 py-2.5 font-semibold text-[var(--accent-foreground)] transition-colors hover:bg-[var(--accent-hover)]"
             >
               + Add Project
             </button>
@@ -294,7 +294,7 @@ export function ProjectContent({
                     setStatusFilter(e.target.value as StatusFilter)
                   }
                   aria-label="Filter by status"
-                  className="rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-1.5 text-sm text-[var(--text-primary)]"
+                  className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-1.5 text-base text-[var(--text-primary)]"
                 >
                   <option value="active">Active</option>
                   <option value="archived">Archived</option>
@@ -304,7 +304,7 @@ export function ProjectContent({
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as SortOption)}
                   aria-label="Sort projects"
-                  className="rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-1.5 text-sm text-[var(--text-primary)]"
+                  className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-1.5 text-base text-[var(--text-primary)]"
                 >
                   <option value="name-asc">Name A–Z</option>
                   <option value="name-desc">Name Z–A</option>
@@ -343,7 +343,7 @@ export function ProjectContent({
                           <span
                             className={
                               project.status === "active"
-                                ? "text-success"
+                                ? "text-[var(--success-text)]"
                                 : "text-[var(--text-muted)]"
                             }
                           >
@@ -352,7 +352,7 @@ export function ProjectContent({
                           {(() => {
                             const rate = effectiveRatesByProject.get(project.id);
                             return rate?.effectiveRate != null ? (
-                              <span className="ml-2 text-emerald-400">
+                              <span className="ml-2 text-[var(--success-text)]">
                                 · ${rate.effectiveRate.toFixed(0)}/hr effective
                               </span>
                             ) : null;
@@ -368,14 +368,14 @@ export function ProjectContent({
                         <button
                           type="button"
                           onClick={() => openEdit(project)}
-                          className="text-sm text-accent hover:underline"
+                          className="text-sm text-[var(--accent-text)] hover:underline"
                         >
                           Edit
                         </button>
                         <button
                           type="button"
                           onClick={() => handleDelete(project.id)}
-                          className="text-sm text-red-400 hover:underline"
+                          className="text-sm text-[var(--danger-text)] hover:underline"
                         >
                           Delete
                         </button>

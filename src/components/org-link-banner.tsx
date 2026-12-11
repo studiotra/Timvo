@@ -41,7 +41,7 @@ export function OrgLinkBanner({ links }: { links: UnacknowledgedOrgLink[] }) {
         return (
           <div
             key={link.linkId}
-            className="flex flex-col gap-3 rounded-xl border border-indigo-500/30 bg-indigo-500/10 px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
+            className="flex flex-col gap-3 rounded-xl border border-[var(--accent-border)] bg-[var(--accent-bg)] px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
           >
             <p className="text-sm text-[var(--text-primary)]">
               <strong>{link.organizationName}</strong> linked your account. You can submit
@@ -60,7 +60,7 @@ export function OrgLinkBanner({ links }: { links: UnacknowledgedOrgLink[] }) {
                 type="button"
                 disabled={busy}
                 onClick={() => dismiss(link.linkId)}
-                className="rounded-lg bg-accent px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-50"
+                className="rounded-lg bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-foreground)] disabled:opacity-50"
               >
                 Got it
               </button>

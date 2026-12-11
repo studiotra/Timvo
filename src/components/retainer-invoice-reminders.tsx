@@ -71,13 +71,13 @@ export function RetainerInvoiceReminders() {
         return (
           <div
             key={item.id}
-            className="flex flex-col gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
+            className="flex flex-col gap-3 rounded-xl border border-[var(--warning-border)] bg-[var(--warning-bg)] px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
           >
             <p className="text-sm text-[var(--text-primary)]">{reminderCopy(item)}</p>
             <div className="flex flex-shrink-0 gap-2">
               <Link
                 href={href}
-                className="rounded-lg bg-accent px-3 py-1.5 text-xs font-semibold text-white"
+                className="rounded-lg bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-foreground)]"
               >
                 {action}
               </Link>

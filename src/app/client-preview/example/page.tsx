@@ -58,7 +58,7 @@ export default function ClientDetailPreviewPage() {
         <div className="space-y-6">
           <Link
             href="/client-preview"
-            className="text-sm text-[var(--text-secondary)] hover:text-accent inline-block"
+            className="text-sm text-[var(--text-secondary)] hover:text-[var(--accent-text)] inline-block"
           >
             ← Back to clients
           </Link>
@@ -102,7 +102,7 @@ export default function ClientDetailPreviewPage() {
                     · {p.billing_type}
                     {p.hourly_rate != null ? ` · $${p.hourly_rate}/hr` : ""}
                     {" · "}
-                    <span className="text-success">{p.status}</span>
+                    <span className="text-[var(--success-text)]">{p.status}</span>
                   </span>
                 </div>
               ))}
@@ -164,14 +164,14 @@ export default function ClientDetailPreviewPage() {
                         </td>
                         <td className="px-4 py-3 text-center">
                           {log.billable ? (
-                            <span className="text-success">Yes</span>
+                            <span className="text-[var(--success-text)]">Yes</span>
                           ) : (
                             <span className="text-[var(--text-muted)]">No</span>
                           )}
                         </td>
                         <td className="px-4 py-3 text-center">
                           {log.billed ? (
-                            <span className="text-indigo-400">Yes</span>
+                            <span className="text-[var(--accent-text)]">Yes</span>
                           ) : (
                             <span className="text-[var(--text-muted)]">No</span>
                           )}

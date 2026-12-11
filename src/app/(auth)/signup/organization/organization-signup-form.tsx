@@ -61,7 +61,7 @@ export function OrganizationSignupForm({
           <Link href="/welcome" className="inline-flex justify-center hover:opacity-90">
             <TimvoLogo variant="logo" surface="auto" height={40} priority />
           </Link>
-          <h1 className="mt-4 text-xl font-bold text-[var(--text-primary)] dark:text-white">Sign up as Agency</h1>
+          <h1 className="mt-4 text-xl font-bold text-[var(--text-primary)]">Sign up as Agency</h1>
           <p className="text-[var(--text-secondary)] text-sm mt-2">
             {contractorName
               ? `${contractorName} invited you to manage clients, contractors, and timesheets.`
@@ -72,25 +72,25 @@ export function OrganizationSignupForm({
         <div className="mb-6 grid grid-cols-2 gap-3">
           <Link
             href="/login?signup=contractor"
-            className="rounded-xl border border-[var(--border)] bg-[var(--bg-card)]/50 px-3 py-3 text-center transition hover:border-indigo-500/40"
+            className="rounded-xl border border-[var(--border)] bg-[var(--bg-card)]/50 px-3 py-3 text-center transition hover:border-[var(--accent-border)]"
           >
-            <p className="text-[14px] font-semibold text-[var(--text-primary)] dark:text-white">Contractor</p>
+            <p className="text-[14px] font-semibold text-[var(--text-primary)]">Contractor</p>
             <p className="mt-0.5 text-[10px] text-[var(--text-muted)]">Solo / freelancer</p>
           </Link>
-          <div className="rounded-xl border border-violet-500/50 bg-violet-500/15 px-3 py-3 text-center">
-            <p className="text-[14px] font-semibold text-[var(--text-primary)] dark:text-white">Agency</p>
-            <p className="mt-0.5 text-[10px] text-[var(--accent-text)] dark:text-violet-300">You&apos;re here</p>
+          <div className="rounded-xl border border-[var(--accent-border)] bg-[var(--accent-bg)] px-3 py-3 text-center">
+            <p className="text-[14px] font-semibold text-[var(--text-primary)]">Agency</p>
+            <p className="mt-0.5 text-[10px] text-[var(--accent-text)]">You&apos;re here</p>
           </div>
         </div>
         <div className="bg-[var(--bg-card)] border border-[var(--border)] rounded-xl p-6 shadow-xl">
           {inviteInvalid && (
-            <div className="mb-4 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-[var(--red)] dark:text-red-300">
+            <div className="mb-4 rounded-lg border border-[var(--danger-border)] bg-[var(--danger-bg)] px-3 py-2 text-sm text-[var(--red)]">
               This invite link is invalid or expired. You can still create an organization
               account; the contractor can link you later.
             </div>
           )}
           {inviteToken && (
-            <div className="mb-4 rounded-lg border border-indigo-500/30 bg-indigo-500/10 px-3 py-2 text-sm text-[var(--text-secondary)]">
+            <div className="mb-4 rounded-lg border border-[var(--accent-border)] bg-[var(--accent-bg)] px-3 py-2 text-sm text-[var(--text-secondary)]">
               After signup, you&apos;ll be linked to this contractor automatically.
             </div>
           )}
@@ -103,7 +103,7 @@ export function OrganizationSignupForm({
                 value={orgName}
                 onChange={(e) => setOrgName(e.target.value)}
                 required
-                className="w-full px-3 py-2 bg-charcoal border border-[var(--border)] rounded-lg text-white"
+                className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-[var(--text-primary)]"
                 placeholder="Agency name"
               />
             </div>
@@ -115,7 +115,7 @@ export function OrganizationSignupForm({
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 readOnly={emailLocked}
-                className="w-full px-3 py-2 bg-charcoal border border-[var(--border)] rounded-lg text-white read-only:opacity-80"
+                className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-[var(--text-primary)] read-only:opacity-80"
               />
             </div>
             <div>
@@ -126,27 +126,27 @@ export function OrganizationSignupForm({
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 minLength={6}
-                className="w-full px-3 py-2 bg-charcoal border border-[var(--border)] rounded-lg text-white"
+                className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-[var(--text-primary)]"
               />
             </div>
-            {error && <p className="text-sm text-red-400">{error}</p>}
+            {error && <p className="text-sm text-[var(--danger-text)]">{error}</p>}
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-2.5 bg-accent hover:bg-accent-hover text-white font-semibold rounded-lg disabled:opacity-50"
+              className="w-full py-2.5 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-foreground)] font-semibold rounded-lg disabled:opacity-50"
             >
               {loading ? "Creating…" : "Create agency account"}
             </button>
           </form>
           <p className="mt-4 text-center text-sm text-[var(--text-secondary)]">
             Freelancer or solo contractor?{" "}
-            <Link href="/login?signup=contractor" className="text-accent hover:underline font-medium">
+            <Link href="/login?signup=contractor" className="text-[var(--accent-text)] hover:underline font-medium">
               Sign up as Contractor
             </Link>
           </p>
         </div>
         <p className="mt-4 text-center text-sm text-[var(--text-muted)]">
-          <Link href="/guide?tab=agency" className="text-[var(--accent)] hover:underline dark:text-indigo-400">
+          <Link href="/guide?tab=agency" className="text-[var(--accent-text)] hover:underline">
             Agency setup guide
           </Link>
         </p>

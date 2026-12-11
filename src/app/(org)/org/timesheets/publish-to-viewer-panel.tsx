@@ -38,7 +38,7 @@ export function PublishToViewerPanel({
   }
 
   return (
-    <div className="mb-8 rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-4">
+    <div className="mb-8 rounded-xl border border-[var(--success-border)] bg-[var(--success-bg)] p-4">
       <h2 className="mb-2 text-sm font-semibold text-[var(--text-primary)]">
         Publish approved time to viewer portal
       </h2>
@@ -69,7 +69,7 @@ export function PublishToViewerPanel({
         <select
           value={clientId}
           onChange={(e) => setClientId(e.target.value)}
-          className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] px-3 py-1.5 text-sm"
+          className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-1.5 text-base"
         >
           {viewerClients.map((c) => (
             <option key={c.id} value={c.id}>
@@ -81,7 +81,7 @@ export function PublishToViewerPanel({
           type="button"
           disabled={busy}
           onClick={handlePublish}
-          className="rounded-lg bg-emerald-600 px-4 py-1.5 text-sm font-semibold text-white disabled:opacity-50"
+          className="rounded-lg bg-[var(--success-solid)] px-4 py-1.5 text-sm font-semibold text-[var(--success-foreground)] disabled:opacity-50"
         >
           {busy ? "Publishing…" : "Publish to viewer"}
         </button>

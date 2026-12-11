@@ -33,7 +33,7 @@ export function ClientPortalShell({
         {hasBusinessDashboard && (
           <Link
             href="/"
-            className="text-sm text-[var(--text-secondary)] hover:text-accent hover:underline"
+            className="text-sm text-[var(--text-secondary)] hover:text-[var(--accent-text)] hover:underline"
           >
             Business dashboard
           </Link>

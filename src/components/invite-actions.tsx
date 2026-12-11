@@ -39,7 +39,7 @@ export function InviteActions({ inviteId }: { inviteId: string }) {
         type="button"
         onClick={handleResend}
         disabled={loading}
-        className="text-xs text-accent hover:underline disabled:opacity-50"
+        className="text-xs text-[var(--accent-text)] hover:underline disabled:opacity-50"
       >
         Resend
       </button>

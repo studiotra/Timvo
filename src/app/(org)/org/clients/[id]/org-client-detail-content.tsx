@@ -62,7 +62,7 @@ export function OrgClientDetailContent({
 
   return (
     <div>
-      <Link href="/org/clients" className="text-sm text-[var(--text-secondary)] hover:text-accent">
+      <Link href="/org/clients" className="text-sm text-[var(--text-secondary)] hover:text-[var(--accent-text)]">
         ← Clients
       </Link>
       <div className="mt-4 mb-2 flex flex-wrap items-start justify-between gap-3">
@@ -113,11 +113,11 @@ export function OrgClientDetailContent({
               name="name"
               required
               placeholder="Project name"
-              className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base"
             />
             <select
               name="billing_type"
-              className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base"
             >
               <option value="hourly">Hourly</option>
               <option value="fixed">Fixed fee</option>
@@ -127,28 +127,28 @@ export function OrgClientDetailContent({
               type="number"
               step="0.01"
               placeholder="Bill rate ($/hr)"
-              className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base"
             />
             <input
               name="agreed_fee"
               type="number"
               step="0.01"
               placeholder="Agreed fee (fixed)"
-              className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base"
             />
             <input
               name="retainer_hours"
               type="number"
               step="0.1"
               placeholder="Retainer hours"
-              className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base"
             />
             <input
               name="retainer_amount"
               type="number"
               step="0.01"
               placeholder="Retainer amount ($)"
-              className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base"
             />
             <input
               name="alert_threshold_pct"
@@ -157,14 +157,14 @@ export function OrgClientDetailContent({
               max={100}
               defaultValue={80}
               placeholder="Alert at % of retainer"
-              className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base"
             />
           </div>
           <div className="border-t border-[var(--border)] p-5">
             <button
               type="submit"
               disabled={busy}
-              className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+              className="rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-foreground)] disabled:opacity-50"
             >
               Add project
             </button>
@@ -178,7 +178,7 @@ export function OrgClientDetailContent({
           <button
             type="button"
             onClick={() => setAddOpen(true)}
-            className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white"
+            className="rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-foreground)]"
           >
             Add project
           </button>
@@ -202,7 +202,7 @@ export function OrgClientDetailContent({
                   <div>
                     <Link
                       href={`/org/clients/${clientId}/projects/${p.id}`}
-                      className="font-semibold text-[var(--text-primary)] hover:text-accent"
+                      className="font-semibold text-[var(--text-primary)] hover:text-[var(--accent-text)]"
                     >
                       {p.name}
                     </Link>
@@ -219,7 +219,7 @@ export function OrgClientDetailContent({
                       <button
                         type="button"
                         onClick={() => setEditingId(editingId === p.id ? null : p.id)}
-                        className="text-xs font-semibold text-accent hover:underline"
+                        className="text-xs font-semibold text-[var(--accent-text)] hover:underline"
                       >
                         {editingId === p.id ? "Cancel" : "Edit"}
                       </button>
@@ -236,12 +236,12 @@ export function OrgClientDetailContent({
                       required
                       defaultValue={p.name}
                       placeholder="Project name"
-                      className="rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-sm"
+                      className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base"
                     />
                     <select
                       name="billing_type"
                       defaultValue={p.billing_type}
-                      className="rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-sm"
+                      className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base"
                     >
                       <option value="hourly">Hourly</option>
                       <option value="fixed">Fixed fee</option>
@@ -249,7 +249,7 @@ export function OrgClientDetailContent({
                     <select
                       name="status"
                       defaultValue={p.status}
-                      className="rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-sm"
+                      className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base"
                     >
                       <option value="active">Active</option>
                       <option value="archived">Archived</option>
@@ -260,7 +260,7 @@ export function OrgClientDetailContent({
                       step="0.01"
                       defaultValue={p.bill_rate ?? ""}
                       placeholder="Bill rate ($/hr)"
-                      className="rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-sm"
+                      className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base"
                     />
                     <input
                       name="agreed_fee"
@@ -268,7 +268,7 @@ export function OrgClientDetailContent({
                       step="0.01"
                       defaultValue={p.agreed_fee ?? ""}
                       placeholder="Agreed fee (fixed)"
-                      className="rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-sm"
+                      className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base"
                     />
                     <input
                       name="retainer_hours"
@@ -276,7 +276,7 @@ export function OrgClientDetailContent({
                       step="0.1"
                       defaultValue={p.retainer_hours ?? ""}
                       placeholder="Retainer hours"
-                      className="rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-sm"
+                      className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base"
                     />
                     <input
                       name="retainer_amount"
@@ -284,7 +284,7 @@ export function OrgClientDetailContent({
                       step="0.01"
                       defaultValue={p.retainer_amount ?? ""}
                       placeholder="Retainer amount ($)"
-                      className="rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-sm"
+                      className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base"
                     />
                     <input
                       name="alert_threshold_pct"
@@ -293,13 +293,13 @@ export function OrgClientDetailContent({
                       max={100}
                       defaultValue={p.alert_threshold_pct ?? 80}
                       placeholder="Alert at % of retainer"
-                      className="rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-sm"
+                      className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base"
                     />
                     <div className="sm:col-span-2">
                       <button
                         type="submit"
                         disabled={busy}
-                        className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+                        className="rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-foreground)] disabled:opacity-50"
                       >
                         Save project
                       </button>
@@ -310,7 +310,7 @@ export function OrgClientDetailContent({
                   <div className="mt-3">
                     <div className="mb-1 flex justify-between text-xs text-[var(--text-secondary)]">
                       <span>{p.usedHours.toFixed(1)}h used</span>
-                      <span className={pct >= (p.alert_threshold_pct ?? 80) ? "text-amber-400" : ""}>
+                      <span className={pct >= (p.alert_threshold_pct ?? 80) ? "text-[var(--warning-text)]" : ""}>
                         {pct}% of retainer
                       </span>
                     </div>
@@ -318,10 +318,10 @@ export function OrgClientDetailContent({
                       <div
                         className={`h-full rounded-full ${
                           pct >= 100
-                            ? "bg-red-500"
+                            ? "bg-[var(--red)]"
                             : pct >= (p.alert_threshold_pct ?? 80)
-                              ? "bg-amber-500"
-                              : "bg-emerald-500"
+                              ? "bg-[var(--amber)]"
+                              : "bg-[var(--success)]"
                         }`}
                         style={{ width: `${Math.min(pct, 100)}%` }}
                       />

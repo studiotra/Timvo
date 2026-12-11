@@ -57,7 +57,7 @@ export function OrgShell({ children, orgName, hasContractorDashboard }: OrgShell
     <div className="flex h-screen overflow-hidden bg-[var(--bg-app)]">
       {sidebarOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black/50 md:hidden"
+          className="fixed inset-0 z-40 bg-[var(--scrim)] md:hidden"
           onClick={() => setSidebarOpen(false)}
           aria-hidden="true"
         />
@@ -106,7 +106,7 @@ export function OrgShell({ children, orgName, hasContractorDashboard }: OrgShell
                 className={cn(
                   "flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors",
                   active
-                    ? "bg-accent/15 text-accent"
+                    ? "bg-[var(--accent-bg)] text-[var(--accent-text)]"
                     : "text-[var(--text-secondary)] hover:bg-[var(--row-hover)] hover:text-[var(--text-primary)]"
                 )}
               >

@@ -67,7 +67,7 @@ export function ProjectContractorsPanel({
           <button
             type="button"
             onClick={() => setOpen((value) => !value)}
-            className="text-xs font-semibold text-accent hover:underline"
+            className="text-xs font-semibold text-[var(--accent-text)] hover:underline"
           >
             {open ? "Close" : "Edit"}
           </button>
@@ -93,7 +93,7 @@ export function ProjectContractorsPanel({
                   type="button"
                   disabled={busy}
                   onClick={() => handleRemove(c.contractorUserId)}
-                  className="text-red-400 hover:text-red-300 disabled:opacity-50"
+                  className="text-[var(--danger-text)] hover:underline disabled:opacity-50"
                 >
                   Remove
                 </button>
@@ -116,7 +116,7 @@ export function ProjectContractorsPanel({
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="contractor@email.com"
                 required
-                className="min-w-[180px] flex-1 rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-2 py-1.5 text-xs"
+                className="min-w-[180px] flex-1 rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base"
               />
               <input
                 type="number"
@@ -125,7 +125,7 @@ export function ProjectContractorsPanel({
                 value={costRate}
                 onChange={(e) => setCostRate(e.target.value)}
                 placeholder="Cost $/hr"
-                className="w-24 rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-2 py-1.5 text-xs"
+                className="w-24 rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base"
               />
               <input
                 type="number"
@@ -134,7 +134,7 @@ export function ProjectContractorsPanel({
                 value={billRate}
                 onChange={(e) => setBillRate(e.target.value)}
                 placeholder="Bill $/hr"
-                className="w-24 rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-2 py-1.5 text-xs"
+                className="w-24 rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base"
               />
               <button
                 type="submit"

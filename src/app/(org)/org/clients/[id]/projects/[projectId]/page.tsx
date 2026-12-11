@@ -22,7 +22,7 @@ export default async function OrgProjectDetailPage({
     <div>
       <Link
         href={`/org/clients/${project.clientId}`}
-        className="text-sm text-[var(--text-secondary)] hover:text-accent"
+        className="text-sm text-[var(--text-secondary)] hover:text-[var(--accent-text)]"
       >
         ← {project.clientName}
       </Link>
@@ -42,7 +42,7 @@ export default async function OrgProjectDetailPage({
             <span>
               {project.usedHours.toFixed(1)}h used of {retainerHours}h
             </span>
-            <span className={usedPct >= alertAt ? "text-amber-400" : ""}>
+            <span className={usedPct >= alertAt ? "text-[var(--warning-text)]" : ""}>
               {usedPct}% of retainer
             </span>
           </div>
@@ -50,10 +50,10 @@ export default async function OrgProjectDetailPage({
             <div
               className={`h-full rounded-full ${
                 usedPct >= 100
-                  ? "bg-red-500"
+                  ? "bg-[var(--red)]"
                   : usedPct >= alertAt
-                    ? "bg-amber-500"
-                    : "bg-emerald-500"
+                    ? "bg-[var(--amber)]"
+                    : "bg-[var(--success)]"
               }`}
               style={{ width: `${Math.min(usedPct, 100)}%` }}
             />
@@ -94,7 +94,7 @@ export default async function OrgProjectDetailPage({
                         <span className="text-sm font-medium text-[var(--text-primary)]">
                           {task.name}
                           {task.serviceName && (
-                            <span className="ml-2 inline-flex rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-medium text-emerald-400">
+                            <span className="ml-2 inline-flex rounded-full bg-[var(--success-bg)] px-2 py-0.5 text-[10px] font-medium text-[var(--success-text)]">
                               {task.serviceName}
                             </span>
                           )}

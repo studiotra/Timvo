@@ -227,9 +227,9 @@ export function ProjectDetailContent({
   return (
     <>
       <nav className="text-sm text-[var(--text-secondary)] mb-4 flex items-center gap-1.5">
-        <Link href="/clients" className="hover:text-accent transition-colors">Clients</Link>
+        <Link href="/clients" className="hover:text-[var(--accent-text)] transition-colors">Clients</Link>
         <span>/</span>
-        <Link href={`/clients/${client.id}`} className="hover:text-accent transition-colors">{client.name}</Link>
+        <Link href={`/clients/${client.id}`} className="hover:text-[var(--accent-text)] transition-colors">{client.name}</Link>
         <span>/</span>
         <span className="text-[var(--text-primary)] font-medium">{project.name}</span>
       </nav>
@@ -249,7 +249,7 @@ export function ProjectDetailContent({
         <div className="flex flex-wrap gap-2 shrink-0">
           <button
             onClick={() => setManualLogOpen(true)}
-            className="px-4 py-2 bg-accent hover:bg-accent-hover text-white rounded-lg text-sm font-semibold"
+            className="px-4 py-2 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-foreground)] rounded-lg text-sm font-semibold"
           >
             Manual Log
           </button>
@@ -267,7 +267,7 @@ export function ProjectDetailContent({
           </button>
           <button
             onClick={handleDeleteProject}
-            className="px-4 py-2 border border-red-500/30 rounded-lg text-sm font-semibold text-red-400 hover:bg-red-500/10"
+            className="px-4 py-2 border border-[var(--danger-border)] rounded-lg text-sm font-semibold text-[var(--danger-text)] hover:bg-[var(--danger-bg)]"
           >
             Delete Project
           </button>
@@ -294,7 +294,7 @@ export function ProjectDetailContent({
                   : (
                     <>
                       From{" "}
-                      <Link href="/services" className="text-accent hover:underline">
+                      <Link href="/services" className="text-[var(--accent-text)] hover:underline">
                         Services
                       </Link>
                     </>
@@ -337,7 +337,7 @@ export function ProjectDetailContent({
             <dd
               className={
                 project.status === "active"
-                  ? "text-success capitalize"
+                  ? "text-[var(--success-text)] capitalize"
                   : "text-[var(--text-muted)] capitalize"
               }
             >
@@ -359,10 +359,10 @@ export function ProjectDetailContent({
             <div
               className={`h-full rounded-full transition-all ${
                 ((totalMinutes ?? 0) / 60) / Number(project.estimated_hours) >= 1
-                  ? "bg-red-500"
+                  ? "bg-[var(--red)]"
                   : ((totalMinutes ?? 0) / 60) / Number(project.estimated_hours) >= 0.8
-                    ? "bg-amber-500"
-                    : "bg-accent"
+                    ? "bg-[var(--amber)]"
+                    : "bg-[var(--accent)]"
               }`}
               style={{
                 width: `${Math.min(100, (((totalMinutes ?? 0) / 60) / Number(project.estimated_hours)) * 100)}%`,
@@ -464,14 +464,14 @@ export function ProjectDetailContent({
                         onKeyDown={(e) =>
                           e.key === "Enter" && handleUpdateTask()
                         }
-                        className="min-w-[120px] flex-1 rounded border border-[var(--border)] bg-[var(--bg-app)] px-2 py-1.5 text-sm"
+                        className="min-w-[120px] flex-1 rounded border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base"
                         placeholder="Task name"
                         aria-label="Task name"
                       />
                       <select
                         value={editingTaskServiceId}
                         onChange={(e) => setEditingTaskServiceId(e.target.value)}
-                        className="rounded border border-[var(--border)] bg-[var(--bg-app)] px-2 py-1.5 text-sm"
+                        className="rounded border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base"
                         aria-label="Service"
                       >
                         <option value="">Service</option>
@@ -484,7 +484,7 @@ export function ProjectDetailContent({
                           type="date"
                           value={editingTaskDueDate}
                           onChange={(e) => setEditingTaskDueDate(e.target.value)}
-                          className="rounded border border-[var(--border)] bg-[var(--bg-app)] px-2 py-1.5 text-sm"
+                          className="rounded border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base"
                           aria-label="Due date"
                         />
                       )}
@@ -492,7 +492,7 @@ export function ProjectDetailContent({
                         type="button"
                         onClick={handleUpdateTask}
                         disabled={savingTask}
-                        className="text-sm text-accent hover:underline disabled:opacity-50"
+                        className="text-sm text-[var(--accent-text)] hover:underline disabled:opacity-50"
                       >
                         {savingTask ? "Saving…" : "Save"}
                       </button>
@@ -513,7 +513,7 @@ export function ProjectDetailContent({
                             type="checkbox"
                             checked={!!task.isDone}
                             onChange={() => handleToggleDone(task)}
-                            className="h-4 w-4 shrink-0 rounded border-[var(--border)]"
+                            className="h-4 w-4 shrink-0 rounded border-[var(--border-control)]"
                             aria-label={
                               task.isDone
                                 ? `Mark "${task.name}" not done`
@@ -530,7 +530,7 @@ export function ProjectDetailContent({
                         >
                           {task.name}
                           {task.serviceName && (
-                            <span className="ml-2 inline-flex rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-medium text-emerald-400 no-underline">
+                            <span className="ml-2 inline-flex rounded-full bg-[var(--success-bg)] px-2 py-0.5 text-[10px] font-medium text-[var(--success-text)] no-underline">
                               {task.serviceName}
                             </span>
                           )}
@@ -571,7 +571,7 @@ export function ProjectDetailContent({
                           <button
                             type="button"
                             onClick={() => startEditTask(task)}
-                            className="text-xs text-accent hover:underline"
+                            className="text-xs text-[var(--accent-text)] hover:underline"
                           >
                             Edit
                           </button>
@@ -580,7 +580,7 @@ export function ProjectDetailContent({
                             onClick={() =>
                               handleDeleteTask(task.id, task.name)
                             }
-                            className="text-xs text-red-400 hover:underline"
+                            className="text-xs text-[var(--danger-text)] hover:underline"
                           >
                             Delete
                           </button>
@@ -618,7 +618,7 @@ export function ProjectDetailContent({
                               <button
                                 type="button"
                                 onClick={() => openEditLog(log)}
-                                className="text-xs text-accent hover:underline"
+                                className="text-xs text-[var(--accent-text)] hover:underline"
                               >
                                 Edit
                               </button>
@@ -628,7 +628,7 @@ export function ProjectDetailContent({
                                 disabled={
                                   !flags.canDelete || deletingLogId === log.id
                                 }
-                                className="text-xs text-red-400 hover:underline disabled:cursor-not-allowed disabled:opacity-50"
+                                className="text-xs text-[var(--danger-text)] hover:underline disabled:cursor-not-allowed disabled:opacity-50"
                                 title={
                                   log.is_billed
                                     ? "Cannot delete billed log"
@@ -651,7 +651,7 @@ export function ProjectDetailContent({
           <button
             type="button"
             onClick={() => setAddTaskOpen(true)}
-            className="text-sm text-accent hover:underline"
+            className="text-sm text-[var(--accent-text)] hover:underline"
           >
             + Add task
           </button>

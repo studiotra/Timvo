@@ -118,7 +118,7 @@ export function OrgClientActions({
             <button
               type="button"
               role="menuitem"
-              className="block w-full px-3 py-1.5 text-left text-sm text-red-400 hover:bg-[var(--bg-app)]"
+              className="block w-full px-3 py-1.5 text-left text-sm text-[var(--danger-text)] hover:bg-[var(--bg-app)]"
               onClick={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
@@ -136,7 +136,7 @@ export function OrgClientActions({
 
 export function ArchivedBadge() {
   return (
-    <span className="rounded bg-gray-500/10 px-2 py-0.5 text-[10px] font-bold uppercase text-gray-400">
+    <span className="rounded bg-[var(--status-draft-bg)] px-2 py-0.5 text-[10px] font-bold uppercase text-[var(--status-draft-text)]">
       Archived
     </span>
   );

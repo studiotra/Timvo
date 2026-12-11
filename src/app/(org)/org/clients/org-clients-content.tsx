@@ -58,7 +58,7 @@ export function OrgClientsContent({
             type="checkbox"
             checked={showArchived}
             onChange={(e) => setShowArchived(e.target.checked)}
-            className="h-3.5 w-3.5 rounded accent-accent"
+            className="h-3.5 w-3.5 rounded accent-[var(--accent)]"
           />
           Show archived{archivedCount > 0 ? ` (${archivedCount})` : ""}
         </label>
@@ -79,19 +79,19 @@ export function OrgClientsContent({
               onChange={(e) => setName(e.target.value)}
               placeholder="Client name"
               required
-              className="flex-1 rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-sm"
+              className="flex-1 rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base"
             />
             <input
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Email (optional)"
               type="email"
-              className="flex-1 rounded-lg border border-[var(--border)] bg-[var(--bg-app)] px-3 py-2 text-sm"
+              className="flex-1 rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base"
             />
             <button
               type="submit"
               disabled={busy}
-              className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+              className="rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-foreground)] disabled:opacity-50"
             >
               {busy ? "Adding…" : "Add client"}
             </button>
@@ -110,7 +110,7 @@ export function OrgClientsContent({
           {visible.map((c) => (
             <div
               key={c.id}
-              className="relative rounded-xl border border-[var(--border)] bg-[var(--bg-card)] transition-all hover:border-accent/50 hover:bg-accent/5"
+              className="relative rounded-xl border border-[var(--border)] bg-[var(--bg-card)] transition-all hover:border-[var(--accent-border)] hover:bg-[var(--accent-bg)]"
             >
               {canManage && (
                 <div className="absolute right-3 top-3">

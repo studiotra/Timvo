@@ -179,7 +179,7 @@ export function InvoicesContent({
       <button
         type="button"
         onClick={() => toggleSort(sort)}
-        className={`text-left text-[9px] font-bold uppercase tracking-wider text-gray-500 hover:text-[var(--text-primary)] sm:text-[10px] ${className}`}
+        className={`text-left text-[9px] font-bold uppercase tracking-wider text-[var(--text-muted)] hover:text-[var(--text-primary)] sm:text-[10px] ${className}`}
       >
         {label}
         {active ? (sortDir === "asc" ? " ↑" : " ↓") : ""}
@@ -190,14 +190,14 @@ export function InvoicesContent({
   return (
     <>
       <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
-        <div className="flex gap-1 overflow-x-auto rounded-[10px] border border-[var(--border)] bg-white/[0.03] p-1 sm:overflow-visible">
+        <div className="flex gap-1 overflow-x-auto rounded-[10px] border border-[var(--border)] bg-[var(--bg-inset)] p-1 sm:overflow-visible">
           {TABS.map((t) => (
             <button
               key={t}
               onClick={() => setActiveTab(t)}
               className={`shrink-0 rounded-lg px-3 py-1.5 text-[11px] font-semibold transition-all sm:px-4 sm:text-[12px] ${
                 activeTab === t
-                  ? "bg-indigo-500/15 text-[var(--accent-text)]"
+                  ? "bg-[var(--accent-bg)] text-[var(--accent-text)]"
                   : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
               }`}
             >
@@ -211,13 +211,13 @@ export function InvoicesContent({
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search client, project, number…"
           aria-label="Search invoices"
-          className="min-w-[160px] flex-1 rounded-lg border border-[var(--border)] bg-[var(--bg-card)] px-3 py-1.5 text-[12px] text-[var(--text-primary)] sm:max-w-[220px]"
+          className="min-w-[160px] flex-1 rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-1.5 text-base text-[var(--text-primary)] sm:max-w-[220px]"
         />
         <select
           value={yearFilter}
           onChange={(e) => setYearFilter(e.target.value)}
           aria-label="Filter by year"
-          className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] px-3 py-1.5 text-[12px] text-[var(--text-primary)]"
+          className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-1.5 text-base text-[var(--text-primary)]"
         >
           <option value="">All years</option>
           {years.map((y) => (
@@ -232,7 +232,7 @@ export function InvoicesContent({
             setClientFilter(e.target.value);
             setProjectFilter("");
           }}
-          className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] px-3 py-1.5 text-[12px] text-[var(--text-primary)]"
+          className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-1.5 text-base text-[var(--text-primary)]"
         >
           <option value="">All clients</option>
           {clients.map((c) => (
@@ -244,7 +244,7 @@ export function InvoicesContent({
         <select
           value={projectFilter}
           onChange={(e) => setProjectFilter(e.target.value)}
-          className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] px-3 py-1.5 text-[12px] text-[var(--text-primary)] disabled:opacity-50"
+          className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-1.5 text-base text-[var(--text-primary)] disabled:opacity-50"
           disabled={!clientFilter}
           title={!clientFilter ? "Select a client first" : undefined}
         >
@@ -257,7 +257,7 @@ export function InvoicesContent({
         </select>
         <button
           onClick={() => setInvoiceOpen(true)}
-          className="rounded-lg bg-gradient-to-r from-accent to-indigo-600 px-4 py-2.5 text-[12px] font-bold text-white shadow-lg shadow-indigo-500/35 transition-all hover:-translate-y-px hover:shadow-indigo-500/50"
+          className="rounded-lg bg-[var(--accent)] px-4 py-2.5 text-[12px] font-bold text-[var(--accent-foreground)] transition-all hover:-translate-y-px"
         >
           + New Invoice
         </button>
@@ -274,7 +274,7 @@ export function InvoicesContent({
             {activeTab === "All statuses" && !search && !yearFilter && (
               <button
                 onClick={() => setInvoiceOpen(true)}
-                className="rounded-lg bg-accent px-5 py-2.5 font-semibold text-white transition-colors hover:bg-accent-hover"
+                className="rounded-lg bg-[var(--accent)] px-5 py-2.5 font-semibold text-[var(--accent-foreground)] transition-colors hover:bg-[var(--accent-hover)]"
               >
                 Create Invoice
               </button>
@@ -282,7 +282,7 @@ export function InvoicesContent({
           </div>
         ) : (
           <>
-            <div className="flex gap-2 border-b border-white/5 px-3 py-2 sm:gap-3 sm:px-5 sm:py-3">
+            <div className="flex gap-2 border-b border-[var(--divider)] px-3 py-2 sm:gap-3 sm:px-5 sm:py-3">
               <SortHeader label="No." sort="number" className="w-[70px] shrink-0 sm:w-[90px]" />
               <SortHeader label="Client" sort="client" className="min-w-0 flex-1" />
               <SortHeader
@@ -310,9 +310,9 @@ export function InvoicesContent({
               <Link
                 key={inv.id}
                 href={`/invoices/${inv.id}`}
-                className="flex items-center gap-2 border-b border-white/5 px-3 py-2 transition-colors last:border-0 hover:bg-[var(--row-hover)] sm:gap-3 sm:px-5 sm:py-3"
+                className="flex items-center gap-2 border-b border-[var(--divider)] px-3 py-2 transition-colors last:border-0 hover:bg-[var(--row-hover)] sm:gap-3 sm:px-5 sm:py-3"
               >
-                <span className="min-w-[70px] font-mono text-[10px] font-semibold text-accent sm:min-w-[90px] sm:text-[11px]">
+                <span className="min-w-[70px] font-mono text-[10px] font-semibold text-[var(--accent-text)] sm:min-w-[90px] sm:text-[11px]">
                   {invoiceNumberLabel(invoicePrefix, inv.invoice_number)}
                 </span>
                 <span className="min-w-0 flex-1 truncate text-[11px] font-medium text-[var(--text-primary)] sm:text-[12px]">
