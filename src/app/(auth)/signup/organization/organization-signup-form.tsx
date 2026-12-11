@@ -103,7 +103,7 @@ export function OrganizationSignupForm({
                 value={orgName}
                 onChange={(e) => setOrgName(e.target.value)}
                 required
-                className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-[var(--text-primary)]"
+                className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-base pointer-fine:text-sm text-[var(--text-primary)]"
                 placeholder="Agency name"
               />
             </div>
@@ -115,7 +115,7 @@ export function OrganizationSignupForm({
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 readOnly={emailLocked}
-                className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-[var(--text-primary)] read-only:opacity-80"
+                className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-base pointer-fine:text-sm text-[var(--text-primary)] read-only:opacity-80"
               />
             </div>
             <div>
@@ -126,7 +126,7 @@ export function OrganizationSignupForm({
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 minLength={6}
-                className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-[var(--text-primary)]"
+                className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-base pointer-fine:text-sm text-[var(--text-primary)]"
               />
             </div>
             {error && <p className="text-sm text-[var(--danger-text)]">{error}</p>}

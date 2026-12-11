@@ -75,7 +75,7 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
           <select
             name="timezone"
             defaultValue={profile?.timezone ?? "America/New_York"}
-            className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-[13px] text-[var(--text-primary)]"
+            className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm text-[var(--text-primary)]"
           >
             {timezones.map((tz) => (
               <option key={tz} value={tz}>
@@ -91,7 +91,7 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
           <select
             name="locale"
             defaultValue={profile?.locale ?? "en"}
-            className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-[13px] text-[var(--text-primary)]"
+            className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm text-[var(--text-primary)]"
           >
             {LOCALE_OPTIONS.map((opt) => (
               <option key={opt.value} value={opt.value}>
@@ -116,7 +116,7 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
               type="text"
               placeholder="Your name"
               defaultValue={profile?.full_name ?? ""}
-              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
             />
           </div>
           <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
@@ -128,7 +128,7 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
               type="url"
               placeholder="https://..."
               defaultValue={profile?.logo_url ?? ""}
-              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
             />
             {profile?.logo_url && (
               <Image
@@ -150,7 +150,7 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
               type="text"
               placeholder="Your Business Name"
               defaultValue={profile?.business_name ?? ""}
-              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
             />
           </div>
           <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
@@ -162,7 +162,7 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
               type="tel"
               placeholder="+1 (555) 123-4567"
               defaultValue={profile?.phone_number ?? ""}
-              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
             />
           </div>
           <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
@@ -174,7 +174,7 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
               rows={3}
               placeholder="Street, City, State, ZIP"
               defaultValue={profile?.address ?? ""}
-              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
             />
           </div>
         </div>
@@ -194,7 +194,7 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
               type="text"
               placeholder="e.g. Chase, Wells Fargo"
               defaultValue={profile?.bank_name ?? ""}
-              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
             />
           </div>
           <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
@@ -207,7 +207,7 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
               placeholder="••••1234"
               maxLength={4}
               defaultValue={profile?.bank_account ?? ""}
-              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 font-mono text-base pointer-fine:text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 font-mono text-base pointer-fine:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
             />
           </div>
           <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
@@ -219,7 +219,7 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
               type="text"
               placeholder="9 digits"
               defaultValue={profile?.bank_routing ?? ""}
-              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 font-mono text-base pointer-fine:text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 font-mono text-base pointer-fine:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
             />
           </div>
         </div>
@@ -242,7 +242,7 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
               step="0.01"
               placeholder="0"
               defaultValue={profile?.tax_rate ?? 0}
-              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 font-mono text-base pointer-fine:text-[13px] text-[var(--text-primary)]"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 font-mono text-base pointer-fine:text-sm text-[var(--text-primary)]"
             />
           </div>
           <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
@@ -254,7 +254,7 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
               type="text"
               placeholder="EIN or VAT number"
               defaultValue={profile?.tax_id ?? ""}
-              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
             />
           </div>
         </div>
@@ -276,7 +276,7 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
               max="365"
               placeholder="30"
               defaultValue={profile?.default_due_days ?? 30}
-              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 font-mono text-base pointer-fine:text-[13px] text-[var(--text-primary)]"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 font-mono text-base pointer-fine:text-sm text-[var(--text-primary)]"
             />
           </div>
           <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
@@ -288,7 +288,7 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
               rows={2}
               placeholder="e.g. Thank you for your business"
               defaultValue={profile?.default_invoice_footer ?? ""}
-              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
             />
           </div>
           <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
@@ -300,7 +300,7 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
               rows={4}
               placeholder="Payment is due within 30 days. Late payments may incur fees."
               defaultValue={profile?.default_invoice_terms ?? ""}
-              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
             />
           </div>
           <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
@@ -310,7 +310,7 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
             <select
               name="default_currency"
               defaultValue={profile?.default_currency ?? "USD"}
-              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-[13px] text-[var(--text-primary)]"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm text-[var(--text-primary)]"
             >
               {CURRENCIES.map((c) => (
                 <option key={c} value={c}>
@@ -328,7 +328,7 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
               type="text"
               placeholder="INV-"
               defaultValue={profile?.invoice_prefix ?? "INV-"}
-              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 font-mono text-base pointer-fine:text-[13px] text-[var(--text-primary)]"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 font-mono text-base pointer-fine:text-sm text-[var(--text-primary)]"
             />
           </div>
           <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-4">
@@ -342,7 +342,7 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
               step="0.01"
               placeholder="e.g. 150"
               defaultValue={profile?.target_hourly_rate ?? ""}
-              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 font-mono text-base pointer-fine:text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 font-mono text-base pointer-fine:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
             />
             <p className="mt-1 text-xs text-[var(--text-muted)]">For effective rate comparison</p>
           </div>
@@ -357,7 +357,7 @@ export function SettingsForm({ profile }: { profile: Profile | null }) {
               step="1"
               placeholder="e.g. 120000"
               defaultValue={profile?.annual_income_goal ?? ""}
-              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 font-mono text-base pointer-fine:text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 font-mono text-base pointer-fine:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
             />
             <p className="mt-1 text-sm text-[var(--text-muted)]">Used for projection vs target</p>
           </div>

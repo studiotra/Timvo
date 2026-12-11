@@ -93,7 +93,7 @@ export function AcceptInviteForm({ token, email, clientName }: Props) {
             type="email"
             value={email}
             readOnly
-            className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-[var(--text-primary)] opacity-80 cursor-not-allowed"
+            className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-base pointer-fine:text-sm text-[var(--text-primary)] opacity-80 cursor-not-allowed"
           />
           <p className="text-xs text-[var(--text-muted)] mt-1">
             Invite sent for {clientName}
@@ -110,7 +110,7 @@ export function AcceptInviteForm({ token, email, clientName }: Props) {
             onChange={(e) => setPassword(e.target.value)}
             required
             minLength={6}
-            className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus:border-transparent"
+            className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-base pointer-fine:text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus:border-transparent"
             placeholder="••••••••"
           />
         </div>

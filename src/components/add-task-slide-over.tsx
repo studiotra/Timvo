@@ -115,7 +115,7 @@ export function AddTaskSlideOver({
               value={taskName}
               onChange={(e) => setTaskName(e.target.value)}
               placeholder="e.g. Logo concepts"
-              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
               required
             />
           </div>
@@ -126,7 +126,7 @@ export function AddTaskSlideOver({
             <select
               value={serviceId}
               onChange={(e) => setServiceId(e.target.value)}
-              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
               required
             >
               <option value="">Select service</option>
@@ -151,7 +151,7 @@ export function AddTaskSlideOver({
                   type="date"
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
-                  className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                  className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                 />
               </div>
               <div>
@@ -164,7 +164,7 @@ export function AddTaskSlideOver({
                     value={startTime}
                     onChange={(e) => setStartTime(e.target.value)}
                     aria-label="Start time"
-                    className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 font-mono text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                    className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 font-mono text-base pointer-fine:text-sm text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                   />
                   <span className="text-[var(--text-muted)]">–</span>
                   <input
@@ -172,7 +172,7 @@ export function AddTaskSlideOver({
                     value={endTime}
                     onChange={(e) => setEndTime(e.target.value)}
                     aria-label="End time"
-                    className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 font-mono text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                    className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 font-mono text-base pointer-fine:text-sm text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                   />
                 </div>
               </div>
@@ -185,7 +185,7 @@ export function AddTaskSlideOver({
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="e.g. Logo concepts"
-                  className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                  className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                 />
               </div>
               <div>

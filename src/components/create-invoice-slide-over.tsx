@@ -360,7 +360,7 @@ export function CreateInvoiceSlideOver({
                 type="date"
                 value={issuedAt}
                 onChange={(e) => setIssuedAt(e.target.value)}
-                className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-[var(--text-primary)]"
+                className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-base pointer-fine:text-sm text-[var(--text-primary)]"
               />
             </div>
           </div>
@@ -408,7 +408,7 @@ export function CreateInvoiceSlideOver({
                 type="date"
                 value={dateFrom}
                 onChange={(e) => setDateFrom(e.target.value)}
-                className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base pointer-fine:text-[13px] text-[var(--text-primary)]"
+                className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base pointer-fine:text-sm text-[var(--text-primary)]"
               />
             </div>
             <div>
@@ -419,7 +419,7 @@ export function CreateInvoiceSlideOver({
                 type="date"
                 value={dateTo}
                 onChange={(e) => setDateTo(e.target.value)}
-                className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base pointer-fine:text-[13px] text-[var(--text-primary)]"
+                className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base pointer-fine:text-sm text-[var(--text-primary)]"
               />
             </div>
           </div>
@@ -435,7 +435,7 @@ export function CreateInvoiceSlideOver({
                 type="date"
                 value={dueAt}
                 onChange={(e) => setDueAt(e.target.value)}
-                className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-[var(--text-primary)]"
+                className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-base pointer-fine:text-sm text-[var(--text-primary)]"
               />
             </div>
             <div>
@@ -450,7 +450,7 @@ export function CreateInvoiceSlideOver({
                 value={taxRateInput}
                 onChange={(e) => setTaxRateInput(e.target.value)}
                 placeholder="0"
-                className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-[var(--text-primary)] font-mono"
+                className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-base pointer-fine:text-sm text-[var(--text-primary)] font-mono"
               />
             </div>
           </div>

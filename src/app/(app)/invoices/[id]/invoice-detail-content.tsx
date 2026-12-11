@@ -185,7 +185,7 @@ export function InvoiceDetailContent({
                     ? "Saving…"
                     : undefined
               }
-              className="no-print mt-1 block rounded px-2 py-0.5 text-base pointer-fine:text-xs font-semibold uppercase border-0 cursor-pointer focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus:outline-none disabled:opacity-60 disabled:cursor-wait"
+              className="no-print mt-1 block rounded px-2 py-0.5 text-base pointer-fine:text-sm font-semibold uppercase border-0 cursor-pointer focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus:outline-none disabled:opacity-60 disabled:cursor-wait"
               style={{
                 backgroundColor: statusStyle.backgroundColor,
                 color: statusStyle.color,

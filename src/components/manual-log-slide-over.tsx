@@ -262,7 +262,7 @@ export function ManualLogSlideOver({
               value={clientId}
               onChange={(e) => setClientId(e.target.value)}
               required
-              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             >
               <option value="">Select client</option>
               {clients.map((c) => (
@@ -282,7 +282,7 @@ export function ManualLogSlideOver({
               disabled={!clientId}
               value={projectId}
               onChange={(e) => setProjectId(e.target.value)}
-              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)] disabled:opacity-50"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)] disabled:opacity-50"
             >
               <option value="">Select project</option>
               {projects.map((p) => (
@@ -300,7 +300,7 @@ export function ManualLogSlideOver({
               value={serviceId}
               onChange={(e) => setServiceId(e.target.value)}
               disabled={!projectId}
-              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)] disabled:opacity-50"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)] disabled:opacity-50"
             >
               <option value="">Select service</option>
               {services.map((s) => (
@@ -325,7 +325,7 @@ export function ManualLogSlideOver({
                   const picked = tasks.find((t) => t.id === next);
                   if (picked?.serviceId) setServiceId(picked.serviceId);
                 }}
-                className="flex-1 rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)] disabled:opacity-50"
+                className="flex-1 rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)] disabled:opacity-50"
               >
                 <option value="">No task</option>
                 {tasks.map((t) => (
@@ -385,7 +385,7 @@ export function ManualLogSlideOver({
               required
               value={date}
               onChange={(e) => setDate(e.target.value)}
-              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             />
             {futureWarning && (
               <p className="mt-1.5 text-sm text-[var(--warning-text)]">{futureWarning}</p>
@@ -403,7 +403,7 @@ export function ManualLogSlideOver({
                 value={startTime}
                 onChange={(e) => setStartTime(e.target.value)}
                 aria-label="Start time"
-                className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 font-mono text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 font-mono text-base pointer-fine:text-sm text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
               />
               <span className="text-[var(--text-muted)]">–</span>
               <input
@@ -413,7 +413,7 @@ export function ManualLogSlideOver({
                 value={endTime}
                 onChange={(e) => setEndTime(e.target.value)}
                 aria-label="End time"
-                className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 font-mono text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 font-mono text-base pointer-fine:text-sm text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
               />
             </div>
             {overnightHint && (
@@ -430,7 +430,7 @@ export function ManualLogSlideOver({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="e.g. Logo concepts"
-              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             />
             {services.length > 0 && (
               <datalist id="services-list">

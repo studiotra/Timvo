@@ -211,13 +211,13 @@ export function InvoicesContent({
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search client, project, number…"
           aria-label="Search invoices"
-          className="min-w-[160px] flex-1 rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-1.5 text-base pointer-fine:text-[12px] text-[var(--text-primary)] sm:max-w-[220px]"
+          className="min-w-[160px] flex-1 rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-1.5 text-base pointer-fine:text-sm text-[var(--text-primary)] sm:max-w-[220px]"
         />
         <select
           value={yearFilter}
           onChange={(e) => setYearFilter(e.target.value)}
           aria-label="Filter by year"
-          className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-1.5 text-base pointer-fine:text-[12px] text-[var(--text-primary)]"
+          className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-1.5 text-base pointer-fine:text-sm text-[var(--text-primary)]"
         >
           <option value="">All years</option>
           {years.map((y) => (
@@ -232,7 +232,7 @@ export function InvoicesContent({
             setClientFilter(e.target.value);
             setProjectFilter("");
           }}
-          className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-1.5 text-base pointer-fine:text-[12px] text-[var(--text-primary)]"
+          className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-1.5 text-base pointer-fine:text-sm text-[var(--text-primary)]"
         >
           <option value="">All clients</option>
           {clients.map((c) => (
@@ -244,7 +244,7 @@ export function InvoicesContent({
         <select
           value={projectFilter}
           onChange={(e) => setProjectFilter(e.target.value)}
-          className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-1.5 text-base pointer-fine:text-[12px] text-[var(--text-primary)] disabled:opacity-50"
+          className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-1.5 text-base pointer-fine:text-sm text-[var(--text-primary)] disabled:opacity-50"
           disabled={!clientFilter}
           title={!clientFilter ? "Select a client first" : undefined}
         >

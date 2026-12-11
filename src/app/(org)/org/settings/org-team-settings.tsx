@@ -165,7 +165,7 @@ export function OrgTeamSettings({
                       value={m.role}
                       disabled={actingId === m.id || (isYou && m.role === "owner")}
                       onChange={(e) => handleRoleChange(m.id, e.target.value)}
-                      className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base pointer-fine:text-xs capitalize"
+                      className="rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1.5 text-base pointer-fine:text-sm capitalize"
                     >
                       {!roleChoices.some((r) => r.value === m.role) && (
                         <option value={m.role}>{m.role}</option>

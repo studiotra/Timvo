@@ -56,7 +56,7 @@ export function RetainerInvoiceScheduleFields({
           <select
             name="invoice_cadence"
             defaultValue={cadence ?? "monthly"}
-            className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-[var(--text-primary)]"
+            className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm text-[var(--text-primary)]"
           >
             {INVOICE_CADENCES.map((value) => (
               <option key={value} value={value}>
@@ -75,7 +75,7 @@ export function RetainerInvoiceScheduleFields({
               name="invoice_anchor_date"
               defaultValue={anchor}
               required={enabled}
-              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-[var(--text-primary)]"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm text-[var(--text-primary)]"
             />
           </div>
           <div>
@@ -87,7 +87,7 @@ export function RetainerInvoiceScheduleFields({
               name="invoice_time"
               defaultValue={time}
               required={enabled}
-              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-[var(--text-primary)]"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-3 py-2 text-base pointer-fine:text-sm text-[var(--text-primary)]"
             />
           </div>
         </div>
@@ -122,7 +122,7 @@ export function RetainerInvoiceScheduleFields({
                 value={days}
                 onChange={(event) => setDays(event.target.value)}
                 disabled={mode !== "reminder"}
-                className="w-16 rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1 text-[var(--text-primary)] disabled:opacity-50"
+                className="w-16 rounded-lg border border-[var(--border-control)] bg-[var(--bg-field)] px-2 py-1 text-base pointer-fine:text-sm text-[var(--text-primary)] disabled:opacity-50"
               />
               days before to create the invoice
             </span>

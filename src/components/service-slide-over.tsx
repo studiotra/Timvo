@@ -66,7 +66,7 @@ export function ServiceSlideOver({
               name="name"
               defaultValue={service?.name}
               required
-              className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus:border-transparent"
+              className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-base pointer-fine:text-sm text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus:border-transparent"
               placeholder="e.g. Design, Development"
             />
           </div>
@@ -77,7 +77,7 @@ export function ServiceSlideOver({
             <select
               name="billing_type"
               defaultValue={(service as { billing_type?: string })?.billing_type ?? "hourly"}
-              className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+              className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-base pointer-fine:text-sm text-[var(--text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             >
               <option value="hourly">Hourly rate</option>
               <option value="fixed">Fixed rate</option>
@@ -93,7 +93,7 @@ export function ServiceSlideOver({
               step="0.01"
               min="0"
               defaultValue={service?.default_rate ?? ""}
-              className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-[var(--text-primary)] font-mono focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus:border-transparent"
+              className="w-full px-3 py-2 bg-[var(--bg-field)] border border-[var(--border-control)] rounded-lg text-base pointer-fine:text-sm text-[var(--text-primary)] font-mono focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus:border-transparent"
               placeholder="150"
               title="Hourly: $/hr. Fixed: flat amount per service."
             />
