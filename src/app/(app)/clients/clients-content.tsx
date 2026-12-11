@@ -119,7 +119,7 @@ export function ClientsContent({
           <Link
             key={client.id}
             href={`/clients/${client.id}`}
-            className="group rounded-[14px] border border-[var(--border)] bg-[var(--bg-card)] p-4 transition-all hover:-translate-y-px hover:border-[var(--accent-border)] hover:shadow-lg hover:shadow-black/20 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px] [@media(pointer:coarse)]:inline-flex [@media(pointer:coarse)]:items-center"
+            className="group rounded-[14px] border border-[var(--border)] bg-[var(--bg-card)] p-4 transition-all hover:-translate-y-px hover:border-[var(--border-control)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px] [@media(pointer:coarse)]:inline-flex [@media(pointer:coarse)]:items-center"
           >
             <div
               className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl text-[15px] font-extrabold text-white"

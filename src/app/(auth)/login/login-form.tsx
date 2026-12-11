@@ -119,7 +119,7 @@ export function LoginForm({
             href="/login?signup=contractor"
             className={`rounded-xl border px-4 py-4 text-center transition [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px] [@media(pointer:coarse)]:inline-flex [@media(pointer:coarse)]:items-center ${
               isSignUp
-                ? "border-[var(--accent)] bg-[var(--accent-bg)] shadow-lg"
+                ? "border-[var(--accent)] bg-[var(--accent-bg)]"
                 : "border-[var(--border)] bg-[var(--bg-card)]/50 hover:border-[var(--accent-border)]"
             }`}
           >
@@ -139,7 +139,7 @@ export function LoginForm({
           </Link>
         </div>
 
-        <div className="bg-[var(--bg-card)] backdrop-blur-xl border border-[var(--border)] rounded-xl p-6 shadow-xl">
+        <div className="bg-[var(--bg-card)] backdrop-blur-xl border border-[var(--border)] rounded-xl p-6">
           {(errorMsg || message) && (
             <p
               className={`mb-4 text-sm ${

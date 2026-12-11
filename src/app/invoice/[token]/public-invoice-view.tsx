@@ -82,7 +82,7 @@ export function PublicInvoiceView({
           </div>
         )}
 
-        <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-8 shadow-lg">
+        <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-8 print:border-0 print:bg-white">
           <div className="mb-8 flex items-start justify-between">
             <div>
               {businessInfo.logoUrl ? (
@@ -259,7 +259,7 @@ export function PublicInvoiceView({
           <div className="mt-8 text-center">
             <a
               href={invoice.stripe_payment_url}
-              className="inline-block px-8 py-4 bg-[var(--success-solid)] hover:opacity-90 text-[var(--success-foreground)] font-semibold rounded-xl shadow-lg transition-colors [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
+              className="inline-block px-8 py-4 bg-[var(--success-solid)] hover:opacity-90 text-[var(--success-foreground)] font-semibold rounded-xl transition-colors [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
             >
               Pay Online
             </a>
