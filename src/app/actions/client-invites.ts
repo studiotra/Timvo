@@ -70,14 +70,7 @@ export async function createInvitedUser(
   if (error) {
     const msg = error.message?.toLowerCase() ?? "";
     if (msg.includes("already been registered") || msg.includes("already exists") || msg.includes("duplicate")) {
-      // User exists (e.g. from old signUp flow or retry). Update their password so they can sign in.
-      const { data: listData } = await admin.auth.admin.listUsers({ page: 1, perPage: 1000 });
-      const existing = listData?.users?.find((u) => u.email?.toLowerCase() === trimmedEmail);
-      if (existing) {
-        const { error: updateErr } = await admin.auth.admin.updateUserById(existing.id, { password });
-        if (updateErr) return { error: updateErr.message };
-        return {};
-      }
+      // Never reset an existing account's password here: invite tokens can be created by any signed-in user.
       return { error: "An account with this email exists. Please sign in or use 'Forgot password' on the login page." };
     }
     return { error: error.message };
