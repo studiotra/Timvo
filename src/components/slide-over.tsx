@@ -129,7 +129,7 @@ export function SlideOver({ open, onClose, title, children, className }: SlideOv
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--bg-inset)] text-[var(--text-secondary)] transition-colors hover:bg-[var(--row-hover)] hover:text-[var(--text-primary)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
+            className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-md border border-[var(--border-control)] bg-[var(--bg-inset)] text-[var(--text-secondary)] transition-colors hover:bg-[var(--row-hover)] hover:text-[var(--text-primary)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
           >
             ✕
           </button>

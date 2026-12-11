@@ -37,7 +37,7 @@ export function InvoiceClientLink({ url }: Props) {
       <button
         type="button"
         onClick={() => void handleCopy()}
-        className="rounded border border-[var(--border)] px-2 py-0.5 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--row-hover)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
+        className="rounded border border-[var(--border-control)] px-2 py-0.5 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--row-hover)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
       >
         {copied ? "Copied" : "Copy"}
       </button>

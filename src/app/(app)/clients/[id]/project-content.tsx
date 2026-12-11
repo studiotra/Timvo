@@ -180,7 +180,7 @@ export function ProjectContent({
         <div className="flex shrink-0 flex-wrap gap-2">
           <button
             onClick={() => setClientEditOpen(true)}
-            className="w-fit rounded-lg border border-[var(--border)] px-4 py-2 text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-card)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
+            className="w-fit rounded-lg border border-[var(--border-control)] px-4 py-2 text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-card)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
           >
             Edit
           </button>

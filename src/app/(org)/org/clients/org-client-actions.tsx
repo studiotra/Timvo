@@ -78,7 +78,7 @@ export function OrgClientActions({
           e.stopPropagation();
           setOpen((v) => !v);
         }}
-        className="rounded-lg border border-[var(--border)] px-2 py-1 text-sm text-[var(--text-secondary)] hover:bg-[var(--bg-app)] disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
+        className="rounded-lg border border-[var(--border-control)] px-2 py-1 text-sm text-[var(--text-secondary)] hover:bg-[var(--bg-app)] disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
       >
         ⋮
       </button>

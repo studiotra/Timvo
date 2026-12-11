@@ -52,7 +52,7 @@ export function OrgLinkBanner({ links }: { links: UnacknowledgedOrgLink[] }) {
                 type="button"
                 disabled={busy}
                 onClick={() => leave(link.organizationId, link.linkId)}
-                className="rounded-lg border border-[var(--border)] px-3 py-1.5 text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--row-hover)] disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
+                className="rounded-lg border border-[var(--border-control)] px-3 py-1.5 text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--row-hover)] disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
               >
                 Unlink
               </button>

@@ -101,7 +101,7 @@ export function ShareProjectToOrgButton({
           if (!open) updatePosition();
           setOpen((v) => !v);
         }}
-        className="rounded-md border border-[var(--border)] px-2 py-1 text-xs font-semibold text-[var(--text-secondary)] hover:border-[var(--accent-border)] hover:text-[var(--accent-text)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
+        className="rounded-md border border-[var(--border-control)] px-2 py-1 text-xs font-semibold text-[var(--text-secondary)] hover:border-[var(--accent-border)] hover:text-[var(--accent-text)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
       >
         {active.length ? `Shared (${active.length})` : "Share to agency"}
       </button>

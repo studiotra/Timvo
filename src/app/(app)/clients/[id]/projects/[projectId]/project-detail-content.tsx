@@ -255,13 +255,13 @@ export function ProjectDetailContent({
           </button>
           <button
             onClick={() => setCreateInvoiceOpen(true)}
-            className="px-4 py-2 border border-[var(--border)] rounded-lg text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-card)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
+            className="px-4 py-2 border border-[var(--border-control)] rounded-lg text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-card)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
           >
             Generate Invoice
           </button>
           <button
             onClick={openEdit}
-            className="px-4 py-2 border border-[var(--border)] rounded-lg text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-card)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
+            className="px-4 py-2 border border-[var(--border-control)] rounded-lg text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-card)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
           >
             Edit Project
           </button>

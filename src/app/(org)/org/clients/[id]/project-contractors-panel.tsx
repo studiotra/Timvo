@@ -139,7 +139,7 @@ export function ProjectContractorsPanel({
               <button
                 type="submit"
                 disabled={busy}
-                className="rounded-lg border border-[var(--border)] px-3 py-1.5 text-xs font-semibold disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
+                className="rounded-lg border border-[var(--border-control)] px-3 py-1.5 text-xs font-semibold disabled:opacity-50 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
               >
                 Assign
               </button>

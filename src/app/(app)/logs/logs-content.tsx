@@ -307,7 +307,7 @@ export function LogsContent({
             <button
               type="button"
               onClick={applyFilters}
-              className="rounded-lg border border-[var(--border)] bg-[var(--accent)] px-3 py-2 text-sm font-medium text-[var(--accent-foreground)] hover:bg-[var(--accent-hover)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
+              className="rounded-lg border border-transparent bg-[var(--accent)] px-3 py-2 text-sm font-medium text-[var(--accent-foreground)] hover:bg-[var(--accent-hover)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
             >
               Apply
             </button>
@@ -367,7 +367,7 @@ export function LogsContent({
               <button
                 type="button"
                 onClick={() => setViewOffset(view, offset - 1)}
-                className="rounded-lg border border-[var(--border)] p-2 text-[var(--text-secondary)] hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
+                className="rounded-lg border border-[var(--border-control)] p-2 text-[var(--text-secondary)] hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                 aria-label="Previous"
               >
                 <ChevronLeft className="h-4 w-4" />
@@ -378,7 +378,7 @@ export function LogsContent({
               <button
                 type="button"
                 onClick={() => setViewOffset(view, offset + 1)}
-                className="rounded-lg border border-[var(--border)] p-2 text-[var(--text-secondary)] hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
+                className="rounded-lg border border-[var(--border-control)] p-2 text-[var(--text-secondary)] hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                 aria-label="Next"
               >
                 <ChevronRight className="h-4 w-4" />
@@ -389,7 +389,7 @@ export function LogsContent({
         <button
           type="button"
           onClick={() => setAddLogOpen(true)}
-          className="flex items-center gap-2 rounded-lg border border-[var(--border)] px-4 py-2 text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--bg-card)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
+          className="flex items-center gap-2 rounded-lg border border-[var(--border-control)] px-4 py-2 text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--bg-card)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
         >
           <Plus className="h-4 w-4" />
           Add log
@@ -469,7 +469,7 @@ export function LogsContent({
               <button
                 type="button"
                 onClick={() => setViewOffset(view, offset - 1)}
-                className="rounded-lg border border-[var(--border)] p-2 text-[var(--text-secondary)] hover:bg-[var(--bg-app)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
+                className="rounded-lg border border-[var(--border-control)] p-2 text-[var(--text-secondary)] hover:bg-[var(--bg-app)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                 aria-label="Previous"
               >
                 <ChevronLeft className="h-4 w-4" />
@@ -477,14 +477,14 @@ export function LogsContent({
               <button
                 type="button"
                 onClick={() => setViewOffset(view, 0)}
-                className="rounded-lg border border-[var(--border)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-app)] hover:text-[var(--text-primary)] sm:text-sm [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
+                className="rounded-lg border border-[var(--border-control)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-app)] hover:text-[var(--text-primary)] sm:text-sm [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
               >
                 Today
               </button>
               <button
                 type="button"
                 onClick={() => setViewOffset(view, offset + 1)}
-                className="rounded-lg border border-[var(--border)] p-2 text-[var(--text-secondary)] hover:bg-[var(--bg-app)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
+                className="rounded-lg border border-[var(--border-control)] p-2 text-[var(--text-secondary)] hover:bg-[var(--bg-app)] [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px]"
                 aria-label="Next"
               >
                 <ChevronRight className="h-4 w-4" />
