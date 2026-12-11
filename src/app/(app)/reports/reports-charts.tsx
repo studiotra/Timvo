@@ -13,9 +13,16 @@ import {
 } from "recharts";
 
 const CHART_COLORS = [
-  "#6366f1", "#10b981", "#f59e0b", "#ec4899", "#8b5cf6",
-  "#06b6d4", "#ef4444", "#84cc16",
+  "var(--chart-1)", "var(--chart-2)", "var(--chart-3)", "var(--chart-4)", "var(--chart-5)",
+  "var(--chart-6)", "var(--chart-7)", "var(--chart-8)",
 ];
+
+const TOOLTIP_STYLE = {
+  backgroundColor: "var(--bg-sidebar)",
+  border: "1px solid var(--border-strong)",
+  borderRadius: "8px",
+  color: "var(--text-primary)",
+};
 
 type PeriodRevenue = { period: string; amount: number };
 type ClientRevenue = { clientId: string; clientName: string; amount: number };
@@ -32,14 +39,14 @@ export function RevenueByClientChart({ data }: { data: ClientRevenue[] }) {
     <div className="h-[280px] w-full">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={chartData} layout="vertical" margin={{ left: 0, right: 20 }}>
-          <XAxis type="number" stroke="#6b7280" tick={{ fill: "#9ca3af", fontSize: 11 }} tickFormatter={(v) => `$${v.toLocaleString()}`} />
-          <YAxis type="category" dataKey="name" stroke="#6b7280" tick={{ fill: "#9ca3af", fontSize: 11 }} width={100} />
+          <XAxis type="number" stroke="var(--chart-tick)" tick={{ fill: "var(--chart-tick)", fontSize: 11 }} tickFormatter={(v) => `$${v.toLocaleString()}`} />
+          <YAxis type="category" dataKey="name" stroke="var(--chart-tick)" tick={{ fill: "var(--chart-tick)", fontSize: 11 }} width={100} />
           <Tooltip
-            contentStyle={{ backgroundColor: "#1f2937", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "8px" }}
-            labelStyle={{ color: "#f9fafb" }}
+            contentStyle={TOOLTIP_STYLE}
+            labelStyle={{ color: "var(--text-primary)" }}
             formatter={(value: number | undefined) => [`$${(value ?? 0).toLocaleString()}`, "Revenue"]}
           />
-          <Bar dataKey="amount" fill="#6366f1" radius={[0, 4, 4, 0]} />
+          <Bar dataKey="amount" fill="var(--chart-1)" radius={[0, 4, 4, 0]} />
         </BarChart>
       </ResponsiveContainer>
     </div>
@@ -53,13 +60,13 @@ export function RevenueByPeriodChart({ data }: { data: PeriodRevenue[] }) {
     <div className="h-[220px] w-full">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} margin={{ top: 10, right: 10, left: 10, bottom: 10 }}>
-          <XAxis dataKey="period" stroke="#6b7280" tick={{ fill: "#9ca3af", fontSize: 11 }} />
-          <YAxis stroke="#6b7280" tick={{ fill: "#9ca3af", fontSize: 11 }} tickFormatter={(v) => `$${v >= 1000 ? `${(v/1000).toFixed(0)}k` : v}`} />
+          <XAxis dataKey="period" stroke="var(--chart-tick)" tick={{ fill: "var(--chart-tick)", fontSize: 11 }} />
+          <YAxis stroke="var(--chart-tick)" tick={{ fill: "var(--chart-tick)", fontSize: 11 }} tickFormatter={(v) => `$${v >= 1000 ? `${(v/1000).toFixed(0)}k` : v}`} />
           <Tooltip
-            contentStyle={{ backgroundColor: "#1f2937", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "8px" }}
+            contentStyle={TOOLTIP_STYLE}
             formatter={(value: number | undefined) => [`$${(value ?? 0).toLocaleString()}`, "Revenue"]}
           />
-          <Bar dataKey="amount" fill="#10b981" radius={[4, 4, 0, 0]} />
+          <Bar dataKey="amount" fill="var(--chart-2)" radius={[4, 4, 0, 0]} />
         </BarChart>
       </ResponsiveContainer>
     </div>
@@ -88,14 +95,14 @@ export function ClientRevenuePieChart({ data }: { data: ClientRevenue[] }) {
             outerRadius={80}
             paddingAngle={2}
             label={({ name, percent }) => `${name} ${((percent ?? 0) * 100).toFixed(0)}%`}
-            labelLine={{ stroke: "#6b7280" }}
+            labelLine={{ stroke: "var(--chart-tick)" }}
           >
             {chartData.map((_, i) => (
               <Cell key={i} fill={CHART_COLORS[i % CHART_COLORS.length]} />
             ))}
           </Pie>
           <Tooltip
-            contentStyle={{ backgroundColor: "#1f2937", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "8px" }}
+            contentStyle={TOOLTIP_STYLE}
             formatter={(value: number | undefined) => [`$${(value ?? 0).toLocaleString()}`, "Revenue"]}
           />
         </PieChart>
@@ -111,13 +118,13 @@ export function IncomeStabilityChart({ data }: { data: { month: string; amount: 
     <div className="h-[200px] w-full">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} margin={{ top: 10, right: 10, left: 10, bottom: 10 }}>
-          <XAxis dataKey="month" stroke="#6b7280" tick={{ fill: "#9ca3af", fontSize: 10 }} />
-          <YAxis stroke="#6b7280" tick={{ fill: "#9ca3af", fontSize: 11 }} tickFormatter={(v) => `$${v >= 1000 ? `${(v/1000).toFixed(0)}k` : v}`} />
+          <XAxis dataKey="month" stroke="var(--chart-tick)" tick={{ fill: "var(--chart-tick)", fontSize: 10 }} />
+          <YAxis stroke="var(--chart-tick)" tick={{ fill: "var(--chart-tick)", fontSize: 11 }} tickFormatter={(v) => `$${v >= 1000 ? `${(v/1000).toFixed(0)}k` : v}`} />
           <Tooltip
-            contentStyle={{ backgroundColor: "#1f2937", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "8px" }}
+            contentStyle={TOOLTIP_STYLE}
             formatter={(value: number | undefined) => [`$${(value ?? 0).toLocaleString()}`, "Revenue"]}
           />
-          <Bar dataKey="amount" fill="#8b5cf6" radius={[4, 4, 0, 0]} />
+          <Bar dataKey="amount" fill="var(--chart-5)" radius={[4, 4, 0, 0]} />
         </BarChart>
       </ResponsiveContainer>
     </div>
@@ -138,7 +145,7 @@ export function GoalsVsRealizedChart({ projected, goal }: { projected: number; g
         </div>
         <div className="h-3 rounded-full bg-[var(--bg-app)] overflow-hidden">
           <div
-            className="h-full rounded-full bg-indigo-500/70 transition-all"
+            className="h-full rounded-full bg-[var(--accent)] transition-all"
             style={{ width: `${projectedPct}%` }}
           />
         </div>
@@ -150,15 +157,15 @@ export function GoalsVsRealizedChart({ projected, goal }: { projected: number; g
         </div>
         <div className="h-3 rounded-full bg-[var(--bg-app)] overflow-hidden">
           <div
-            className="h-full rounded-full bg-emerald-500/70 transition-all"
+            className="h-full rounded-full bg-[var(--success)] transition-all"
             style={{ width: `${goalPct}%` }}
           />
         </div>
       </div>
       {projected >= goal ? (
-        <p className="text-xs text-emerald-400 font-medium">On track — projected exceeds goal</p>
+        <p className="text-xs text-[var(--success-text)] font-medium">On track — projected exceeds goal</p>
       ) : (
-        <p className="text-xs text-amber-400 font-medium">
+        <p className="text-xs text-[var(--warning-text)] font-medium">
           Gap: ${(goal - projected).toLocaleString()} to reach goal
         </p>
       )}

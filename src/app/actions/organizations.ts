@@ -484,7 +484,7 @@ export async function inviteContractorByEmail(email: string) {
         <p><strong>${ctx.org.name}</strong> linked your Timvo contractor account.</p>
         <p>You can now submit time logs and share projects with them from your contractor dashboard.</p>
         <p>
-          <a href="${loginUrl}" style="display:inline-block;padding:12px 24px;background:#6366f1;color:white;text-decoration:none;border-radius:8px;font-weight:600;">Open Timvo</a>
+          <a href="${loginUrl}" style="display:inline-block;padding:12px 24px;background:#5d55ef;color:white;text-decoration:none;border-radius:8px;font-weight:600;">Open Timvo</a>
         </p>
         <p>— Timvo</p>
       `,
@@ -711,7 +711,7 @@ export async function inviteAgencyByEmail(
       <p><strong>${contractorName}</strong> invited your agency to Timvo.</p>
       <p>Create your organization account with this email (<strong>${trimmed}</strong>) and you'll be linked to their contractor profile automatically.</p>
       <p>
-        <a href="${inviteUrl}" style="display:inline-block;padding:12px 24px;background:#6366f1;color:white;text-decoration:none;border-radius:8px;font-weight:600;">Create organization account</a>
+        <a href="${inviteUrl}" style="display:inline-block;padding:12px 24px;background:#5d55ef;color:white;text-decoration:none;border-radius:8px;font-weight:600;">Create organization account</a>
       </p>
       <p style="color:#6b7280;font-size:14px;">This link expires in ${ORG_INVITE_EXPIRY_DAYS} days.</p>
       <p>— Timvo</p>
@@ -974,7 +974,7 @@ async function sendOrgMemberInviteEmail(input: {
       <p><strong>${safeOrg}</strong> invited you to Timvo as <strong>${safeRole}</strong>.</p>
       <p>You don't have a Timvo account yet. Sign up with <strong>${safeEmail}</strong> to accept the invite and join as ${safeRole}.</p>
       <p>
-        <a href="${inviteUrl}" style="display:inline-block;padding:12px 24px;background:#6366f1;color:white;text-decoration:none;border-radius:8px;font-weight:600;">Sign up and accept invite</a>
+        <a href="${inviteUrl}" style="display:inline-block;padding:12px 24px;background:#5d55ef;color:white;text-decoration:none;border-radius:8px;font-weight:600;">Sign up and accept invite</a>
       </p>
       <p style="color:#6b7280;font-size:14px;">This link expires in ${ORG_INVITE_EXPIRY_DAYS} days.</p>
       <p>— Timvo</p>

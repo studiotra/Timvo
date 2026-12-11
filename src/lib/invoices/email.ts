@@ -20,7 +20,7 @@ export function buildInvoiceEmailHtml(params: {
   <p>Please find your invoice attached.</p>
   <p><strong>Amount:</strong> ${amount}</p>
   <p style="margin: 24px 0;">
-    <a href="${invoiceUrl}" style="display:inline-block;padding:12px 24px;background:#6366f1;color:#ffffff;text-decoration:none;border-radius:8px;font-weight:600;">View Invoice</a>
+    <a href="${invoiceUrl}" style="display:inline-block;padding:12px 24px;background:#5d55ef;color:#ffffff;text-decoration:none;border-radius:8px;font-weight:600;">View Invoice</a>
   </p>
   ${
     params.paymentUrl
