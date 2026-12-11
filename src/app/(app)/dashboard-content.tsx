@@ -65,9 +65,9 @@ function MetricCard({
 }) {
   return (
     <div
-      className={`rounded-[14px] border bg-[var(--bg-card)] p-5 backdrop-blur-sm transition-all hover:-translate-y-px hover:border-[var(--border-strong)] hover:shadow-xl hover:shadow-black/30 ${
+      className={`rounded-[14px] border bg-[var(--bg-card)] p-5 backdrop-blur-sm transition-all hover:-translate-y-px hover:shadow-xl hover:shadow-black/30 ${
         highlight
-          ? "border-[var(--accent-border)] bg-[var(--accent-bg)] hover:border-[var(--accent-border)]"
+          ? "border-[var(--accent-border)] bg-[var(--accent-bg)]"
           : "border-[var(--border)]"
       }`}
     >
